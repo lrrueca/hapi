@@ -1,15 +1,17 @@
-@import "@fontsource/poppins/400.css";
-@import "@fontsource/poppins/500.css";
-@import "@fontsource/poppins/600.css";
-@import "tailwindcss";
-@plugin 'daisyui';
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import 'tailwindcss';
+@plugin 'daisyui' {
+    themes: light --default;
+}
 
 @theme {
-  --font-sans: "Poppins", sans-serif;
+    --font-sans: 'Poppins', sans-serif;
 }
 
 @layer base {
-  body {
-    @apply text-gray-500;
-  }
+    body {
+        @apply text-gray-500;
+    }
 }

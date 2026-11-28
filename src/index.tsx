@@ -3,7 +3,7 @@ import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono } from "hono";
 import { renderer } from "./renderer.js";
 
-import dealerRouter from "./routes/dealer/home.js";
+import dealerRouter from "./routes/dealer";
 import distributorRouter from "./routes/distributor/distributor.js";
 
 const app = new Hono<HonoEnv>();
