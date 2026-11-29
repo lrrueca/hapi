@@ -1,7 +1,7 @@
-import { Icon } from "@/components/Icon.js";
+import { Icon } from "@components/Icon";
 import type { FC } from "hono/jsx";
 import _ from "lodash";
-import { AccountEditItem } from "./AccountEditItem.js";
+import { AccountEditItem } from "./AccountEditItem";
 
 export const AccountItem: FC<{ item: Account }> = ({ item }) => {
   return (
