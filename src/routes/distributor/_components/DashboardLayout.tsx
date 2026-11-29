@@ -1,5 +1,5 @@
-import { AppLogo } from "@/components/AppLogo.js";
-import { Icon } from "@/components/Icon.js";
+import { AppLogo } from "@/components/AppLogo";
+import { Icon } from "@/components/Icon";
 import type { FC } from "hono/jsx";
 import { useRequestContext } from "hono/jsx-renderer";
 
