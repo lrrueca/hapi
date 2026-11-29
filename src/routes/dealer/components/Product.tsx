@@ -43,7 +43,7 @@ const Product: FC<Props> = ({ product }) => {
                 {/* product description */}
                 <p class="mb-4">{product.description}</p>
 
-                <div class="card-actions justify-between">
+                <div class="card-actions items-center justify-between">
                     {/* price */}
                     <div class="text-lg font-bold">{price}</div>
 
