@@ -1,5 +1,5 @@
-import { Icon } from "@/components/Icon.js";
-import { accountType } from "@/lib/config/account.config.js";
+import { Icon } from "@components/Icon";
+import { accountType } from "@lib/config/account.config";
 import type { FC } from "hono/jsx";
 import _ from "lodash";
 
