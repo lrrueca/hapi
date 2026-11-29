@@ -1,7 +1,7 @@
 import { Icon } from "@/components/Icon.js";
-import type { User } from "@/lib/types.js";
 import type { FC } from "hono/jsx";
 import _ from "lodash";
+import type { UserWithAccount } from "./users.handler.js";
 
 const userRole = [
   { "dealer-admin": "Dealer Admin" },
@@ -374,32 +374,34 @@ export const UserToolbar: FC = () => {
   );
 };
 
-export const UserItem: FC<{ item: User }> = ({ item }) => {
+export const UserItem: FC<{ item: UserWithAccount }> = ({ item }) => {
+  const { user, account } = item;
+
   return (
     <>
       <li class="grid grid-cols-1 md:grid-cols-2 grid-rows-[1ft_1ft_30px] md:grid-rows-[1fr_50px] gap-2 border-gray-200 rounded bg-base-100 p-4">
         {/* box-1 */}
         <div class="col-1 row-1 flex flex-col gap-2 px-4">
-          <span class="text-xs md:text-sm">{`ID: ${item.id}`}</span>
-          <span class="text-lg lg:text-2xl font-bold">{`${item.firstName} ${item.middleName} ${item.lastName}`}</span>
+          <span class="text-xs md:text-sm">{`ID: ${user.id}`}</span>
+          <span class="text-lg lg:text-2xl font-bold">{`${user.firstName} ${user.middleName} ${user.lastName}`}</span>
           <span class="text-xs border-t border-gray-200">Role:</span>
-          <span class="text-sm font-semibold">{_.startCase(item.role)}</span>
+          <span class="text-sm font-semibold">{_.startCase(user.role)}</span>
           <span class="text-xs border-t border-gray-200">Address:</span>
           <span class="text-sm text-balance font-semibold">
-            {item.addressLine1}
+            {user.addressLine1}
           </span>
           <span class="text-sm text-balance font-semibold">
-            {item.addressLine2}
+            {user.addressLine2}
           </span>
           <span class="text-xs border-t border-gray-200 md:hidden">Phone:</span>
           <span class="text-sm font-semibold text-balance md:hidden">
-            {item.phone}
+            {user.phone}
           </span>
           <span class="text-xs border-t border-gray-200 md:hidden">
             Status:
           </span>
           <span class="text-sm text-balance font-semibold md:hidden">
-            {item.isActive ? "Active" : "Idle"}
+            {user.isActive ? "Active" : "Idle"}
           </span>
         </div>
 
@@ -424,17 +426,17 @@ export const UserItem: FC<{ item: User }> = ({ item }) => {
           <div class="collapse-content p-0">
             <div class="flex flex-col gap-2 p-4 bg-gray-100 text-xs">
               <span class="text-xs">Account Name:</span>
-              <span class="text-sm font-semibold">{item.accountName}</span>
+              <span class="text-sm font-semibold">{account?.name ?? "—"}</span>
               <span class="text-xs border-t border-gray-200">
                 Account Type:
               </span>
               <span class="text-sm font-semibold">
-                {_.startCase(item.accountType)}
+                {account ? _.startCase(account.type) : "—"}
               </span>
               <span class="text-xs border-t border-gray-200">
                 Enlisted Date:
               </span>
-              <span class="text-sm font-semibold">{item.createdAt}</span>
+              <span class="text-sm font-semibold">{user.createdAt}</span>
             </div>
           </div>
         </div>
@@ -443,28 +445,28 @@ export const UserItem: FC<{ item: User }> = ({ item }) => {
         <div class="hidden col-1 md:col-2 md:row-1 md:flex flex-col gap-2 p-4 bg-gray-100 text-xs md:text-base">
           <span class="text-xs hidden md:block">Status:</span>
           <span class="text-sm text-balance font-semibold hidden md:block">
-            {item.isActive ? "Active" : "Idle"}
+            {user.isActive ? "Active" : "Idle"}
           </span>
           <span class="text-xs border-t border-gray-200 hidden md:block">
             Phone:
           </span>
           <span class="text-sm font-semibold text-balance hidden md:block">
-            {item.phone}
+            {user.phone}
           </span>
           <span class="text-xs border-t border-gray-200">Account Name:</span>
-          <span class="text-sm font-semibold">{item.accountName}</span>
+          <span class="text-sm font-semibold">{account?.name ?? "—"}</span>
           <span class="text-xs border-t border-gray-200">Account Type:</span>
           <span class="text-sm font-semibold">
-            {_.startCase(item.accountType)}
+            {account ? _.startCase(account.type) : "—"}
           </span>
           <span class="text-xs border-t border-gray-200">Enlisted Date:</span>
-          <span class="text-sm font-semibold">{item.createdAt}</span>
+          <span class="text-sm font-semibold">{user.createdAt}</span>
         </div>
 
         {/* box-3 */}
         <div class="col-span-full row-3 md:row-2 flex flex-row gap-2 items-center border-t border-gray-200 p-4">
           <div class="tooltip" data-tip="Edit">
-            <label for={`user-edit-form-${item.id}`}>
+            <label for={`user-edit-form-${user.id}`}>
               <Icon icon="ph:note-pencil" />
             </label>
           </div>
@@ -476,12 +478,12 @@ export const UserItem: FC<{ item: User }> = ({ item }) => {
       </li>
 
       {/* account edit form drawer component */}
-      <UserEditItem item={item} />
+      <UserEditItem item={user} />
     </>
   );
 };
 
-export const UserList: FC<{ items: User[] }> = ({ items }) => {
+export const UserList: FC<{ items: UserWithAccount[] }> = ({ items }) => {
   return (
     <ul class="grid grid-cols-1 gap-4">
       {items.map((item) => (
