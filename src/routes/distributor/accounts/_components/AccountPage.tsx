@@ -130,7 +130,17 @@ const FreezerList: FC<{ items: Freezer[] }> = ({ items }) => {
 const UserList: FC<{ items: User[] }> = ({ items }) => {
   return (
     <ul class="grid grid-cols-1 gap-4">
-      <li>Users: {items.length}</li>
+      <li class="flex flex-row items-center">
+        <span>Users: {items.length}</span>
+        <span
+          class="ml-auto tooltip tooltip-top tooltip-end"
+          data-tip="Add A User"
+        >
+          <button class="btn btn-neutral">
+            <Icon icon="ph:user-plus" />
+          </button>
+        </span>
+      </li>
       {items.map((item, idx) => (
         <li
           key={idx}
