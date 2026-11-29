@@ -9,10 +9,10 @@ type Props = {
 const Home: FC<Props> = ({ data }) => {
     return (
         <Layout>
-            <div class="text-2xl mb-4">Product Catalog</div>
-            <div class="columns-1 lg:columns-2 gap-8">
+            <div class="mb-4 font-medium">Product Catalog</div>
+            <div class="mb-4 columns-1 gap-8 lg:columns-2">
                 {data.map((product: Json) => (
-                    <Product data={product} />
+                    <Product product={product} />
                 ))}
             </div>
         </Layout>

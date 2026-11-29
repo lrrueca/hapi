@@ -1,7 +1,7 @@
 import type { FC } from 'hono/jsx';
 
 type Props = {
-    data: Json;
+    product: Json;
 };
 
 const formatter = new Intl.NumberFormat('en-PH', {
@@ -9,9 +9,9 @@ const formatter = new Intl.NumberFormat('en-PH', {
     currency: 'PHP',
 });
 
-const Product: FC<Props> = ({ data }) => {
-    const title = `${data.name} ${data.weight}${data.weightUnit}`;
-    const price = formatter.format(data.price);
+const Product: FC<Props> = ({ product }) => {
+    const title = `${product.name} ${product.weight}${product.weightUnit}`;
+    const price = formatter.format(product.price);
 
     return (
         <div class="card bg-base-100 mb-8 break-inside-avoid border border-zinc-200">
@@ -19,7 +19,7 @@ const Product: FC<Props> = ({ data }) => {
             <div class="h-80 w-full px-4 pt-4">
                 <figure class="h-full w-full rounded bg-zinc-100">
                     <img
-                        src={data.imageUrl}
+                        src={product.imageUrl}
                         alt="Product"
                         class="h-75 w-full max-w-md object-contain"
                         onerror="this.onerror=null; this.src='/Selecta_2003.svg'; this.classList.add('p-24')"
@@ -30,7 +30,7 @@ const Product: FC<Props> = ({ data }) => {
                 {/* product name */}
                 <h2 class="card-title">{title}</h2>
                 <div>
-                    {data.tags.map((tag: string, index: number) => (
+                    {product.tags.map((tag: string, index: number) => (
                         <span
                             key={index}
                             class="badge mr-2 mb-2 bg-zinc-100 text-gray-500"
@@ -41,7 +41,7 @@ const Product: FC<Props> = ({ data }) => {
                 </div>
 
                 {/* product description */}
-                <p class="mb-4">{data.description}</p>
+                <p class="mb-4">{product.description}</p>
 
                 <div class="card-actions justify-between">
                     {/* price */}
@@ -65,7 +65,7 @@ const Product: FC<Props> = ({ data }) => {
 
                     {/* add-to-card button */}
                     <button class="btn mt-4 w-full" type="button">
-                        Add To Card
+                        Add To Cart
                     </button>
                 </div>
             </div>
