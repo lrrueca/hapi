@@ -1,5 +1,5 @@
 import type { FC } from "hono/jsx";
-import { AccountItem } from "./AccountItem.js";
+import { AccountItem } from "./AccountItem";
 
 export const AccountList: FC<{ items: Account[] }> = ({ items }) => {
   return (
