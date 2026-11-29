@@ -86,7 +86,17 @@ const Box3: FC<{ item: Account }> = ({ item }) => {
 const FreezerList: FC<{ items: Freezer[] }> = ({ items }) => {
   return (
     <ul class="grid grid-cols-1 gap-4">
-      <li>Freezers: {items.slice(0, 3).length}</li>
+      <li class="flex flex-row items-center">
+        <span>Freezers: {items.slice(0, 3).length}</span>
+        <span
+          class="ml-auto tooltip tooltip-top tooltip-end"
+          data-tip="Deploy A Freezer"
+        >
+          <button class="btn btn-neutral">
+            <Icon icon="ph:truck" />
+          </button>
+        </span>
+      </li>
       {items.slice(0, 3).map((item, idx) => (
         <li
           class="flex flex-col gap-2 p-4 bg-gray-50
