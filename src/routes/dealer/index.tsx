@@ -1,14 +1,13 @@
 import { Hono } from 'hono';
-import { jsxRenderer } from 'hono/jsx-renderer';
 import { getAllAsync } from './handlers/home.handler';
 import Home from './pages/Home';
 
-const router = new Hono();
+const routes = new Hono();
 
-router.get('/', async (c) => {
+routes.get('/', async (c) => {
     const data = await getAllAsync();
 
-    return c.render(<Home />, { title: 'Dealer | Home' });
+    return c.render(<Home data={data} />, { title: 'Dealer | Home' });
 });
 
-export default router;
+export default routes;
