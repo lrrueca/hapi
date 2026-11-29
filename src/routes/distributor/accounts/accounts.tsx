@@ -1,15 +1,14 @@
 import { DashboardHeader } from "@/components/DashboardHeader.js";
-import { UserAddForm } from "@routes/distributor/users/users.component.js";
 import { Hono } from "hono";
 import {
   AccountAddForm,
   AccountList,
+  AccountPage,
+  AccountPageToolbar,
   AccountToolbar,
-  AccountUserList,
-  AccountUserToolbar,
   Pagination,
-} from "./accounts.component.js";
-import { getAccountUsersAsync, getAllAsync } from "./accounts.handler.js";
+} from "./_components/index.js";
+import { getAccountData, getAllAsync } from "./accounts.handler.js";
 
 const accountsRouter = new Hono();
 
@@ -29,17 +28,18 @@ accountsRouter.get("/", async (c) => {
   );
 });
 
-accountsRouter.get("/users/:id", async (c) => {
-  const data = await getAccountUsersAsync();
+accountsRouter.get(":id/manage", async (c) => {
+  const id = c.req.param("id");
+  const data = await getAccountData(id);
   return c.render(
     <>
-      <DashboardHeader header="Lorem Dealer Users" icon="ph:users" />
-      <AccountUserToolbar userCount={data.length} />
-      <AccountUserList items={data} />
+      <DashboardHeader header={data.account.name} icon="ph:address-book" />
+      <AccountPageToolbar />
+      <AccountPage item={data} />
+
       {/* drawer components */}
-      <UserAddForm />
     </>,
-    { title: "Account Users" },
+    { title: "Account Manage" },
   );
 });
 
