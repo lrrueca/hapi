@@ -1,7 +1,7 @@
-import { Icon } from "@/components/Icon.js";
-import { useLayoutEffect, type FC } from "hono/jsx";
-import { AccountEditItem } from "./AccountEditItem.js";
+import { Icon } from "@components/Icon";
+import { type FC } from "hono/jsx";
 import _ from "lodash";
+import { AccountEditItem } from "./AccountEditItem";
 
 const Box1: FC<{ item: Account }> = ({ item }) => {
   return (
