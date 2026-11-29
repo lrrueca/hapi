@@ -1,4 +1,4 @@
-import { DashboardHeader } from "@/components/DashboardHeader.js";
+import { DashboardHeader } from "@components/DashboardHeader";
 import { Hono } from "hono";
 import {
   AccountAddForm,
@@ -7,8 +7,8 @@ import {
   AccountPageToolbar,
   AccountToolbar,
   Pagination,
-} from "./_components/index.js";
-import { getAccountData, getAllAsync } from "./accounts.handler.js";
+} from "./_components/index";
+import { getAccountData, getAllAsync } from "./accounts.handler";
 
 const accountsRouter = new Hono();
 
