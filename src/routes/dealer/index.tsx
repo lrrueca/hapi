@@ -1,6 +1,5 @@
 import { Hono } from 'hono';
-import Home from './pages/Home';
-import Cart from './pages/Cart';
+import { Home, Cart } from './pages';
 
 const routes = new Hono();
 
