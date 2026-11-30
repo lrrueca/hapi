@@ -1,6 +1,6 @@
 import type { FC } from 'hono/jsx';
 import Layout from '../components/Layout';
-import Product from './components/Product';
+import Product from '../components/Home/Product';
 import mockProducts from '@lib/seed/products.json';
 
 const Home: FC = () => {
