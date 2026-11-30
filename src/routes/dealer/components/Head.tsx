@@ -1,7 +1,31 @@
 import type { FC } from 'hono/jsx';
-import Brand from './Brand';
-import Cart from './Cart';
-import Logout from './Logout';
+
+const Brand: FC = () => {
+    return (
+        <a href="/dealer" class="flex items-center gap-2">
+            <span>
+                <img src="/Selecta_2003.svg" alt="App Logo" width="24" />
+            </span>
+            <span>Hapi</span>
+        </a>
+    );
+};
+
+const Cart: FC = () => {
+    return (
+        <a href="/dealer/cart" class="btn btn-link p-0 no-underline">
+            Cart <div class="badge badge-sm border bg-zinc-200">+99</div>
+        </a>
+    );
+};
+
+const Logout: FC = () => {
+    return (
+        <a href="/logout" class="btn btn-link p-0 no-underline">
+            Logout
+        </a>
+    );
+};
 
 const Head: FC = () => {
     return (

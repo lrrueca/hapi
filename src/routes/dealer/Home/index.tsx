@@ -1,17 +1,14 @@
 import type { FC } from 'hono/jsx';
 import Layout from '../components/Layout';
-import Product from '../components/Product';
+import Product from './components/Product';
+import mockProducts from '@lib/seed/products.json';
 
-type Props = {
-    data: Json;
-};
-
-const Home: FC<Props> = ({ data }) => {
+const Home: FC = () => {
     return (
         <Layout>
             <div class="mb-4 font-medium">Product Catalog</div>
             <div class="mb-4 columns-1 gap-8 lg:columns-2">
-                {data.map((product: Json) => (
+                {mockProducts.map((product: Json) => (
                     <Product product={product} />
                 ))}
             </div>

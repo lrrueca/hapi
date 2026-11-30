@@ -1,13 +1,10 @@
 import { Hono } from 'hono';
-import { getAllAsync } from './handlers/home.handler';
-import Home from './pages/Home';
+import Home from './Home';
 
 const routes = new Hono();
 
 routes.get('/', async (c) => {
-    const data = await getAllAsync();
-
-    return c.render(<Home data={data} />, { title: 'Dealer | Home' });
+    return c.render(<Home />, { title: 'Dealer | Home' });
 });
 
 export default routes;
