@@ -7,7 +7,7 @@ export const AccountToolbar: FC = () => {
     <>
       <div class="px-4 place-self-center justify-self-end flex flex-row gap-2">
         {/* search */}
-        <label class="btn btn-sm btn-outline rounded-full">
+        <label class="btn btn-sm btn-outline rounded-full md:btn-md">
           <button onclick="top_drawer.showModal()">
             <Icon icon="ph:sliders-horizontal" />
           </button>
@@ -89,9 +89,9 @@ export const AccountToolbar: FC = () => {
         {/* add account button */}
         <label
           for="drawer-add-account-form"
-          class="btn btn-neutral btn-sm rounded-full"
+          class="btn btn-neutral btn-sm rounded-full md:btn-md"
         >
-          Add Account
+          <span class="text-gray-100">New Account</span>
         </label>
       </div>
     </>
