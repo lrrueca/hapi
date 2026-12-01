@@ -63,12 +63,12 @@ const Product: FC<{ product: Json }> = ({ product }) => {
             </div>
             <div class="card-body">
                 {/* product details */}
-                <h2 class="card-title">{title}</h2>
+                <h2 class="card-title mb-1 text-base">{title}</h2>
                 <div class="mb-4 grow">{<Tags tags={product.tags} />}</div>
 
                 <div class="card-actions items-center justify-between">
                     {/* price, quantity and add button */}
-                    <div class="text-lg font-bold">{price}</div>
+                    <div class="text-base font-semibold">{price}</div>
                     <Quantity />
                     <AddToCart />
                 </div>
