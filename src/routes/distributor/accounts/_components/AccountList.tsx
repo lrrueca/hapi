@@ -3,7 +3,7 @@ import { AccountItem } from "./AccountItem";
 
 export const AccountList: FC<{ items: Account[] }> = ({ items }) => {
   return (
-    <ul class="grid grid-cols-1 gap-4">
+    <ul class="grid grid-cols-1 gap-2">
       {items.map((item) => (
         <AccountItem item={item} />
       ))}
