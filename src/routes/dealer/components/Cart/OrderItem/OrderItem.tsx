@@ -63,7 +63,7 @@ const RemoveButton: FC = () => {
 
 const OrderItem: FC = () => {
     return (
-        <div class="flex w-full items-center justify-between gap-4 rounded border border-zinc-200 p-4">
+        <div class="flex w-full items-center justify-between gap-4 rounded-md border border-zinc-200 p-4">
             <div class="flex items-start gap-4">
                 <Image src="https://assets.unileversolutions.com/v1/124823333.png" />
                 <Product name="Selecta Supreme Cookies 1.4L" price="₱495.00" />
