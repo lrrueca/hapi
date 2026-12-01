@@ -1,7 +1,7 @@
 const productCard =
-    'card bg-base-100 mb-8 break-inside-avoid border border-zinc-200';
+    'card bg-base-100 break-inside-avoid border border-zinc-200';
 
-const productImage = 'h-75 w-full max-w-md object-contain';
+const productImage = 'h-50 w-full max-w-md object-contain';
 
 const quantityButton =
     'btn join-item bg-base-100 focus:border-base-300 hover:border-base-300 hover:shadow-none';

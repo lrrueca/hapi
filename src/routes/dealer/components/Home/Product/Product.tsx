@@ -14,7 +14,7 @@ const Image: FC<{ src: string }> = ({ src }) => {
                 src={src}
                 alt="Product"
                 class={styles.productImage}
-                onerror="this.onerror=null; this.src='/Selecta_2003.svg'; this.classList.add('p-24')"
+                onerror="this.onerror=null; this.src='/Selecta_2003.svg'; this.classList.add('p-16')"
             />
         </figure>
     );
@@ -57,15 +57,14 @@ const Product: FC<{ product: Json }> = ({ product }) => {
 
     return (
         <div class={styles.productCard}>
-            <div class="h-80 w-full px-4 pt-4">
+            <div class="h-50 w-full px-4 pt-4">
                 {/* product image */}
                 <Image src={product.imageUrl} />
             </div>
             <div class="card-body">
                 {/* product details */}
                 <h2 class="card-title">{title}</h2>
-                <div>{<Tags tags={product.tags} />}</div>
-                <p class="mb-4">{product.description}</p>
+                <div class="mb-4 grow">{<Tags tags={product.tags} />}</div>
 
                 <div class="card-actions items-center justify-between">
                     {/* price, quantity and add button */}

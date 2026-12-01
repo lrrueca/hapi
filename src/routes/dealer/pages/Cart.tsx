@@ -7,7 +7,7 @@ const Cart: FC = () => {
     return (
         <Layout>
             <div class="mb-4 font-medium">My Cart</div>
-            <div class="mb-4 flex flex-col gap-4 border-b border-b-zinc-200 pb-4">
+            <div class="mb-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <OrderItem />
                 <OrderItem />
                 <OrderItem />

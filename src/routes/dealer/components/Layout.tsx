@@ -7,9 +7,7 @@ const Layout: FC<Props> = ({ children }) => {
     return (
         <>
             <Head />
-            <div>
-                <div class="wrap">{children}</div>
-            </div>
+            <div class="wrap">{children}</div>
         </>
     );
 };
