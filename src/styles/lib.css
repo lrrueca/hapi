@@ -1,6 +1,9 @@
 @import '@fontsource/poppins/400.css';
 @import '@fontsource/poppins/500.css';
 @import '@fontsource/poppins/600.css';
+
+@layer theme, base, components, app, utilities;
+
 @import 'tailwindcss';
 @plugin 'daisyui' {
     themes: light --default;
@@ -29,11 +32,13 @@
     }
 }
 
-.wrap {
-    @apply relative mx-auto max-w-7xl px-4;
-}
+@layer app{
+  .wrap {
+      @apply relative mx-auto max-w-3xl px-4 lg:px-0;
+  }
 
-.btn,
-.badge {
-    @apply text-gray-500;
+  .btn,
+  .badge {
+      @apply text-gray-500;
+  }
 }
