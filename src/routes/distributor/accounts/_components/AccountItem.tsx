@@ -10,7 +10,7 @@ export const AccountItem: FC<{ item: Account }> = ({ item }) => {
         <div class="
           [&_.label]:text-xs md:[&_.label]:text-sm [&_.label]:text-gray-500 [&_.label]:leading-8
           [&_.value]:font-semibold [&_.value]:leading-8
-          flex flex-col md:flex-row gap-2
+          flex flex-col md:flex-row gap-4
           ">
           <div class="basis-1/2">
             <div class="label">
@@ -33,8 +33,8 @@ export const AccountItem: FC<{ item: Account }> = ({ item }) => {
             <div class="value text-gray-400">{item.phone}</div>
           </div>
         </div>
-        <div class="border-t border-gray-200">
-          <a href={`/distributor/accounts/${item.id}/manage`} class="py-2 pb-1 tooltip tooltip-top tooltip-start" data-tip="Manage">
+        <div class="border-t border-gray-200 h-10 content-end">
+          <a href={`/distributor/accounts/${item.id}/manage`} class="tooltip tooltip-top tooltip-start" data-tip="Manage">
             <Icon icon="ph:stack"/>
           </a>
         </div>
