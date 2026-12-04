@@ -1,33 +1,29 @@
-import { DashboardHeader } from "@/components/DashboardHeader.js";
+import { DashboardHeader } from "@components/DashboardHeader";
 import { Hono } from "hono";
 import {
-  FreezerAddForm,
-  FreezerDataList,
-  FreezerToolbar,
-  Pagination,
-} from "./freezers.component.js";
-import { getAllAsync } from "./freezers.handler.js";
+    FreezerAddForm,
+    FreezerList,
+    FreezerToolbar,
+    Pagination,
+} from "./_components/index";
+import { getAllAsync } from "./freezers.handler";
 
 const freezerRouter = new Hono();
 
 freezerRouter.get("/", async (c) => {
-  const data = await getAllAsync();
-  return c.render(
-    <>
-      <DashboardHeader header="Freezer Management" icon="ph:browser" />
-      <FreezerToolbar />
+    const data = await getAllAsync();
+    return c.render(
+        <>
+            <DashboardHeader header="Freezer Management" icon="ph:fridge" />
+            <FreezerToolbar />
+            <FreezerList items={data} />
+            <Pagination />
 
-      <div class="flex flex-col gap-4">
-        <FreezerDataList items={data} />
-      </div>
-
-      <Pagination />
-
-      {/* drawers */}
-      <FreezerAddForm />
-    </>,
-    { title: "Freezers" },
-  );
+            {/* drawer components */}
+            <FreezerAddForm />
+        </>,
+        { title: "Freezers" },
+    );
 });
 
 export default freezerRouter;
