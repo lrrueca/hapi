@@ -4,7 +4,9 @@
 
 @layer theme, base, components, app, utilities;
 
+@import "./app.css" layer(app);
 @import 'tailwindcss';
+
 @plugin 'daisyui' {
     themes: light --default;
 }
@@ -30,15 +32,4 @@
         -moz-appearance: textfield;
         appearance: textfield;
     }
-}
-
-@layer app{
-  .wrap {
-      @apply relative mx-auto max-w-3xl px-4 lg:px-0;
-  }
-
-  .btn,
-  .badge {
-      @apply text-gray-500;
-  }
 }
