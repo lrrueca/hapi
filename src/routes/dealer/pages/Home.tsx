@@ -1,12 +1,20 @@
 import type { FC } from 'hono/jsx';
 import Layout from '../components/Layout';
 import Product from '../components/Home/Product';
+import Search from '../components/Home/Search';
+import Categories from '../components/Home/Categories';
 import mockProducts from '@lib/seed/products.json';
 
 const Home: FC = () => {
     return (
         <Layout>
-            <div class="mb-4 font-medium">Product Catalog</div>
+            <div class="mb-4 flex flex-col gap-4">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div class="font-medium">Product Catalog</div>
+                    <Search />
+                </div>
+                <Categories />
+            </div>
             <div class="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {mockProducts.map((product: Json) => (
                     <Product product={product} />
