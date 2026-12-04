@@ -20,9 +20,9 @@ export const renderer = jsxRenderer(({ title, children }) => {
           href="/Selecta_2003.svg"
         />
         {import.meta.env.PROD ? (
-          <Link rel="stylesheet" href="/assets/lib.css" />
+          <Link rel="stylesheet" href="/assets/style.css" />
         ) : (
-          <Link rel="stylesheet" href="/src/styles/lib.css" />
+          <Link rel="stylesheet" href="/src/styles/style.css" />
         )}
         <Style />
         <title>{title}</title>
