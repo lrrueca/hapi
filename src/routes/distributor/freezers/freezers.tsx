@@ -14,7 +14,7 @@ freezerRouter.get("/", async (c) => {
     const data = await getAllAsync();
     return c.render(
         <>
-            <DashboardHeader header="Freezer Management" icon="ph:fridge" />
+            <DashboardHeader header="Freezer Management" icon="ph:browser" />
             <FreezerToolbar />
             <FreezerList items={data} />
             <Pagination />
