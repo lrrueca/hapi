@@ -3,12 +3,12 @@
 /* Accounts, Users, Freezers etc.
 */
 
-:where(.user-list, .freezer-list) {
+:where(.account-list, .user-list, .freezer-list) {
   @apply **:font-semibold **:leading-8 **:text-balance **:text-gray-400;
   @apply grid grid-cols-1 gap-4;
 }
 
-:where(.user-item, .freezer-item) {
+:where(.account-item, .user-item, .freezer-item) {
   @apply p-4 pb-0 rounded bg-base-100;
 
   :where(.wrapper) {
