@@ -5,7 +5,7 @@ import _ from "lodash";
 const UserItem: FC<{ item: User }> = ({item}) => {
   return (
   <li class="p-4 pb-0 border border-gray-400 rounded ">
-      <div class="*:leading-8 *:text-balance*
+      <div class="*:leading-8 *:text-balance
         [&_.label]:text-xs [&_.label]:border-t [&_.label]:w-full
         [&_.label]:text-gray-500 [&_.label]:border-gray-200
         md:[&_.label]:text-sm
@@ -13,7 +13,7 @@ const UserItem: FC<{ item: User }> = ({item}) => {
         flex flex-col md:flex-row gap-4
         ">
         <div class="basis-1/2">
-          <div class="label border-none">Id:</div>
+          <div class="label">Id:</div>
           <div class="value">{item.id}</div>
           <div class="text-gray-500 text-xl font-semibold leading-8 lg:text-2xl">
             {`${item.firstName} ${item.middleName} ${item.lastName}`}
@@ -24,7 +24,7 @@ const UserItem: FC<{ item: User }> = ({item}) => {
           <div class="value">{item.isActive === true ? "Active" : "Idle"}</div>
        </div>
         <div class="basis-1/2">
-          <div class="label md:border-none">Address:</div>
+          <div class="label">Address:</div>
           <div class="value">{item.addressLine1}</div>
           <div class="value">{item.addressLine2}</div>
           <div class="label">Phone:</div>

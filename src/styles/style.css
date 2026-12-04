@@ -2,10 +2,11 @@
 @import '@fontsource/poppins/500.css';
 @import '@fontsource/poppins/600.css';
 
-@layer theme, base, components, app, utilities;
+@layer theme, base, components, app, mgt, utilities;
 
-@import "./app.css" layer(app);
 @import 'tailwindcss';
+@import "./app.css" layer(app);
+@import "./mgt.css" layer(mgt);
 
 @plugin 'daisyui' {
     themes: light --default;

@@ -1,12 +1,12 @@
-import { DashboardHeader } from "@/components/DashboardHeader.js";
+import { DashboardHeader } from "@components/DashboardHeader";
 import { Hono } from "hono";
 import {
-  UserAddForm,
-  UserList,
-  UserToolbar,
-  Pagination,
-} from "./users.component.js";
-import { getAllAsync } from "./users.handler.js";
+    Pagination,
+    UserAddForm,
+    UserList,
+    UserToolbar,
+} from "./_components/index";
+import { getAllAsync } from "./users.handler";
 
 const userRouter = new Hono();
 

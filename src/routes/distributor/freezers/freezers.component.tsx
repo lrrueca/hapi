@@ -1,6 +1,4 @@
 import { Icon } from "@/components/Icon.js";
-import type { Account, Freezer } from "@/lib/types.js";
-import { UserEditItem } from "@routes/distributor/users/users.component.js";
 import type { FC } from "hono/jsx";
 import _ from "lodash";
 
