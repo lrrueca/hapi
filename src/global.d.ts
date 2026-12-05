@@ -2,7 +2,7 @@ import 'typed-htmx';
 
 declare module 'hono/jsx' {
     namespace JSX {
-        interface HTMLAttributes extends HtmxAttributes {}
+        interface HTMLAttributes extends HtmxAttributes { }
     }
 }
 
@@ -49,6 +49,18 @@ declare global {
         yearModel: number;
         barcode: string;
         distributorId: string;
+        createdAt: Date | string;
+        updatedAt: Date | string;
+        deletedAt: Date | string | null;
+    }
+
+    interface Cabcon {
+        id: string;
+        codeMonth: string;
+        status: boolean;
+        startDate: Date | string;
+        endDate: Date | string;
+        authorId: string;
         createdAt: Date | string;
         updatedAt: Date | string;
         deletedAt: Date | string | null;
