@@ -3,7 +3,7 @@ import { jsxRenderer } from "hono/jsx-renderer";
 
 import Main from "./_components/DashboardLayout.js";
 import accountsRouter from "./accounts/accounts.js";
-import cabconCodeRouter from "./cabconCode/cabconCode.js";
+import cabconRouter from "./cabcon/cabconCode.js";
 import dashboardRouter from "./dashboard/dashboard.js";
 import deploymentRouter from "./deployments/deployments.js";
 import freezerRouter from "./freezers/freezers.js";
@@ -24,6 +24,6 @@ distributorRouter.route("/accounts", accountsRouter);
 distributorRouter.route("/users", userRouter);
 distributorRouter.route("/freezers", freezerRouter);
 distributorRouter.route("/deployments", deploymentRouter);
-distributorRouter.route("/cabcon/code", cabconCodeRouter);
+distributorRouter.route("/cabcon/code", cabconRouter);
 
 export default distributorRouter;
