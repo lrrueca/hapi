@@ -66,5 +66,25 @@ declare global {
         deletedAt: Date | string | null;
     }
 
+    interface DeploymentItem {
+        id: string;
+        freezer: Freezer;
+    }
+
+    interface Deployment {
+        id: string;
+        originId: string;
+        originStatus: string;
+        destinationId: string;
+        destinationStatus: string;
+        destinationAddressLine1: string;
+        destinationAddressLine2: string;
+        deploymentDate: Date | string;
+        createdAt: Date | string;
+        updatedAt: Date | string;
+        deletedAt: Date | string | null;
+        deploymentItems: DeploymentItem[];
+    }
+
     type Json = { [key: string]: any };
 }

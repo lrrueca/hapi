@@ -1,11 +1,11 @@
 /* Stylesheet defining visual styles for distributor and dealer management related pages,
-   covering Accounts, Users, Freezers, and Cabcon listings etc. */
+   covering Accounts, Users, Freezers, Deployments, and Cabcon listings etc. */
 
-:where(.account-list, .user-list, .freezer-list, .cabcon-list) {
+:where(.account-list, .user-list, .freezer-list, .deployment-list, .cabcon-list) {
   @apply grid grid-cols-1 gap-4;
 }
 
-:where(.account-item, .user-item, .freezer-item, .cabcon-item) {
+:where(.account-item, .user-item, .freezer-item, .deployment-item, .cabcon-item) {
   @apply **:font-semibold **:leading-8 **:text-balance **:text-gray-400;
   @apply p-4 pb-0 rounded bg-base-100;
 
