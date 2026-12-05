@@ -1,14 +1,12 @@
-/* This is a stylesheet where classes are to be used for
-/* distributor and dealer management related pages such as
-/* Accounts, Users, Freezers etc.
-*/
+/* Stylesheet defining visual styles for distributor and dealer management related pages,
+   covering Accounts, Users, Freezers, and Cabcon listings etc. */
 
-:where(.account-list, .user-list, .freezer-list) {
-  @apply **:font-semibold **:leading-8 **:text-balance **:text-gray-400;
+:where(.account-list, .user-list, .freezer-list, .cabcon-list) {
   @apply grid grid-cols-1 gap-4;
 }
 
-:where(.account-item, .user-item, .freezer-item) {
+:where(.account-item, .user-item, .freezer-item, .cabcon-item) {
+  @apply **:font-semibold **:leading-8 **:text-balance **:text-gray-400;
   @apply p-4 pb-0 rounded bg-base-100;
 
   :where(.wrapper) {
