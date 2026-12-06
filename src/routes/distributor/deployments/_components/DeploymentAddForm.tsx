@@ -1,78 +1,70 @@
-import { Icon } from "@components/Icon";
-import type { FC } from "hono/jsx";
-import { deploymentOriginStatusOptions, deploymentDestinationStatusOptions } from "@lib/config/deployment.config";
-
+import { Icon } from '@components/Icon';
+import type { FC } from 'hono/jsx';
 
 export const DeploymentAddForm: FC = () => {
   return (
     <div class="drawer drawer-end">
-      <input id="drawer-add-deployment-form" type="checkbox" class="drawer-toggle" />
+      <input
+        id="drawer-add-deployment-form"
+        type="checkbox"
+        class="drawer-toggle"
+      />
       <div class="drawer-side">
         <label
           for="drawer-add-deployment-form"
           aria-label="close sidebar"
           class="drawer-overlay"
         />
-        <div class="menu bg-base-200 min-h-full w-80 p-4 relative">
-          <div class="w-min absolute right-0">
+        <div class="menu bg-base-200 relative min-h-full w-80 p-4">
+          <div class="absolute right-0 w-min">
             <label
               for="drawer-add-deployment-form"
-              class="btn btn-ghost hover:[background:none] hover:[border:none] hover:[outline:none] hover:[box-shadow:none]"
+              class="btn btn-ghost hover:[box-shadow:none] hover:[outline:none] hover:[background:none] hover:[border:none]"
             >
               <Icon icon="ph:x" />
             </label>
           </div>
 
           <div>
-           <h1>New Deployment</h1>
+            <form action="/distributor/deployments/account/search"
+              method="get"
+              hx-get="/distributor/deployments/account/search"
+              hx-target="#destination-account"
+              hx-swap="outerHTML"
+            >
+              <fieldset class="fieldset bg-base-200 border-base-300 rounded-box mt-10 w-full border p-4">
+                <legend class="fieldset-legend">Destination</legend>
 
-           <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4 mt-10">
-             <legend class="fieldset-legend">Origin</legend>
+                <label for="deployment-date" class="label">
+                  Deployment Date
+                </label>
+                <input
+                  id="deployment-date"
+                  type="date"
+                  class="input"
+                  placeholder="Deployment Date"
+                  required
+                />
 
-             <label for="deployment-date" class="label">
-               Deployment Date
-             </label>
-             <input id="deployment-date" type="text" class="input" placeholder="Deployment Date" required />
-              <label class="input validator">
-                <input type="search" required placeholder="Search origin by account id"/>
-              </label>
-              <button class="btn btn-outline">Search</button>
-           </fieldset>
+                <label for="destination-account-id" class="label">
+                  Account Id
+                </label>
+                <input
+                  id="destination-account-id"
+                  name="id"
+                  type="search"
+                  class="input"
+                  placeholder="Search Destination Account Id"
+                  required
+                />
+                <button type="submit" class="mt-2 btn btn-outline">Search</button>
+              </fieldset>
+            </form>
+          </div>
 
-           <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4 mt-10">
-             <legend class="fieldset-legend">Destination</legend>
-
-             <label for="deployment-origin" class="label">Destination</label>
-             <input
-               id="deployment-origin"
-               type="text"
-               class="input"
-               placeholder="Enter Origin Account Id"
-               required
-             />
-
-             <label for="deployment-origin-status" class="label">
-               Origin Status
-             </label>
-             <select id="deployment-origin-status" class="select">
-               <option selected disabled>
-                 Select Origin Status
-               </option>
-               {Object.entries(deploymentOriginStatusOptions[0]).map(
-                 ([value, label]) => (
-                   <option key={value} value={value}>
-                     {label}
-                   </option>
-                 ),
-               )}
-             </select>
-             <input type="search" placeholder="Search Or" />
-           </fieldset>
-
-           <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4 mt-10">
-             <legend class="fieldset-legend">Submit</legend>
-             <button class="btn btn-neutral mt-4">Submit</button>
-           </fieldset>
+          {/* account found section */}
+          <div id="destination-account" class="px-4 leading-10">
+            No account has been searched...
           </div>
         </div>
       </div>
