@@ -12,7 +12,7 @@ export const AccountItem: FC<{ item: Account }> = ({ item }) => {
             <div class="label label-id">
               {`Id: ${item.id}`}
               <span class="ml-2 tooltip tooltip-top tooltip-start" data-tip="Copy">
-                <Icon icon="ph:copy-simple" width="16"/>
+                <Icon icon="ph:copy-simple" width="16" />
               </span>
             </div>
             <div class="value-highlight">{item.name}</div>
@@ -27,9 +27,12 @@ export const AccountItem: FC<{ item: Account }> = ({ item }) => {
             <div>{item.phone}</div>
           </div>
         </div>
-        <div class="actions">
+        <div class="actions *:inline-10">
           <a href={`/distributor/accounts/${item.id}/manage`} class="tooltip tooltip-top tooltip-start" data-tip="Manage">
-            <Icon icon="ph:stack"/>
+            <Icon icon="ph:stack" />
+          </a>
+          <a href={`/distributor/deployments/destination-account/${item.id}`} class="tooltip tooltip-top tooltip-start" data-tip="Deploy">
+            <Icon icon="ph:truck" />
           </a>
         </div>
       </li>
