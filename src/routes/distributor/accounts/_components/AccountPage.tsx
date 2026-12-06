@@ -24,7 +24,7 @@ export const AccountPage: FC<{
         {/* freezers-section */}
         <input type="radio" name="tab" class="tab" aria-label="Freezers" />
         <div class="tab-content bg-base-100 border-base-300 p-4">
-          <FreezerList items={item.freezers} />
+          <FreezerList accountId={item.account.id} items={item.freezers} />
         </div>
 
         {/* users-section */}
