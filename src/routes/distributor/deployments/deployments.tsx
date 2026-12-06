@@ -8,6 +8,7 @@ import {
 } from './_components/index';
 import { getAccountById, getAllAsync, getFreezerById } from './deployments.handler';
 import _ from 'lodash';
+import { deploymentOriginStatusOptions } from '@lib/config/deployment.config';
 
 const deploymentRouter = new Hono();
 
@@ -42,40 +43,65 @@ deploymentRouter.get('/destination-account/:id', async (c) => {
   }
 
   return c.render(
-    <div class="p-4 *:text-sm *:text-gray-400 *:font-semibold *:leading-8 row-span-full bg-base-100">
-      <div class="p-2">
-        <div class="text-sm">Id: {account.id}</div>
-        <div class="text-gray-500 text-lg">{account.name}</div>
-        <div>{_.startCase(account.type)}</div>
-        <div>{account.addressLine1}</div>
-        <div>{account.addressLine2}</div>
-        <div>Phone: {account.phone}</div>
+    <div class="p-4 *:text-sm *:text-gray-400 *:font-semibold *:leading-8
+      row-span-full bg-base-100">
+
+      {/* account-section */}
+      <div class="p-2 flex flex-col md:flex-row md:gap-4">
+        <div class="md:basis-1/2">
+          <div class="text-sm">Id: {account.id}</div>
+          <div class="text-gray-500 text-lg">{account.name}</div>
+          <div>{_.startCase(account.type)}</div>
+        </div>
+        <div class="md:basis-1/2">
+          <div class="text-sm">Address:</div>
+          <div>{account.addressLine1}</div>
+          <div>{account.addressLine2}</div>
+          <div>Phone: {account.phone}</div>
+        </div>
       </div>
-      <div class="*:font-normal p-2 px-4 w-full rounded border-gray-200 bg-gray-50">
+
+      {/* form-section*/}
+      <div class="*:font-normal p-4 w-full rounded border-gray-200 bg-gray-50
+        flex flex-col md:flex-row md:gap-4
+        ">
         <form
           action="/distributor/deployments/freezer/search"
           method="get"
           hx-get="/distributor/deployments/freezer/search"
           hx-target="#add-freezer"
           hx-swap="outerHTML"
+          class="*:block md:basis-1/2"
         >
-          <label for="search-freezer">Search Freezer</label>
+          <label for="deployment-status" class="label">Deployment Status</label>
+          <select id="deployment-status" class="input">
+            {Object.entries(deploymentOriginStatusOptions[0]).map(([value, label], i) => (
+              <option key={value} value={value} selected={i === 0}>
+                {label}
+              </option>
+            ))}
+          </select>
+
+          <label for="search-freezer" class="label">Search Freezer</label>
           <input
             id="search-freezer"
             name="id"
             type="search"
-            class="w-full input"
+            class="input"
             placeholder="Enter freezer id"
             required
           />
-          <div class="my-4 mb-2 w-full flex flex-row justify-evenly gap-2 *:w-[8ch]">
-            <button type="submit" class="btn btn-sm btn-outline text-gray-400 border-gray-400">Search</button>
-            <button type="reset" class="btn btn-sm btn-outline text-gray-400 border-gray-400">Clear</button>
+          <div class="my-4 mb-2 flex flex-row justify-evenly gap-2 *:w-[8ch]">
+            <button type="submit" class="btn btn-sm md:btn-md btn-outline text-gray-400 border-gray-400">Search</button>
+            <button type="reset" class="btn btn-sm md:btn-md btn-outline text-gray-400 border-gray-400 ml-4">Clear</button>
+            <button type="submit" class="btn btn-sm md:btn-md btn-neutral ml-4" disabled>Submit</button>
           </div>
         </form>
+        <div id="add-freezer" class="md:basis-1/2" />
       </div>
-      <div id="add-freezer" />
-      <div>
+
+      {/* freezer-list-section */}
+      <div class="basis-full">
         <ul id="deployment-items" class="mt-2">
           <li>Freezer List: 0</li>
         </ul>
@@ -129,22 +155,22 @@ deploymentRouter.get('/freezer/search', async (c) => {
   // `hx-vals`) and the response is swapped into `#deployment-items` with
   // `beforeend` so the list grows instead of being replaced.
   return c.html(
-    <div id="add-freezer" class="mt-4 p-4 rounded bg-gray-50">
-      <div class="*:leading-6">
-        <div class="text-xs text-gray-400">Id: {freezer.id}</div>
+    <div id="add-freezer" class="mt-4 md:m-0 w-full md:basis-1/2 rounded bg-gray-50">
+      <div class="*:leading-6 md:*:leading-8">
+        <div class="text-xs md:text-sm text-gray-400">Id: {freezer.id}</div>
         <div class="text-sm text-gray-500 font-semibold">
           {`${freezer.capacity}${freezer.unit} ${_.startCase(freezer.brand)} - ${_.startCase(freezer.model)}`}
         </div>
-        <div class="text-xs text-gray-400">{freezer.barcode}</div>
+        <div class="text-xs md:text-sm text-gray-400">{freezer.barcode}</div>
       </div>
-      <div class="my-4 mb-0 flex flex-row justify-evenly gap-2 *:w-[ch]">
+      <div class="my-4 mb-0 md:mt-16 *:w-[8ch]">
         <button
           type="button"
           hx-post="/distributor/deployments/freezer/add"
           hx-vals={JSON.stringify({ id: freezer.id })}
           hx-target="#deployment-items"
           hx-swap="beforeend"
-          class="btn btn-sm btn-neutral"
+          class="btn btn-sm md:btn-md btn-neutral"
         >
           Add
         </button>
@@ -153,7 +179,7 @@ deploymentRouter.get('/freezer/search', async (c) => {
           hx-delete="/distributor/deployments/freezer/close"
           hx-target="#add-freezer"
           hx-swap="outerHTML"
-          class="btn btn-sm btn-outline"
+          class="btn btn-sm md:btn-md btn-outline ml-4"
         >
           Close
         </button>
@@ -182,19 +208,26 @@ deploymentRouter.post('/freezer/add', async (c) => {
   }
 
   return c.html(
-    <li class="*:leading-6 p-2 not-first:border-t border-gray-200">
-      <div class="text-xs text-gray-400">Id: {freezer.id}</div>
-      <div class="text-sm text-gray-500 font-semibold">
-        {`${freezer.capacity}${freezer.unit} ${_.startCase(freezer.brand)} - ${_.startCase(freezer.model)}`}
+    <li class="**:leading-6 p-2 not-first:border-t border-gray-200">
+      <div class="flex flex-col md:flex-row">
+        <div class="md:basis-1/2">
+          <div class="text-xs lg:text-sm text-gray-400">Id: {freezer.id}</div>
+          <div class="text-sm lg:text-lg text-gray-500 font-semibold">
+            {`${freezer.capacity}${freezer.unit} ${_.startCase(freezer.brand)} - ${_.startCase(freezer.model)}`}
+          </div>
+        </div>
+        <div class="md:basis-1/2">
+          <div class="text-xs lg:text-sm">Year Model: {freezer.yearModel}</div>
+          <div class="text-xs lg:text-sm">Barcode: {freezer.barcode}</div>
+        </div>
       </div>
-      <div class="text-xs text-gray-400">{freezer.barcode}</div>
       <button
         type="button"
         hx-delete="/distributor/deployments/freezer/delete"
         hx-vals={JSON.stringify({ id: freezer.id })}
         hx-target="closest li"
         hx-swap="outerHTML"
-        class="my-2 btn btn-sm btn-outline btn-error w-full"
+        class="my-2 btn btn-sm md:btn-md btn-outline btn-error w-full md:w-[12ch]"
       >
         Delete
       </button>
