@@ -14,16 +14,22 @@ export const DeploymentItem: FC<{ item: DeploymentWithAccounts }> = ({
       <li class="deployment-item">
         <div class="wrapper">
           <div>
-            <div class="label label-id">Id: {deployment.id}</div>
-            <div class="value-highlight">{destination?.name}</div>
-            <div class="label">Origin:</div>
-            <div>{origin?.name}</div>
-            <div class="label">Origin Status:</div>
-            <div>{_.startCase(deployment.originStatus)}</div>
-            <div class="label">Destination Status:</div>
-            <div>{_.startCase(deployment.destinationStatus)}</div>
-            <div class="label">Deployment Date:</div>
+            <div class="label border-none">Deployment Date:</div>
             <div>{String(deployment.deploymentDate)}</div>
+            <div class="label">Id: {deployment.id}</div>
+            <div class="value-highlight">{destination?.name}</div>
+
+            <div class="flex flex-row gap-2 border-t border-gray-200">
+              <span class="basis-1/2">
+                <div class="label border-none">Origin Status:</div>
+                <div>{_.startCase(deployment.originStatus)}</div>
+              </span>
+              <span class="basis-1/2">
+                <div class="label border-none">Destination Status:</div>
+                <div>{_.startCase(deployment.destinationStatus)}</div>
+              </span>
+            </div>
+
           </div>
           <div>
             <div class="label">Freezers:</div>
