@@ -2,7 +2,7 @@ import { Icon } from "@/components/Icon";
 import type { FC } from "hono/jsx";
 import _ from "lodash";
 
-const FreezerItem: FC<{ item: Freezer }> = ({item}) => {
+const FreezerItem: FC<{ item: Freezer }> = ({ item }) => {
   return (
     <li class="p-4 pb-0 border border-gray-400 rounded ">
       <div class="*:leading-8 *:text-balance*
@@ -29,15 +29,15 @@ const FreezerItem: FC<{ item: Freezer }> = ({item}) => {
       </div>
       {/* action-row */}
       <div class="border-t border-gray-200 h-16 content-center">
-          <button class="btn btn-outline border-gray-500 text-gray-500">
-            For Pullout
-          </button>
+        <button class="btn btn-outline border-gray-500 text-gray-500">
+          For Pullout
+        </button>
       </div>
     </li>
- )
+  )
 }
 
-export const FreezerList: FC<{ items: Freezer[] }> = ({ items }) => {
+export const FreezerList: FC<{ accountId: string; items: Freezer[] }> = ({ accountId, items }) => {
   return (
     <ul class="grid grid-cols-1 gap-4">
       {/* top-row section */}
@@ -47,15 +47,15 @@ export const FreezerList: FC<{ items: Freezer[] }> = ({ items }) => {
           class="ml-auto tooltip tooltip-top tooltip-end"
           data-tip="Deploy A Freezer"
         >
-          <button class="btn btn-neutral">
-              <Icon icon="ph:truck" />
-          </button>
+          <a href={`/distributor/deployments/destination-account/${accountId}`} class="btn btn-neutral">
+            <Icon icon="ph:truck" />
+          </a>
         </span>
       </li>
 
       {/* freezer list */}
       {items.slice(0, 3).map((item, idx) => (
-        <FreezerItem item={item} key={idx}/>
+        <FreezerItem item={item} key={idx} />
       ))}
     </ul>
   );
