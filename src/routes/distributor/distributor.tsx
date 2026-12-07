@@ -7,6 +7,7 @@ import cabconRouter from "./cabcon/cabconCode.js";
 import dashboardRouter from "./dashboard/dashboard.js";
 import deploymentRouter from "./deployments/deployments.js";
 import freezerRouter from "./freezers/freezers.js";
+import pulloutRouter from "./pullout/pullout.js";
 import userRouter from "./users/users.js";
 
 export const distributorRouter = new Hono();
@@ -24,6 +25,7 @@ distributorRouter.route("/accounts", accountsRouter);
 distributorRouter.route("/users", userRouter);
 distributorRouter.route("/freezers", freezerRouter);
 distributorRouter.route("/deployments", deploymentRouter);
+distributorRouter.route("/pullout", pulloutRouter);
 distributorRouter.route("/cabcon/code", cabconRouter);
 
 export default distributorRouter;
