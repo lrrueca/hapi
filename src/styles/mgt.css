@@ -7,7 +7,8 @@
     .freezer-list,
     .deployment-list,
     .cabcon-list,
-    .pullout-list
+    .pullout-list,
+    .subject-for-pullout-list
 ) {
     @apply grid grid-cols-1 gap-4;
 }
@@ -18,7 +19,8 @@
     .freezer-item,
     .deployment-item,
     .cabcon-item,
-    .pullout-item
+    .pullout-item,
+    .subject-for-pullout-item
 ) {
     @apply **:leading-8 **:font-semibold **:text-balance **:text-gray-400;
     @apply bg-base-100 rounded p-4 pb-0;
