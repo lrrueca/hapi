@@ -1,0 +1,1758 @@
+[
+  {
+    "id": "01M91VQX71BZN647TCNW74SEAP",
+    "originId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+    "originStatus": "pending",
+    "destinationId": "01M8KPNPYE37QNNPS2J5C84RRF",
+    "destinationStatus": "pending",
+    "destinationAddressLine1": "60806 Yundt Pike Apt. 426",
+    "destinationAddressLine2": "Tyler, SD 11411, Mexico",
+    "pulloutDate": "Jan-01-2027, Fri",
+    "createdAt": "Jul-22-2025, Tue",
+    "updatedAt": "Nov-03-2025, Mon",
+    "deletedAt": null,
+    "pulloutItems": [
+      {
+        "id": "01M91VQX7102W3Q97V99H064MG",
+        "freezer": {
+          "id": "01M8KPNPYKHJFA26KH4YZGMB0Q",
+          "model": "swing-up freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2019,
+          "barcode": "01M8KPNPYK4ME2WDJYC7PA17GC",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Mar-08-2027, Mon",
+          "updatedAt": "Dec-22-2026, Tue",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX7135NEFQ2MHPMAAVEJ",
+        "freezer": {
+          "id": "01M8KPNPYPAJ93P61RBZE7ZJAV",
+          "model": "curved sliding-glass freezer",
+          "capacity": 18,
+          "unit": "cu",
+          "brand": "hiron",
+          "yearModel": 2025,
+          "barcode": "01M8KPNPYP9QH88XW3KMTWJV5K",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Feb-20-2027, Sat",
+          "updatedAt": "Jan-02-2026, Fri",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX71J8E6R0NMSZXXVWCH",
+        "freezer": {
+          "id": "01M8KPNPYP0MVV89B0EFH9PFX2",
+          "model": "swing-up freezer",
+          "capacity": 8,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2020,
+          "barcode": "01M8KPNPYPVDTXZ3VG41WFSRP6",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Aug-27-2027, Fri",
+          "updatedAt": "Sep-09-2027, Thu",
+          "deletedAt": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "01M91VQX720HH7YR65ZG0JQS3Y",
+    "originId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+    "originStatus": "cancelled",
+    "destinationId": "01M8KPNPYHCZ8AP9PBM2RV4C7Q",
+    "destinationStatus": "cancelled",
+    "destinationAddressLine1": "417 Vladimir Well Suite 801",
+    "destinationAddressLine2": "Nienowboro, IN 92717-2236, Saudi Arabia",
+    "pulloutDate": "Jan-27-2025, Mon",
+    "createdAt": "Dec-13-2025, Sat",
+    "updatedAt": "Aug-11-2025, Mon",
+    "deletedAt": null,
+    "pulloutItems": [
+      {
+        "id": "01M91VQX72976H5MY99E559KH9",
+        "freezer": {
+          "id": "01M8KPNPYBJWFESYWADMD2M5X4",
+          "model": "curved sliding-glass freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "liebherr",
+          "yearModel": 2018,
+          "barcode": "01M8KPNPYBSE133YF9GJFPS1FZ",
+          "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+          "createdAt": "Jan-02-2027, Sat",
+          "updatedAt": "Mar-02-2026, Mon",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72GEVD379CGT5QMCE7",
+        "freezer": {
+          "id": "01M8KPNPY7SRKTR8MJDC7W7PMK",
+          "model": "swing-up freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2022,
+          "barcode": "01M8KPNPY7JNCG6PH2RP0NP6T6",
+          "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+          "createdAt": "Mar-27-2027, Sat",
+          "updatedAt": "Feb-02-2026, Mon",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX7227DJ29B8YPEJ6X96",
+        "freezer": {
+          "id": "01M8KPNPY95ZX1H94PQVPKDP9D",
+          "model": "swing-up freezer",
+          "capacity": 18,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2025,
+          "barcode": "01M8KPNPY9BYCAVHK9P8F03TT3",
+          "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+          "createdAt": "Mar-23-2027, Tue",
+          "updatedAt": "Mar-31-2027, Wed",
+          "deletedAt": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "01M91VQX727QDPB057FT9BMGA4",
+    "originId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+    "originStatus": "pending",
+    "destinationId": "01M8KPNPYPGGHX36VFBANGPTGC",
+    "destinationStatus": "pending",
+    "destinationAddressLine1": "8238 Gavin Shoal Apt. 524",
+    "destinationAddressLine2": "Brockton, WA 55152-6658, Virgin Islands, British",
+    "pulloutDate": "Sep-14-2025, Sun",
+    "createdAt": "Jun-19-2025, Thu",
+    "updatedAt": "Oct-29-2026, Thu",
+    "deletedAt": null,
+    "pulloutItems": [
+      {
+        "id": "01M91VQX72DXXJCXC9K8YJNVT4",
+        "freezer": {
+          "id": "01M8KPNPYHVAV8SW1YT55KHKQ6",
+          "model": "sliding-glass freezer",
+          "capacity": 8,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2025,
+          "barcode": "01M8KPNPYHGF1B6A4M75ARVZ1K",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Oct-01-2026, Thu",
+          "updatedAt": "Apr-22-2027, Thu",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72FFAA1TKG96CBYJ9S",
+        "freezer": {
+          "id": "01M8KPNPYMKV1CP5ZD22GF5404",
+          "model": "curved sliding-glass freezer",
+          "capacity": 8,
+          "unit": "cu",
+          "brand": "hiron",
+          "yearModel": 2020,
+          "barcode": "01M8KPNPYM1DC6VY5S1QF06PYE",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Jul-19-2027, Mon",
+          "updatedAt": "Jul-02-2026, Thu",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72H51P32KYP5SXJ2Z3",
+        "freezer": {
+          "id": "01M8KPNPYM3HHM4W9EWEYB2E22",
+          "model": "curved sliding-glass freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "hiron",
+          "yearModel": 2026,
+          "barcode": "01M8KPNPYMSRZPEX2253W2BJ0B",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "May-23-2026, Sat",
+          "updatedAt": "Feb-22-2026, Sun",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72Y5D5C8A2HR8D92MF",
+        "freezer": {
+          "id": "01M8KPNPYJZJH6RNA9G99MKVFM",
+          "model": "curved sliding-glass freezer",
+          "capacity": 18,
+          "unit": "cu",
+          "brand": "liebherr",
+          "yearModel": 2020,
+          "barcode": "01M8KPNPYJZR5RYMKE0V4GG67G",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Jan-26-2026, Mon",
+          "updatedAt": "Dec-20-2026, Sun",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72BRX8CHFWSFDNVZC3",
+        "freezer": {
+          "id": "01M8KPNPYMD4WJJMR2TJ8AXPB2",
+          "model": "curved sliding-glass freezer",
+          "capacity": 12,
+          "unit": "cu",
+          "brand": "hiron",
+          "yearModel": 2020,
+          "barcode": "01M8KPNPYM47BMJFQ6P9Z41JK8",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Jul-27-2026, Mon",
+          "updatedAt": "Nov-06-2026, Fri",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72H4EW108QRB5MSQA6",
+        "freezer": {
+          "id": "01M8KPNPYJBES3GX5PYFPV0PR5",
+          "model": "sliding-glass freezer",
+          "capacity": 18,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2021,
+          "barcode": "01M8KPNPYJFY84PFH3TV9SWC71",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Apr-03-2027, Sat",
+          "updatedAt": "Jan-30-2027, Sat",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72QFJYKY5G5E59HP5P",
+        "freezer": {
+          "id": "01M8KPNPYN6KB7PJ1DAHMTVAHC",
+          "model": "curved sliding-glass freezer",
+          "capacity": 18,
+          "unit": "cu",
+          "brand": "hiron",
+          "yearModel": 2023,
+          "barcode": "01M8KPNPYNRT1SA64KRYRW28JV",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Aug-31-2026, Mon",
+          "updatedAt": "Jul-03-2026, Fri",
+          "deletedAt": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "01M91VQX72P7CVT6YSZ1QWVE3T",
+    "originId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+    "originStatus": "in-transit",
+    "destinationId": "01M8KPNPYM40WEZ4C953W1BHHG",
+    "destinationStatus": "to-receive",
+    "destinationAddressLine1": "752 S Front Street Suite 897",
+    "destinationAddressLine2": "Alanisborough, ID 97647, Cyprus",
+    "pulloutDate": "Dec-02-2026, Wed",
+    "createdAt": "Apr-03-2027, Sat",
+    "updatedAt": "Jul-03-2026, Fri",
+    "deletedAt": null,
+    "pulloutItems": [
+      {
+        "id": "01M91VQX72SN8WNWM97VHN0D6M",
+        "freezer": {
+          "id": "01M8KPNPYCK6H9YKVN6F99N96Y",
+          "model": "sliding-glass freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2025,
+          "barcode": "01M8KPNPYC64KZ0MAXC36M5ZEE",
+          "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+          "createdAt": "Aug-10-2027, Tue",
+          "updatedAt": "Jun-30-2026, Tue",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72CMG228QJHCG4BFHF",
+        "freezer": {
+          "id": "01M8KPNPYAC1HQJ260XDVE9ZD1",
+          "model": "swing-up freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "liebherr",
+          "yearModel": 2025,
+          "barcode": "01M8KPNPYAWAJMH03STGGP8FY1",
+          "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+          "createdAt": "May-11-2026, Mon",
+          "updatedAt": "Oct-20-2026, Tue",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72PH238SK3RMEWPF78",
+        "freezer": {
+          "id": "01M8KPNPY8FMHCEN3M8JVTTJDR",
+          "model": "swing-up freezer",
+          "capacity": 12,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2018,
+          "barcode": "01M8KPNPY8BNA5MTC1VXF1TRMM",
+          "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+          "createdAt": "May-26-2026, Tue",
+          "updatedAt": "Aug-10-2026, Mon",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX726BSHSY6WHWKCM8ZQ",
+        "freezer": {
+          "id": "01M8KPNPYCK6H9YKVN6F99N96Y",
+          "model": "sliding-glass freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2025,
+          "barcode": "01M8KPNPYC64KZ0MAXC36M5ZEE",
+          "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+          "createdAt": "Aug-10-2027, Tue",
+          "updatedAt": "Jun-30-2026, Tue",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72XJVSEASYMMRJRHQ3",
+        "freezer": {
+          "id": "01M8KPNPYAW2HPX9Q4D0PG0D8V",
+          "model": "swing-up freezer",
+          "capacity": 8,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2022,
+          "barcode": "01M8KPNPYAZT9WH8C9NN67FEBE",
+          "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+          "createdAt": "Jan-15-2027, Fri",
+          "updatedAt": "Jul-28-2027, Wed",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72550HACV3BGYJTDQH",
+        "freezer": {
+          "id": "01M8KPNPYA7WNNC2023HRFDSXY",
+          "model": "curved sliding-glass freezer",
+          "capacity": 18,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2025,
+          "barcode": "01M8KPNPYA4940SAAWCVKT4C87",
+          "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+          "createdAt": "Jun-01-2026, Mon",
+          "updatedAt": "Feb-19-2027, Fri",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72G53QGMJQNA1ECWWQ",
+        "freezer": {
+          "id": "01M8KPNPYAGG34Y8WZT2WQ3FW0",
+          "model": "sliding-glass freezer",
+          "capacity": 12,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2019,
+          "barcode": "01M8KPNPYA1DXPCAK2SXRQM2J2",
+          "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+          "createdAt": "Jul-19-2026, Sun",
+          "updatedAt": "Sep-02-2027, Thu",
+          "deletedAt": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "01M91VQX7238SJ6FJB4K5GGCTS",
+    "originId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+    "originStatus": "cancelled",
+    "destinationId": "01M8KPNPY7XR7J1H7P0QWF96NP",
+    "destinationStatus": "cancelled",
+    "destinationAddressLine1": "15284 The Grange Suite 837",
+    "destinationAddressLine2": "North Frank, AK 49503, Norway",
+    "pulloutDate": "Mar-17-2025, Mon",
+    "createdAt": "May-12-2025, Mon",
+    "updatedAt": "Feb-04-2025, Tue",
+    "deletedAt": null,
+    "pulloutItems": [
+      {
+        "id": "01M91VQX72K35QMXRKR7JHMRQ7",
+        "freezer": {
+          "id": "01M8KPNPYKEFW7NZCSQRGYQA04",
+          "model": "swing-up freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2021,
+          "barcode": "01M8KPNPYKEMKBYYT8RK1D6EDH",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Oct-27-2027, Wed",
+          "updatedAt": "Nov-02-2027, Tue",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX720R5HE4F7AE3G6EVZ",
+        "freezer": {
+          "id": "01M8KPNPYPXQMNJS9A6YQ04BD1",
+          "model": "curved sliding-glass freezer",
+          "capacity": 12,
+          "unit": "cu",
+          "brand": "hiron",
+          "yearModel": 2026,
+          "barcode": "01M8KPNPYP96S2QG9W3TK8J5DJ",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Apr-02-2026, Thu",
+          "updatedAt": "Feb-08-2027, Mon",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72KW2SNQMKH8QBC3G7",
+        "freezer": {
+          "id": "01M8KPNPYJK3G5BQ8KKWBHEYVQ",
+          "model": "curved sliding-glass freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2020,
+          "barcode": "01M8KPNPYJD3DJ5H4CHB4GGPM2",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Nov-11-2027, Thu",
+          "updatedAt": "May-10-2027, Mon",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72TE6VKS7CWAJG8D9W",
+        "freezer": {
+          "id": "01M8KPNPYJKSPSMRMHRBFEQA47",
+          "model": "swing-up freezer",
+          "capacity": 8,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2025,
+          "barcode": "01M8KPNPYJFGVCM4VHN4M7GWT0",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "May-11-2027, Tue",
+          "updatedAt": "May-27-2027, Thu",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX725SKB19NRX0856TW0",
+        "freezer": {
+          "id": "01M8KPNPYMD4WJJMR2TJ8AXPB2",
+          "model": "curved sliding-glass freezer",
+          "capacity": 12,
+          "unit": "cu",
+          "brand": "hiron",
+          "yearModel": 2020,
+          "barcode": "01M8KPNPYM47BMJFQ6P9Z41JK8",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Jul-27-2026, Mon",
+          "updatedAt": "Nov-06-2026, Fri",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72R13W55J93A6R7GHS",
+        "freezer": {
+          "id": "01M8KPNPYNYQ6W0NW8D2272CNT",
+          "model": "swing-up freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2020,
+          "barcode": "01M8KPNPYN964ZE7S68JE14ZVD",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Mar-18-2026, Wed",
+          "updatedAt": "Jan-16-2026, Fri",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72QQ95776ZF0MP7EEA",
+        "freezer": {
+          "id": "01M8KPNPYJKSPSMRMHRBFEQA47",
+          "model": "swing-up freezer",
+          "capacity": 8,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2025,
+          "barcode": "01M8KPNPYJFGVCM4VHN4M7GWT0",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "May-11-2027, Tue",
+          "updatedAt": "May-27-2027, Thu",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX724EDSM3CJA40DR0B0",
+        "freezer": {
+          "id": "01M8KPNPYMCX1XQ5SPNH8ZXWTD",
+          "model": "curved sliding-glass freezer",
+          "capacity": 8,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2018,
+          "barcode": "01M8KPNPYM88F7JHDNMWDZ08PA",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Aug-19-2027, Thu",
+          "updatedAt": "Apr-13-2027, Tue",
+          "deletedAt": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "01M91VQX72YXJ33EDGHAKFCFAC",
+    "originId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+    "originStatus": "delivered",
+    "destinationId": "01M8KPNPYJSB6RA0ZB6GPVAXTT",
+    "destinationStatus": "received",
+    "destinationAddressLine1": "7670 Rosa Row Suite 918",
+    "destinationAddressLine2": "Buena Park, AK 97391, Uganda",
+    "pulloutDate": "Apr-20-2025, Sun",
+    "createdAt": "Mar-24-2026, Tue",
+    "updatedAt": "Jan-07-2026, Wed",
+    "deletedAt": null,
+    "pulloutItems": [
+      {
+        "id": "01M91VQX72DRGTRCKXVC3XV820",
+        "freezer": {
+          "id": "01M8KPNPYFT9MDE3QBXND2MYEG",
+          "model": "curved sliding-glass freezer",
+          "capacity": 18,
+          "unit": "cu",
+          "brand": "liebherr",
+          "yearModel": 2022,
+          "barcode": "01M8KPNPYFWEYEH0FCXENJND2P",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Oct-25-2026, Sun",
+          "updatedAt": "Dec-22-2026, Tue",
+          "deletedAt": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "01M91VQX72HXS8JS5YWWAAY60T",
+    "originId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+    "originStatus": "pending",
+    "destinationId": "01M8KPNPYEG693N1JSA4RK2GY0",
+    "destinationStatus": "pending",
+    "destinationAddressLine1": "998 Schmidt Circle Suite 866",
+    "destinationAddressLine2": "Loyview, TX 32114-9857, Madagascar",
+    "pulloutDate": "Nov-01-2025, Sat",
+    "createdAt": "Jul-14-2025, Mon",
+    "updatedAt": "Apr-06-2025, Sun",
+    "deletedAt": null,
+    "pulloutItems": [
+      {
+        "id": "01M91VQX72YP4VF2V68XRTC3KK",
+        "freezer": {
+          "id": "01M8KPNPYJKSPSMRMHRBFEQA47",
+          "model": "swing-up freezer",
+          "capacity": 8,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2025,
+          "barcode": "01M8KPNPYJFGVCM4VHN4M7GWT0",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "May-11-2027, Tue",
+          "updatedAt": "May-27-2027, Thu",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72ZBZFPZKZDRKBK7YS",
+        "freezer": {
+          "id": "01M8KPNPYMPK0C0GEDDHTQVTAC",
+          "model": "swing-up freezer",
+          "capacity": 8,
+          "unit": "cu",
+          "brand": "hiron",
+          "yearModel": 2025,
+          "barcode": "01M8KPNPYMECX9S892MVDPG8GA",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Jun-29-2026, Mon",
+          "updatedAt": "Mar-21-2027, Sun",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX722NFXRN91WTKJ5K1C",
+        "freezer": {
+          "id": "01M8KPNPYNNXWEA3G599HFB5G9",
+          "model": "sliding-glass freezer",
+          "capacity": 18,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2018,
+          "barcode": "01M8KPNPYNA0RHNQ5A990Q8KBJ",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Jul-18-2026, Sat",
+          "updatedAt": "Jul-17-2027, Sat",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72AKK9AKZW0KFWC232",
+        "freezer": {
+          "id": "01M8KPNPYPABEDD5MS3FHFNX2W",
+          "model": "curved sliding-glass freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2022,
+          "barcode": "01M8KPNPYPQZRJM9TQHNXDJCQ0",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Aug-15-2026, Sat",
+          "updatedAt": "Dec-07-2026, Mon",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX721W3SSYCD3W25R0VG",
+        "freezer": {
+          "id": "01M8KPNPYP4Y1QKP91W2PJCY2F",
+          "model": "swing-up freezer",
+          "capacity": 8,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2026,
+          "barcode": "01M8KPNPYP79ANFH7TM9C29VG7",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Feb-07-2027, Sun",
+          "updatedAt": "Nov-09-2027, Tue",
+          "deletedAt": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "01M91VQX728E7KXV0CTNZYM2M3",
+    "originId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+    "originStatus": "processing",
+    "destinationId": "01M8KPNPYC3CT9J90A6J2P4PVG",
+    "destinationStatus": "processing",
+    "destinationAddressLine1": "13289 W 14th Street Suite 770",
+    "destinationAddressLine2": "Napa, NY 85464-5579, Mongolia",
+    "pulloutDate": "Jan-02-2026, Fri",
+    "createdAt": "Jul-19-2026, Sun",
+    "updatedAt": "Jul-21-2027, Wed",
+    "deletedAt": null,
+    "pulloutItems": [
+      {
+        "id": "01M91VQX72R5HG3M23YCM5CAWF",
+        "freezer": {
+          "id": "01M8KPNPYDR8N9BRNZY816J220",
+          "model": "curved sliding-glass freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "hiron",
+          "yearModel": 2020,
+          "barcode": "01M8KPNPYDZJBMV2SDEA84PTJB",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Sep-27-2026, Sun",
+          "updatedAt": "May-16-2026, Sat",
+          "deletedAt": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "01M91VQX72354358EMX2KY0GEG",
+    "originId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+    "originStatus": "delivered",
+    "destinationId": "01M8KPNPYG6CRNAMQKQ11934JS",
+    "destinationStatus": "received",
+    "destinationAddressLine1": "2352 W 6th Street Suite 821",
+    "destinationAddressLine2": "Port Breannachester, AL 29799-8690, Lesotho",
+    "pulloutDate": "Jul-01-2027, Thu",
+    "createdAt": "Aug-16-2025, Sat",
+    "updatedAt": "Apr-10-2027, Sat",
+    "deletedAt": null,
+    "pulloutItems": [
+      {
+        "id": "01M91VQX723VH2MYZYNCC19YRB",
+        "freezer": {
+          "id": "01M8KPNPYC14C9RWRF5MENYPYG",
+          "model": "sliding-glass freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "liebherr",
+          "yearModel": 2021,
+          "barcode": "01M8KPNPYC8RNE0XB7ZEYSNC9Q",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Feb-28-2027, Sun",
+          "updatedAt": "Apr-27-2026, Mon",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX725GRA8GH1SRXZEWY9",
+        "freezer": {
+          "id": "01M8KPNPYG4R055478TP2CDNYZ",
+          "model": "swing-up freezer",
+          "capacity": 18,
+          "unit": "cu",
+          "brand": "liebherr",
+          "yearModel": 2025,
+          "barcode": "01M8KPNPYGE1DAAD09F3PAPDM3",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "May-21-2027, Fri",
+          "updatedAt": "May-22-2027, Sat",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72YNMSNQ63C4B6X41T",
+        "freezer": {
+          "id": "01M8KPNPYE318P4D3667ZNF39G",
+          "model": "sliding-glass freezer",
+          "capacity": 18,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2020,
+          "barcode": "01M8KPNPYEKMWK6NERD7TQTCS5",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Nov-07-2026, Sat",
+          "updatedAt": "Jul-21-2027, Wed",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX7213CQB7KQVQP6ZWZR",
+        "freezer": {
+          "id": "01M8KPNPYFARB214JYKEQK4PD9",
+          "model": "sliding-glass freezer",
+          "capacity": 12,
+          "unit": "cu",
+          "brand": "liebherr",
+          "yearModel": 2022,
+          "barcode": "01M8KPNPYF5NVV8WFEQMEVPE73",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Oct-15-2026, Thu",
+          "updatedAt": "Apr-06-2026, Mon",
+          "deletedAt": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "01M91VQX72X174V1AMZV6AM7XM",
+    "originId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+    "originStatus": "cancelled",
+    "destinationId": "01M8KPNPY87WM5WM3JK01YKY7C",
+    "destinationStatus": "cancelled",
+    "destinationAddressLine1": "839 Graham Village Apt. 536",
+    "destinationAddressLine2": "Lake Myahshire, OH 80683-1913, Malawi",
+    "pulloutDate": "Feb-11-2026, Wed",
+    "createdAt": "May-29-2027, Sat",
+    "updatedAt": "Nov-01-2025, Sat",
+    "deletedAt": null,
+    "pulloutItems": [
+      {
+        "id": "01M91VQX72T9M7EBG9HN268FJP",
+        "freezer": {
+          "id": "01M8KPNPYKGD24TZ7412G78CYK",
+          "model": "curved sliding-glass freezer",
+          "capacity": 18,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2021,
+          "barcode": "01M8KPNPYKA5P06DS5KTM6PS2B",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Oct-12-2026, Mon",
+          "updatedAt": "Jan-06-2026, Tue",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX7217DD70MWAXE8ESCQ",
+        "freezer": {
+          "id": "01M8KPNPYKCCPNXQR8246E9MTG",
+          "model": "curved sliding-glass freezer",
+          "capacity": 12,
+          "unit": "cu",
+          "brand": "hiron",
+          "yearModel": 2023,
+          "barcode": "01M8KPNPYKKMWF66JDDZ9DJZJA",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Jul-29-2026, Wed",
+          "updatedAt": "Aug-27-2027, Fri",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72ANSC3TCW6XSXRHY9",
+        "freezer": {
+          "id": "01M8KPNPYKEFW7NZCSQRGYQA04",
+          "model": "swing-up freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2021,
+          "barcode": "01M8KPNPYKEMKBYYT8RK1D6EDH",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Oct-27-2027, Wed",
+          "updatedAt": "Nov-02-2027, Tue",
+          "deletedAt": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "01M91VQX72NTZ8CPQBENDCEJH3",
+    "originId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+    "originStatus": "delivered",
+    "destinationId": "01M8KPNPYF5AK6VFG47XD37RZJ",
+    "destinationStatus": "received",
+    "destinationAddressLine1": "270 Madison Street Suite 707",
+    "destinationAddressLine2": "Port Miguelbury, MT 62845-6211, Luxembourg",
+    "pulloutDate": "Jan-10-2027, Sun",
+    "createdAt": "Aug-03-2026, Mon",
+    "updatedAt": "Sep-10-2025, Wed",
+    "deletedAt": null,
+    "pulloutItems": [
+      {
+        "id": "01M91VQX72PSTRHQDJ25YTQPKH",
+        "freezer": {
+          "id": "01M8KPNPYC42NM8B1HA4NJD0WW",
+          "model": "swing-up freezer",
+          "capacity": 12,
+          "unit": "cu",
+          "brand": "hiron",
+          "yearModel": 2019,
+          "barcode": "01M8KPNPYCEF4S4EJSN6GVH9HP",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Oct-16-2027, Sat",
+          "updatedAt": "Feb-04-2027, Thu",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72KY4HEWDPPX8RDTC7",
+        "freezer": {
+          "id": "01M8KPNPYF8W12J9FGK3R1CKYJ",
+          "model": "swing-up freezer",
+          "capacity": 8,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2019,
+          "barcode": "01M8KPNPYFN5E27PRX9PBTW82T",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Jun-28-2027, Mon",
+          "updatedAt": "Aug-26-2027, Thu",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72HEG1TWPDKR8Q6YVC",
+        "freezer": {
+          "id": "01M8KPNPYD0R0P2KVXE8F70M4J",
+          "model": "curved sliding-glass freezer",
+          "capacity": 18,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2024,
+          "barcode": "01M8KPNPYDEM8EMWQ26FM2NNDE",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Dec-22-2025, Mon",
+          "updatedAt": "Dec-06-2025, Sat",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72Y4NFYYSJM973NZ6Y",
+        "freezer": {
+          "id": "01M8KPNPYE71TRHC2Y6GHEE4RK",
+          "model": "swing-up freezer",
+          "capacity": 12,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2022,
+          "barcode": "01M8KPNPYERSV1HG82BSF4YVM0",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Oct-05-2027, Tue",
+          "updatedAt": "Sep-04-2027, Sat",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72D3R23W4DXKPXSD75",
+        "freezer": {
+          "id": "01M8KPNPYH3XRHB16CBET98P95",
+          "model": "sliding-glass freezer",
+          "capacity": 18,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2021,
+          "barcode": "01M8KPNPYH3R4RTZQDCQP4T80S",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Aug-18-2027, Wed",
+          "updatedAt": "Sep-02-2027, Thu",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72F85NXH4456JBESZS",
+        "freezer": {
+          "id": "01M8KPNPYDNYNRJE006EQAB27G",
+          "model": "curved sliding-glass freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2026,
+          "barcode": "01M8KPNPYDVD9J2QAK4GFK5BRE",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "May-26-2026, Tue",
+          "updatedAt": "Mar-09-2026, Mon",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72K45YWX6VRMGQPSYZ",
+        "freezer": {
+          "id": "01M8KPNPYFRCVN4R3YS4RHVBCW",
+          "model": "sliding-glass freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2019,
+          "barcode": "01M8KPNPYFAMRVQ6H18JTQB93K",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Aug-04-2026, Tue",
+          "updatedAt": "Apr-22-2027, Thu",
+          "deletedAt": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "01M91VQX72DPCG8GY261RPFB9N",
+    "originId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+    "originStatus": "delivered",
+    "destinationId": "01M8KPNPYJSB6RA0ZB6GPVAXTT",
+    "destinationStatus": "received",
+    "destinationAddressLine1": "7670 Rosa Row Suite 918",
+    "destinationAddressLine2": "Buena Park, AK 97391, Uganda",
+    "pulloutDate": "Oct-07-2025, Tue",
+    "createdAt": "Mar-04-2025, Tue",
+    "updatedAt": "Sep-05-2027, Sun",
+    "deletedAt": null,
+    "pulloutItems": [
+      {
+        "id": "01M91VQX72PSFDPZ7EV5AFTYG9",
+        "freezer": {
+          "id": "01M8KPNPYBHVSJFXJSSWQ5T1YK",
+          "model": "swing-up freezer",
+          "capacity": 18,
+          "unit": "cu",
+          "brand": "hiron",
+          "yearModel": 2018,
+          "barcode": "01M8KPNPYBZVCCMHZTBB2VJZKT",
+          "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+          "createdAt": "Oct-08-2027, Fri",
+          "updatedAt": "Jul-27-2027, Tue",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72VSEXRZJZ9ZZKK2S3",
+        "freezer": {
+          "id": "01M8KPNPY8JK3HCBDA9QCW1XK4",
+          "model": "curved sliding-glass freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2022,
+          "barcode": "01M8KPNPY87FWBTP5NSKMXKXTT",
+          "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+          "createdAt": "Feb-09-2026, Mon",
+          "updatedAt": "Aug-30-2026, Sun",
+          "deletedAt": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "01M91VQX72XHPZ17QW47RZFG47",
+    "originId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+    "originStatus": "pending",
+    "destinationId": "01M8KPNPYGRREFJEZJG64C5RAF",
+    "destinationStatus": "pending",
+    "destinationAddressLine1": "23788 Jayden Brooks Suite 686",
+    "destinationAddressLine2": "Fayshire, UT 85845, Latvia",
+    "pulloutDate": "Jan-16-2026, Fri",
+    "createdAt": "Jun-29-2025, Sun",
+    "updatedAt": "Jan-14-2026, Wed",
+    "deletedAt": null,
+    "pulloutItems": [
+      {
+        "id": "01M91VQX723315X3EMCA72YPX9",
+        "freezer": {
+          "id": "01M8KPNPY7K2EDZMSEMWAV01F8",
+          "model": "swing-up freezer",
+          "capacity": 8,
+          "unit": "cu",
+          "brand": "hiron",
+          "yearModel": 2026,
+          "barcode": "01M8KPNPY7ANA3JEX4YXC4YHBT",
+          "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+          "createdAt": "Apr-01-2026, Wed",
+          "updatedAt": "Mar-13-2026, Fri",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72VQZ843K61C9JFC41",
+        "freezer": {
+          "id": "01M8KPNPYAG2F5AYQQEC2PQDZ5",
+          "model": "sliding-glass freezer",
+          "capacity": 8,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2023,
+          "barcode": "01M8KPNPYA7XN2WRW1YWA8CQNV",
+          "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+          "createdAt": "Jun-12-2026, Fri",
+          "updatedAt": "Oct-16-2027, Sat",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72QQY6355S3ZC519KX",
+        "freezer": {
+          "id": "01M8KPNPY8QBACT30XPQECY56M",
+          "model": "sliding-glass freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "liebherr",
+          "yearModel": 2025,
+          "barcode": "01M8KPNPY81ZXPW6T6EM2XBT0C",
+          "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+          "createdAt": "Sep-01-2026, Tue",
+          "updatedAt": "May-11-2027, Tue",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX722F4J7893K7P8JW66",
+        "freezer": {
+          "id": "01M8KPNPYA2QSAD7MNEYVCB2TA",
+          "model": "curved sliding-glass freezer",
+          "capacity": 12,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2018,
+          "barcode": "01M8KPNPYAVC5GS9SS1ZKPB6C8",
+          "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+          "createdAt": "Feb-23-2027, Tue",
+          "updatedAt": "Jun-30-2027, Wed",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX7270G0G0T0YQTY2QG4",
+        "freezer": {
+          "id": "01M8KPNPY8SYAPVMAQ6A156GVA",
+          "model": "curved sliding-glass freezer",
+          "capacity": 12,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2026,
+          "barcode": "01M8KPNPY8FADJF1014XH9M9NM",
+          "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+          "createdAt": "Mar-08-2026, Sun",
+          "updatedAt": "Jul-29-2027, Thu",
+          "deletedAt": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "01M91VQX72JFBHZ368SGYJEBK2",
+    "originId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+    "originStatus": "in-transit",
+    "destinationId": "01M8KPNPYE37QNNPS2J5C84RRF",
+    "destinationStatus": "to-receive",
+    "destinationAddressLine1": "60806 Yundt Pike Apt. 426",
+    "destinationAddressLine2": "Tyler, SD 11411, Mexico",
+    "pulloutDate": "Jul-08-2026, Wed",
+    "createdAt": "Jun-05-2025, Thu",
+    "updatedAt": "Feb-21-2027, Sun",
+    "deletedAt": null,
+    "pulloutItems": [
+      {
+        "id": "01M91VQX72992PVFK12KA04SQR",
+        "freezer": {
+          "id": "01M8KPNPYE5WDG891M3V8VNEWH",
+          "model": "swing-up freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2018,
+          "barcode": "01M8KPNPYE98VZ5794SKQK6XN4",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Apr-16-2026, Thu",
+          "updatedAt": "Aug-01-2026, Sat",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX729BGEC4M5WCNYCS9B",
+        "freezer": {
+          "id": "01M8KPNPYECKBPJCK4WZN62GDQ",
+          "model": "curved sliding-glass freezer",
+          "capacity": 12,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2026,
+          "barcode": "01M8KPNPYE5R7564DKGBRR2Q0P",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Apr-30-2026, Thu",
+          "updatedAt": "Nov-10-2026, Tue",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72CJ076EE2RDV3H25X",
+        "freezer": {
+          "id": "01M8KPNPYDVW2MJAZCRD3KF0ZP",
+          "model": "curved sliding-glass freezer",
+          "capacity": 18,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2019,
+          "barcode": "01M8KPNPYDJESZEGKFZHH3CHHN",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "May-27-2026, Wed",
+          "updatedAt": "Jun-19-2027, Sat",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX7201SZ03RWSBWVNWSX",
+        "freezer": {
+          "id": "01M8KPNPYD6WCTBFMHVF8G2ZMY",
+          "model": "curved sliding-glass freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2022,
+          "barcode": "01M8KPNPYDDNNDCQMK932AFDF6",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Dec-31-2025, Wed",
+          "updatedAt": "Jul-01-2026, Wed",
+          "deletedAt": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "01M91VQX72NK2BK6HSDA81QQ80",
+    "originId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+    "originStatus": "processing",
+    "destinationId": "01M8KPNPYKYMK46MHJZ1HFVMAQ",
+    "destinationStatus": "processing",
+    "destinationAddressLine1": "716 Schroeder Port Apt. 924",
+    "destinationAddressLine2": "Hahnfurt, OK 06929-0537, Bonaire, Sint Eustatius and Saba",
+    "pulloutDate": "Feb-26-2025, Wed",
+    "createdAt": "Aug-27-2027, Fri",
+    "updatedAt": "Dec-18-2026, Fri",
+    "deletedAt": null,
+    "pulloutItems": [
+      {
+        "id": "01M91VQX72HC8XXKW5R576NVEF",
+        "freezer": {
+          "id": "01M8KPNPYG62Q7XGXVTCTQRZ2T",
+          "model": "curved sliding-glass freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2025,
+          "barcode": "01M8KPNPYG5KJWRMPRDTBVQTV9",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Oct-16-2027, Sat",
+          "updatedAt": "Jan-28-2026, Wed",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX72J30BZ89EG020J0SM",
+        "freezer": {
+          "id": "01M8KPNPYDZ9SCG4SNRCDEXC5A",
+          "model": "curved sliding-glass freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "liebherr",
+          "yearModel": 2025,
+          "barcode": "01M8KPNPYD91EPKFJZK19Z5FA9",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "May-21-2026, Thu",
+          "updatedAt": "Jan-14-2026, Wed",
+          "deletedAt": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "01M91VQX739GBY214GH8QNBVAS",
+    "originId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+    "originStatus": "processing",
+    "destinationId": "01M8KPNPYBN9ESBD3ZCZ47Y6CT",
+    "destinationStatus": "processing",
+    "destinationAddressLine1": "79342 W Front Street Apt. 121",
+    "destinationAddressLine2": "St. Paul, IL 48242, Maldives",
+    "pulloutDate": "Jul-25-2027, Sun",
+    "createdAt": "Apr-06-2026, Mon",
+    "updatedAt": "Dec-19-2026, Sat",
+    "deletedAt": null,
+    "pulloutItems": [
+      {
+        "id": "01M91VQX730DYSW3C2NN2737V1",
+        "freezer": {
+          "id": "01M8KPNPYM0FW7YRXEN0S15VNK",
+          "model": "curved sliding-glass freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2021,
+          "barcode": "01M8KPNPYMS7CEYPX3F99JB5VG",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Sep-26-2026, Sat",
+          "updatedAt": "Jun-12-2027, Sat",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX73J72QNCGWCG74C5RK",
+        "freezer": {
+          "id": "01M8KPNPYJVGMDWAZGTS6T5X8X",
+          "model": "swing-up freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2021,
+          "barcode": "01M8KPNPYJZX25RA6TXK9JXHF6",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Jan-22-2027, Fri",
+          "updatedAt": "Oct-02-2026, Fri",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX73B14YYXS4GY0XXQ0W",
+        "freezer": {
+          "id": "01M8KPNPYJ8TG8G5CSRKRJBSD3",
+          "model": "swing-up freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2021,
+          "barcode": "01M8KPNPYJEERZ9391HW9BYCP2",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Jul-08-2026, Wed",
+          "updatedAt": "Sep-03-2026, Thu",
+          "deletedAt": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "01M91VQX733VKFQGJ0YWKBRZZ3",
+    "originId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+    "originStatus": "in-transit",
+    "destinationId": "01M8KPNPYFRJWKV9WJBAJXCQ1C",
+    "destinationStatus": "to-receive",
+    "destinationAddressLine1": "323 Main Street W Suite 907",
+    "destinationAddressLine2": "Reingerfield, ME 45162-2379, Grenada",
+    "pulloutDate": "Jun-29-2027, Tue",
+    "createdAt": "Oct-29-2025, Wed",
+    "updatedAt": "Jul-12-2027, Mon",
+    "deletedAt": null,
+    "pulloutItems": [
+      {
+        "id": "01M91VQX73BF9Q2V5TB979YGYR",
+        "freezer": {
+          "id": "01M8KPNPYJKSPSMRMHRBFEQA47",
+          "model": "swing-up freezer",
+          "capacity": 8,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2025,
+          "barcode": "01M8KPNPYJFGVCM4VHN4M7GWT0",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "May-11-2027, Tue",
+          "updatedAt": "May-27-2027, Thu",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX73MADEKA2XKJPWHD6X",
+        "freezer": {
+          "id": "01M8KPNPYMFS7SWJ0HSGFKP3BX",
+          "model": "swing-up freezer",
+          "capacity": 18,
+          "unit": "cu",
+          "brand": "hiron",
+          "yearModel": 2026,
+          "barcode": "01M8KPNPYMG87T36M61EYJ1E0J",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Sep-02-2027, Thu",
+          "updatedAt": "Dec-26-2025, Fri",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX7358E38CFMM0AN9S69",
+        "freezer": {
+          "id": "01M8KPNPYKE7BB2A9C15HYC97B",
+          "model": "curved sliding-glass freezer",
+          "capacity": 8,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2024,
+          "barcode": "01M8KPNPYK34JDP7MFEZDC7WGM",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Sep-19-2026, Sat",
+          "updatedAt": "Apr-07-2026, Tue",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX73KDENTVF2X3V7QZDF",
+        "freezer": {
+          "id": "01M8KPNPYJQ1XKZMRGEAEAHHA7",
+          "model": "sliding-glass freezer",
+          "capacity": 18,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2019,
+          "barcode": "01M8KPNPYJ2T05V81SJVHKS7EA",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Apr-17-2026, Fri",
+          "updatedAt": "Aug-09-2027, Mon",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX73TXKQPSKR78THHXH0",
+        "freezer": {
+          "id": "01M8KPNPYN9XK6H28ZWRW92PGP",
+          "model": "curved sliding-glass freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2025,
+          "barcode": "01M8KPNPYNR7KR4YYWQT8PBN3C",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Jan-20-2026, Tue",
+          "updatedAt": "Oct-23-2026, Fri",
+          "deletedAt": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "01M91VQX7319AQ5N5Y3FV8HPW7",
+    "originId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+    "originStatus": "pending",
+    "destinationId": "01M8KPNPYF5AK6VFG47XD37RZJ",
+    "destinationStatus": "pending",
+    "destinationAddressLine1": "270 Madison Street Suite 707",
+    "destinationAddressLine2": "Port Miguelbury, MT 62845-6211, Luxembourg",
+    "pulloutDate": "Feb-10-2027, Wed",
+    "createdAt": "Jun-20-2026, Sat",
+    "updatedAt": "May-20-2025, Tue",
+    "deletedAt": null,
+    "pulloutItems": [
+      {
+        "id": "01M91VQX7373Z5KKA9F5YGY6C3",
+        "freezer": {
+          "id": "01M8KPNPYNGXM88TRRN471TFKE",
+          "model": "sliding-glass freezer",
+          "capacity": 12,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2026,
+          "barcode": "01M8KPNPYNB77M0P6FF03N6K5J",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Feb-14-2027, Sun",
+          "updatedAt": "Dec-22-2025, Mon",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX7331RCK0AYEYNEQZZX",
+        "freezer": {
+          "id": "01M8KPNPYPB0RBW1QM867W3N4X",
+          "model": "curved sliding-glass freezer",
+          "capacity": 12,
+          "unit": "cu",
+          "brand": "hiron",
+          "yearModel": 2022,
+          "barcode": "01M8KPNPYP4DHPR3NNZ2M9DAGH",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Oct-03-2027, Sun",
+          "updatedAt": "Mar-29-2026, Sun",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX7342SD1HQBDQRR0TMH",
+        "freezer": {
+          "id": "01M8KPNPYMPK0C0GEDDHTQVTAC",
+          "model": "swing-up freezer",
+          "capacity": 8,
+          "unit": "cu",
+          "brand": "hiron",
+          "yearModel": 2025,
+          "barcode": "01M8KPNPYMECX9S892MVDPG8GA",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Jun-29-2026, Mon",
+          "updatedAt": "Mar-21-2027, Sun",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX73M8N8ZTY5D8T40T2K",
+        "freezer": {
+          "id": "01M8KPNPYP9FV53SVBTRQDRQQK",
+          "model": "sliding-glass freezer",
+          "capacity": 18,
+          "unit": "cu",
+          "brand": "hiron",
+          "yearModel": 2020,
+          "barcode": "01M8KPNPYP8QW2S6PBV1JFV774",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Mar-09-2026, Mon",
+          "updatedAt": "Mar-09-2026, Mon",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX7369X8CSFNSKRK4A2N",
+        "freezer": {
+          "id": "01M8KPNPYJ9Z7CYGQ89SQ5QE83",
+          "model": "sliding-glass freezer",
+          "capacity": 18,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2018,
+          "barcode": "01M8KPNPYJ7H8P542AYEVYZF7J",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Jan-17-2027, Sun",
+          "updatedAt": "Oct-20-2027, Wed",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX73CX7J28HG60GJR5D0",
+        "freezer": {
+          "id": "01M8KPNPYN5XCKQWCMFG22YSZH",
+          "model": "swing-up freezer",
+          "capacity": 12,
+          "unit": "cu",
+          "brand": "liebherr",
+          "yearModel": 2021,
+          "barcode": "01M8KPNPYNKA6KZ0GBFY2E3XV2",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Apr-18-2027, Sun",
+          "updatedAt": "Nov-05-2027, Fri",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX73Y9DSCT41ZRAKFGDG",
+        "freezer": {
+          "id": "01M8KPNPYNK6716VPSA1HJAHC6",
+          "model": "swing-up freezer",
+          "capacity": 8,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2018,
+          "barcode": "01M8KPNPYNQ27ESE7TK4THF850",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Jan-20-2026, Tue",
+          "updatedAt": "Jul-11-2026, Sat",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX73ZK1CPP5YZJ51TX2Y",
+        "freezer": {
+          "id": "01M8KPNPYKR6T4HHH47YVCZK1X",
+          "model": "swing-up freezer",
+          "capacity": 8,
+          "unit": "cu",
+          "brand": "hiron",
+          "yearModel": 2020,
+          "barcode": "01M8KPNPYKXJ7NVAW97MD17JP7",
+          "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+          "createdAt": "Jun-18-2027, Fri",
+          "updatedAt": "Mar-23-2026, Mon",
+          "deletedAt": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "01M91VQX73WZ2YF7FDTZKPBH7H",
+    "originId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+    "originStatus": "in-transit",
+    "destinationId": "01M8KPNPYMSBDHYK7YK7A0A44S",
+    "destinationStatus": "to-receive",
+    "destinationAddressLine1": "49959 Dibbert Vista Apt. 738",
+    "destinationAddressLine2": "Ankundingfield, OK 79531-1788, Georgia",
+    "pulloutDate": "Jan-23-2025, Thu",
+    "createdAt": "Jan-14-2026, Wed",
+    "updatedAt": "Mar-14-2025, Fri",
+    "deletedAt": null,
+    "pulloutItems": [
+      {
+        "id": "01M91VQX73CEVWEQN5SMDRM408",
+        "freezer": {
+          "id": "01M8KPNPYEENJ4TNW223PN533J",
+          "model": "curved sliding-glass freezer",
+          "capacity": 12,
+          "unit": "cu",
+          "brand": "hiron",
+          "yearModel": 2020,
+          "barcode": "01M8KPNPYEA9CBG22F39GX075J",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Feb-08-2026, Sun",
+          "updatedAt": "Jul-25-2027, Sun",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX73959V2MT16V6PN1N9",
+        "freezer": {
+          "id": "01M8KPNPYF8W12J9FGK3R1CKYJ",
+          "model": "swing-up freezer",
+          "capacity": 8,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2019,
+          "barcode": "01M8KPNPYFN5E27PRX9PBTW82T",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Jun-28-2027, Mon",
+          "updatedAt": "Aug-26-2027, Thu",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX732TH4YE0T3KRVY0CW",
+        "freezer": {
+          "id": "01M8KPNPYCCW3RT4PZK0T6XND7",
+          "model": "curved sliding-glass freezer",
+          "capacity": 12,
+          "unit": "cu",
+          "brand": "liebherr",
+          "yearModel": 2021,
+          "barcode": "01M8KPNPYC8R21WCW1DTPARYN0",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Jun-01-2027, Tue",
+          "updatedAt": "Jun-20-2026, Sat",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX735P3K5EYJKTMBN19M",
+        "freezer": {
+          "id": "01M8KPNPYDZ9SCG4SNRCDEXC5A",
+          "model": "curved sliding-glass freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "liebherr",
+          "yearModel": 2025,
+          "barcode": "01M8KPNPYD91EPKFJZK19Z5FA9",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "May-21-2026, Thu",
+          "updatedAt": "Jan-14-2026, Wed",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX73MG8X0RVX5CVMNX9E",
+        "freezer": {
+          "id": "01M8KPNPYDQ81TRD3V3G0YHAS8",
+          "model": "curved sliding-glass freezer",
+          "capacity": 15,
+          "unit": "cu",
+          "brand": "hiron",
+          "yearModel": 2023,
+          "barcode": "01M8KPNPYDC20HMAD5A6CND5HY",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Mar-23-2027, Tue",
+          "updatedAt": "Mar-31-2027, Wed",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX73V11TG1HV1B87K0YQ",
+        "freezer": {
+          "id": "01M8KPNPYG1JM0Y3ASP9MYTCBK",
+          "model": "curved sliding-glass freezer",
+          "capacity": 8,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2026,
+          "barcode": "01M8KPNPYGATS5NYCCEGYBNNX1",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Feb-25-2026, Wed",
+          "updatedAt": "Dec-19-2026, Sat",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX732ETZ0V111PWF70PQ",
+        "freezer": {
+          "id": "01M8KPNPYGJ3131PZHR4QSNZ00",
+          "model": "swing-up freezer",
+          "capacity": 12,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2023,
+          "barcode": "01M8KPNPYG6499QQC9ZCSG3DFX",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Nov-13-2027, Sat",
+          "updatedAt": "Nov-01-2026, Sun",
+          "deletedAt": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "01M91VQX73J7HNPFNHCR333Y1D",
+    "originId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+    "originStatus": "pending",
+    "destinationId": "01M8KPNPY9NTKMHFYANNZKA7M9",
+    "destinationStatus": "pending",
+    "destinationAddressLine1": "5759 Bartoletti Parks Suite 455",
+    "destinationAddressLine2": "Nienowside, VA 21761-9356, Namibia",
+    "pulloutDate": "Oct-07-2025, Tue",
+    "createdAt": "Apr-14-2025, Mon",
+    "updatedAt": "Nov-01-2025, Sat",
+    "deletedAt": null,
+    "pulloutItems": [
+      {
+        "id": "01M91VQX73YMDVNGXP8E8QG5WA",
+        "freezer": {
+          "id": "01M8KPNPYF0Q6ATP4WVY0H5V9X",
+          "model": "sliding-glass freezer",
+          "capacity": 12,
+          "unit": "cu",
+          "brand": "haier",
+          "yearModel": 2023,
+          "barcode": "01M8KPNPYFVAX0TEC4ESR92XBR",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Nov-22-2026, Sun",
+          "updatedAt": "Oct-06-2027, Wed",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX73SVTYK5H678HRA6K8",
+        "freezer": {
+          "id": "01M8KPNPYF535E499K5AKTYZ97",
+          "model": "swing-up freezer",
+          "capacity": 18,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2026,
+          "barcode": "01M8KPNPYFZGHQ762TCD3V6EAM",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Sep-23-2026, Wed",
+          "updatedAt": "May-09-2026, Sat",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX73VH1X5Z50B1PV6VWQ",
+        "freezer": {
+          "id": "01M8KPNPYG40THV929YY4YHY79",
+          "model": "sliding-glass freezer",
+          "capacity": 8,
+          "unit": "cu",
+          "brand": "liebherr",
+          "yearModel": 2021,
+          "barcode": "01M8KPNPYGVHCAKS246Q5W3DVB",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Sep-06-2027, Mon",
+          "updatedAt": "Apr-11-2027, Sun",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX73ACHY4V17JEAAZMMG",
+        "freezer": {
+          "id": "01M8KPNPYGA9F350B6W53RBJ8Y",
+          "model": "curved sliding-glass freezer",
+          "capacity": 18,
+          "unit": "cu",
+          "brand": "aucma",
+          "yearModel": 2021,
+          "barcode": "01M8KPNPYGC0YT8T66CJ2KRB5D",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Oct-22-2026, Thu",
+          "updatedAt": "Sep-06-2027, Mon",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX73GK6721KKC2CBEVV2",
+        "freezer": {
+          "id": "01M8KPNPYDHJ5NMZF19XTS1460",
+          "model": "swing-up freezer",
+          "capacity": 8,
+          "unit": "cu",
+          "brand": "hiron",
+          "yearModel": 2025,
+          "barcode": "01M8KPNPYDET4KCX8RGPSPXNC2",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Aug-10-2027, Tue",
+          "updatedAt": "Jun-19-2026, Fri",
+          "deletedAt": null
+        }
+      },
+      {
+        "id": "01M91VQX73H26KH0CFXMQ4WNSX",
+        "freezer": {
+          "id": "01M8KPNPYEENJ4TNW223PN533J",
+          "model": "curved sliding-glass freezer",
+          "capacity": 12,
+          "unit": "cu",
+          "brand": "hiron",
+          "yearModel": 2020,
+          "barcode": "01M8KPNPYEA9CBG22F39GX075J",
+          "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+          "createdAt": "Feb-08-2026, Sun",
+          "updatedAt": "Jul-25-2027, Sun",
+          "deletedAt": null
+        }
+      }
+    ]
+  }
+]
