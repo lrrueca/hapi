@@ -86,5 +86,25 @@ declare global {
         deploymentItems: DeploymentItem[];
     }
 
+    interface PulloutItem {
+        id: string;
+        freezer: Freezer;
+    }
+
+    interface Pullout {
+        id: string;
+        originId: string;
+        originStatus: string;
+        destinationId: string;
+        destinationStatus: string;
+        destinationAddressLine1: string;
+        destinationAddressLine2: string;
+        pulloutDate: Date | string;
+        createdAt: Date | string;
+        updatedAt: Date | string;
+        deletedAt: Date | string | null;
+        pulloutItems: PulloutItem[];
+    }
+
     type Json = { [key: string]: any };
 }
