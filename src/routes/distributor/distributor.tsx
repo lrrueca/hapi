@@ -9,6 +9,7 @@ import deploymentRouter from "./deployments/deployments.js";
 import freezerRouter from "./freezers/freezers.js";
 import pulloutRouter from "./pullout/pullout.js";
 import userRouter from "./users/users.js";
+import subjectForPulloutRouter from "./subject-for-pullout/subjectForPullout.js";
 
 export const distributorRouter = new Hono();
 distributorRouter.use(
@@ -26,6 +27,7 @@ distributorRouter.route("/users", userRouter);
 distributorRouter.route("/freezers", freezerRouter);
 distributorRouter.route("/deployments", deploymentRouter);
 distributorRouter.route("/pullout", pulloutRouter);
+distributorRouter.route("/subject-for-pullout", subjectForPulloutRouter);
 distributorRouter.route("/cabcon/code", cabconRouter);
 
 export default distributorRouter;
