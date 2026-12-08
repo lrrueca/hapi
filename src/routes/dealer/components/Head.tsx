@@ -13,8 +13,12 @@ const Brand: FC = () => {
 
 const Cart: FC = () => {
     return (
-        <a href="/dealer/cart" class="btn btn-link p-0 no-underline">
-            Cart <div class="badge badge-sm border bg-zinc-200">+99</div>
+        <a href="/dealer/cart" class="btn btn-link p-0 no-underline" x-data>
+            Cart{' '}
+            <span
+                class="badge badge-sm border bg-zinc-200"
+                x-text="$store.cart.count()"
+            ></span>
         </a>
     );
 };

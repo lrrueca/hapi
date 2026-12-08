@@ -28,24 +28,48 @@ const Tags: FC<{ tags: string[] }> = ({ tags }) => {
     ));
 };
 
-const Quantity: FC = () => {
+const Quantity: FC<{ product: Json }> = ({ product }) => {
+    /**
+     * Note: `qty` comes from `x-data` in Product component.
+     * This is a workaround to pass the quantity to the addToCart function.
+     * The `qty` value is then passed to the `addToCart` function when the button is clicked.
+     */
+
     return (
         <div class="join">
-            <button class={cx(styles.quantityButton, 'border-r-0')}>−</button>
+            <button
+                class={cx(styles.quantityButton, 'border-r-0')}
+                x-on:click="qty--"
+            >
+                −
+            </button>
             <input
+                id={`qty-${product.id}`}
                 type="number"
+                name="quantity"
                 class={styles.quantityInput}
-                value="1"
+                x-model="qty"
                 min="1"
             />
-            <button class={cx(styles.quantityButton, 'border-l-0')}>+</button>
+            <button
+                class={cx(styles.quantityButton, 'border-l-0')}
+                x-on:click="qty++"
+            >
+                +
+            </button>
         </div>
     );
 };
 
-const AddToCart: FC = () => {
+const AddToCart: FC<{ product: Json }> = ({ product }) => {
+    const strProduct = JSON.stringify(product);
+
     return (
-        <button class="btn mt-4 w-full" type="button">
+        <button
+            class="btn mt-4 w-full"
+            type="button"
+            x-on:click={`$store.cart.addItem(${strProduct}, qty)`}
+        >
             Add To Cart
         </button>
     );
@@ -56,7 +80,7 @@ const Product: FC<{ product: Json }> = ({ product }) => {
     const price = formatter.format(product.price);
 
     return (
-        <div class={styles.productCard}>
+        <div class={styles.productCard} x-data="{ qty: 1 }">
             <div class="h-50 w-full px-4 pt-4">
                 {/* product image */}
                 <Image src={product.imageUrl} />
@@ -69,8 +93,8 @@ const Product: FC<{ product: Json }> = ({ product }) => {
                 <div class="card-actions items-center justify-between">
                     {/* price, quantity and add button */}
                     <div class="text-base font-semibold">{price}</div>
-                    <Quantity />
-                    <AddToCart />
+                    <Quantity product={product} />
+                    <AddToCart product={product} />
                 </div>
             </div>
         </div>

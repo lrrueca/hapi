@@ -5,8 +5,8 @@
 @layer theme, base, components, app, mgt, utilities;
 
 @import 'tailwindcss';
-@import "./app.css" layer(app);
-@import "./mgt.css" layer(mgt);
+@import './app.css';
+@import './mgt.css' layer(mgt);
 
 @plugin 'daisyui' {
     themes: light --default;
