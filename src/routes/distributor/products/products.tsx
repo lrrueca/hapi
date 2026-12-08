@@ -1,32 +1,46 @@
+import { DashboardHeader } from "@components/DashboardHeader";
 import { Hono } from "hono";
-import { getAllAsync } from "./product.handlers.js";
 import {
-  DataList,
-  DrawerAddForm,
-  DrawerFilter,
-  Header,
+  ProductAddForm,
+  ProductList,
+  ProductPage,
+  ProductPageToolbar,
+  ProductToolBar,
   Pagination,
-  Toolbar,
-} from "./product.ui.js";
+} from "./_components/index";
+import { getAllAsync, getProductData } from "./products.handler";
 
-const productRoute = new Hono();
+const productsRouter = new Hono();
 
-productRoute.get("/", async (c) => {
-  const items = await getAllAsync();
+productsRouter.get("/", async (c) => {
+  const data = await getAllAsync();
   return c.render(
     <>
-      <Header />
-      <Toolbar />
-      <div class="flex flex-col gap-2">
-        <DataList items={items} />
-      </div>
+      <DashboardHeader header="Product Management" icon="ph:ice-cream" />
+      <ProductToolBar />
+      <ProductList items={data} />
       <Pagination />
-      {/* drawers */}
-      <DrawerFilter />
-      <DrawerAddForm />
+
+      {/* drawer components */}
+      <ProductAddForm />
     </>,
     { title: "Products" },
   );
 });
 
-export default productRoute;
+productsRouter.get(":id/manage", async (c) => {
+  const id = c.req.param("id");
+  const data = await getProductData(id);
+  return c.render(
+    <>
+      <DashboardHeader header={data.name} icon="ph:ice-cream" />
+      <ProductPageToolbar />
+      <ProductPage item={data} />
+
+      {/* drawer components */}
+    </>,
+    { title: "Product Manage" },
+  );
+});
+
+export default productsRouter;
