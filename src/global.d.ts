@@ -121,5 +121,24 @@ declare global {
         pulloutItems: PulloutItem[];
     }
 
+    interface Product {
+        id: string;
+        name: string;
+        description: string;
+        price: number;
+        tags: string[];
+        imageUrl: string;
+        weight: number;
+        weightUnit: string;
+        currency: string;
+        brand: string;
+        packaging: string;
+        badge: string;
+        isAvailable: boolean;
+        createdAt: Date | string;
+        updatedAt: Date | string;
+        deletedAt: Date | string | null;
+    }
+
     type Json = { [key: string]: any };
 }
