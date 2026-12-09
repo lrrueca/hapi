@@ -24,7 +24,6 @@ const Drawer: FC = () => {
                 ></label>
                 <Filters
                     brands={['Brand A', 'Brand B', 'Brand C', 'Brand D']}
-                    weights={['Weight A', 'Weight B', 'Weight C', 'Weight D']}
                     packaging={['Packaging A', 'Packaging B']}
                 />
             </div>

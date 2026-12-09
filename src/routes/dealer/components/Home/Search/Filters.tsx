@@ -3,7 +3,6 @@ import { Icon } from '@/components/Icon';
 
 type Props = {
     brands: string[];
-    weights: string[];
     packaging: string[];
 };
 
@@ -31,9 +30,9 @@ const renderOptions = (name: string, options: string[]) => (
     </fieldset>
 );
 
-const Filters: FC<Props> = ({ brands, packaging, weights }) => {
+const Filters: FC<Props> = ({ brands, packaging }) => {
     return (
-        <div class="bg-base-100 flex h-full w-80 flex-col">
+        <div class="bg-base-100 flex h-full w-80 flex-col" x-data>
             {/* Header */}
             <div class="flex items-center justify-between border-b border-zinc-200 px-5 py-4">
                 <div>
@@ -72,6 +71,7 @@ const Filters: FC<Props> = ({ brands, packaging, weights }) => {
                             name="query"
                             class="grow"
                             placeholder="Search products..."
+                            x-model="$store.productSearch.query"
                         />
                     </label>
                 </div>
@@ -80,11 +80,6 @@ const Filters: FC<Props> = ({ brands, packaging, weights }) => {
 
                 {/* Brands */}
                 {renderOptions('Brands', brands)}
-
-                <div class="divider my-0 border-t-0" />
-
-                {/* Weights */}
-                {renderOptions('Weights', weights)}
 
                 <div class="divider my-0 border-t-0" />
 
@@ -99,7 +94,14 @@ const Filters: FC<Props> = ({ brands, packaging, weights }) => {
                         Clear All
                     </button>
 
-                    <button type="submit" class="btn flex-1 rounded">
+                    <button
+                        type="submit"
+                        class="btn flex-1 rounded"
+                        hx-post="/dealer/search-product"
+                        hx-trigger="click"
+                        hx-swap="none"
+                        hx-vals="js:{...Alpine.store('productSearch').getSearchParams()}"
+                    >
                         Apply Filters
                     </button>
                 </div>

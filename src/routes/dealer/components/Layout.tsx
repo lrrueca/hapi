@@ -13,6 +13,7 @@ const Layout: FC<Props> = ({ children }) => {
 
             <script src="/alpine.persist.min.js" defer></script>
             <script src="/cart.js" defer></script>
+            <script src="/product.search.js" defer></script>
             <script src="/alpine.min.js" defer></script>
         </>
     );
