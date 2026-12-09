@@ -2,7 +2,14 @@
     @apply relative mx-auto max-w-7xl px-4;
 }
 
-.btn,
+.btn {
+    @apply text-gray-500;
+}
+
 .badge {
     @apply text-gray-500;
+}
+
+.input {
+    @apply ring-0 outline-0 focus:ring-0 focus:outline-0;
 }

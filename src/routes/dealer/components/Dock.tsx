@@ -6,7 +6,7 @@ const buttonStyle =
 
 const Dock: FC = () => {
     return (
-        <div class="fixed right-0 bottom-0 left-0 z-50 h-16 border-t border-t-zinc-200 bg-white">
+        <div class="fixed right-0 bottom-0 left-0 z-2 h-16 border-t border-t-zinc-200 bg-white">
             <div class="wrap grid grid-cols-4">
                 <button type="button" class={buttonStyle}>
                     <Icon icon="ph:squares-four" width="24" />

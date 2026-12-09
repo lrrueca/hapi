@@ -1,5 +1,6 @@
 import type { FC } from 'hono/jsx';
 import { Icon } from '@components/Icon';
+import Drawer from './Drawer';
 
 const SearchBar: FC = () => {
     return (
@@ -23,15 +24,8 @@ const SearchBar: FC = () => {
                     />
                 </button>
             </div>
-            {/* filter */}
-            <button type="button" class="btn font-normal">
-                <Icon
-                    icon="lucide:filter"
-                    width={18}
-                    height={18}
-                    color="currentColor"
-                />
-            </button>
+            {/* search parameters */}
+            <Drawer />
         </div>
     );
 };
