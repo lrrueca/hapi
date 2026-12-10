@@ -95,7 +95,7 @@ const Filters: FC<Props> = ({ brands, packaging }) => {
                     </button>
 
                     <button
-                        type="submit"
+                        type="button"
                         class="btn flex-1 rounded"
                         hx-post="/dealer/api/search-products"
                         hx-trigger="click"

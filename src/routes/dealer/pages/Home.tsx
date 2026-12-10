@@ -20,11 +20,23 @@ const Home: FC = () => {
             </div>
             <div
                 id="product-catalog"
-                class="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+                class="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
             >
                 {products.map((product: Json) => (
                     <Product product={product} />
                 ))}
+            </div>
+            <div class="flex justify-center">
+                <button
+                    type="button"
+                    class="btn btn-ghost rounded font-normal"
+                    hx-post="/dealer/api/search-products"
+                    hx-trigger="click"
+                    hx-swap="innerHTML"
+                    hx-target="#product-catalog"
+                >
+                    Load More
+                </button>
             </div>
         </Layout>
     );

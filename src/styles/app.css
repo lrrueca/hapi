@@ -3,7 +3,11 @@
 }
 
 .btn {
-    @apply text-gray-500;
+    @apply font-normal text-gray-500;
+}
+
+.btn-link {
+    @apply no-underline;
 }
 
 .badge {
