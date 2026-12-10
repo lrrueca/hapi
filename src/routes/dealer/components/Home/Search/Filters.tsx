@@ -97,9 +97,10 @@ const Filters: FC<Props> = ({ brands, packaging }) => {
                     <button
                         type="submit"
                         class="btn flex-1 rounded"
-                        hx-post="/dealer/search-product"
+                        hx-post="/dealer/api/search-products"
                         hx-trigger="click"
-                        hx-swap="none"
+                        hx-swap="innerHTML"
+                        hx-target="#product-catalog"
                         hx-vals="js:{...Alpine.store('productSearch').getSearchParams()}"
                     >
                         Apply Filters
