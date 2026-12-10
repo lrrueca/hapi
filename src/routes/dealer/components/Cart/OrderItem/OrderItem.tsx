@@ -38,10 +38,15 @@ const Quantity: FC = () => {
 
 const Product: FC<{ name: string; price: string }> = ({ name, price }) => {
     return (
-        <div class="flex flex-col">
+        <div class="grow">
             <div class="mb-1 font-medium">{name}</div>
             <div class="mb-4 text-sm text-gray-500">{price}</div>
-            <Quantity />
+            <div class="mb-2 flex items-center">
+                <Quantity />
+                <div class="divider divider-horizontal"></div>
+                <ItemTotalPrice qty={1} price={495} />
+            </div>
+            <RemoveButton />
         </div>
     );
 };
@@ -49,27 +54,24 @@ const Product: FC<{ name: string; price: string }> = ({ name, price }) => {
 const ItemTotalPrice: FC<{ qty: number; price: number }> = ({ qty, price }) => {
     const total = formatter.format(qty * price);
 
-    return <div class="text-gray-500">{total}</div>;
+    return <div class="text-sm">{total}</div>;
 };
 
 const RemoveButton: FC = () => {
     return (
-        <button type="button" class="btn btn-link btn-sm no-underline">
+        <button type="button" class="btn btn-link px-0 no-underline">
             {/* ✕ */}
-            <Icon icon="ph:trash" />
+            <Icon icon="ph:trash" width="18" />
+            <span class="">Remove</span>
         </button>
     );
 };
 
 const OrderItem: FC = () => {
     return (
-        <div class="flex w-full items-center justify-between gap-4 rounded-md border border-zinc-200 p-4">
-            <div class="flex items-start gap-4">
-                <Image src="https://assets.unileversolutions.com/v1/124823333.png" />
-                <Product name="Selecta Supreme Cookies 1.4L" price="₱495.00" />
-            </div>
-            <ItemTotalPrice qty={1} price={495} />
-            <RemoveButton />
+        <div class="flex items-start gap-4 rounded-md border border-zinc-200 p-4">
+            <Image src="https://assets.unileversolutions.com/v1/124823333.png" />
+            <Product name="Selecta Supreme Cookies 1.4L" price="₱495.00" />
         </div>
     );
 };
