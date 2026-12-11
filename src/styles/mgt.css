@@ -7,6 +7,7 @@
     .freezer-list,
     .deployment-list,
     .cabcon-list,
+    .order-list,
     .pullout-list,
     .subject-for-pullout-list
 ) {
@@ -19,6 +20,7 @@
     .freezer-item,
     .deployment-item,
     .cabcon-item,
+    .order-item,
     .pullout-item,
     .subject-for-pullout-item
 ) {
