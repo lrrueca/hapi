@@ -8,25 +8,25 @@ const Dock: FC = () => {
     return (
         <div class="fixed right-0 bottom-0 left-0 z-2 h-16 border-t border-t-zinc-200 bg-white">
             <div class="wrap grid grid-cols-4">
-                <button type="button" class={buttonStyle}>
-                    <Icon icon="ph:squares-four" width="24" />
-                    <span>Dashboard</span>
-                </button>
+                <a href="/dealer" class={buttonStyle}>
+                    <Icon icon="lucide:house" width="24" />
+                    <span>Home</span>
+                </a>
 
-                <button type="button" class={buttonStyle}>
-                    <Icon icon="lucide:box" width="24" />
-                    <span>Products</span>
-                </button>
-
-                <button type="button" class={buttonStyle}>
+                <a href="/dealer/orders" class={buttonStyle}>
                     <Icon icon="ph:receipt" width="24" />
                     <span>Orders</span>
-                </button>
+                </a>
 
-                <button type="button" class={buttonStyle}>
+                <a href="/dealer/dashboard" class={buttonStyle}>
+                    <Icon icon="ph:squares-four" width="24" />
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#" class={buttonStyle}>
                     <Icon icon="mdi:menu" width="24" />
                     <span>More</span>
-                </button>
+                </a>
             </div>
         </div>
     );
