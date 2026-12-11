@@ -140,5 +140,32 @@ declare global {
         deletedAt: Date | string | null;
     }
 
+    interface Order {
+        id: string;
+        orderBy: {
+            accountId: string;
+            name: string;
+        }
+        orderDate: string | Date;
+        orderItems: [
+            {
+                id: string;
+                product: Product;
+                quantity: number;
+            }
+        ];
+        orderStatus: 'processing' | 'pending' | 'cancelled' | 'for-delivery' | 'in-transit' | 'delivered' | 'to-receive' | 'received';
+        deduction: number;
+        discount: number;
+        charges: number;
+        total: number;
+        remarks: string[];
+        deliveryDate: Date | string | null;
+        dateDelivered: Date | string | null;
+        createdAt: Date | string;
+        updatedAt: Date | string;
+        deletedAt: Date | string | null;
+    }
+
     type Json = { [key: string]: any };
 }
