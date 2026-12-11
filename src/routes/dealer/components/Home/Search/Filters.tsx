@@ -71,7 +71,7 @@ const Filters: FC<Props> = ({ brands, packaging }) => {
                             name="query"
                             class="grow"
                             placeholder="Search products..."
-                            x-model="$store.productSearch.query"
+                            x-model="$store.catalog.searchParams.query"
                         />
                     </label>
                 </div>
@@ -97,11 +97,10 @@ const Filters: FC<Props> = ({ brands, packaging }) => {
                     <button
                         type="button"
                         class="btn flex-1 rounded"
-                        hx-post="/dealer/api/search-products"
-                        hx-trigger="click"
-                        hx-swap="innerHTML"
-                        hx-target="#product-catalog"
-                        hx-vals="js:{...Alpine.store('productSearch').getSearchParams()}"
+                        {...{
+                            'x-on:click.debounce.500ms':
+                                '$store.catalog.searchProducts($store.catalog.products.length + 4)',
+                        }}
                     >
                         Apply Filters
                     </button>

@@ -11,7 +11,7 @@ const SearchBar: FC = () => {
                     type="text"
                     placeholder="Search products..."
                     class="w-full border-none bg-transparent focus:ring-0 focus:outline-none"
-                    x-model="$store.productSearch.query"
+                    x-model="$store.catalog.searchParams.query"
                 />
                 <button
                     type="button"

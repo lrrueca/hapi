@@ -1,11 +1,12 @@
 import { Context } from 'hono';
 import _ from 'lodash';
 import mockProducts from '@lib/seed/products.json';
-import Product from '../components/Home/Product';
 
 export default async (c: Context) => {
-    const items = _.take(mockProducts, 20);
-    const elems = items.map((product: Json) => <Product product={product} />);
+    const { limit } = await c.req.json();
+    const products = _.take(mockProducts, limit ?? 4);
 
-    return c.html(<>{elems}</>);
+    return c.json({
+        data: { products },
+    });
 };
