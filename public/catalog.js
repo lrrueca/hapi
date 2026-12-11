@@ -12,21 +12,14 @@ document.addEventListener('alpine:init', () => {
             this.loading = true;
 
             try {
-                const resp = await fetch('/dealer/api/search-products', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        ...this.searchParams,
-                        limit,
-                    }),
+                const resp = await axios.post('/dealer/api/search-products', {
+                    ...this.searchParams,
+                    limit,
                 });
 
-                const body = await resp.json();
-                const { products } = body.data;
+                const { data } = resp.data;
 
-                this.products = products;
+                this.products = data.products;
             } catch (err) {
                 alert('Oops! Something went wrong.');
                 console.log(err);
