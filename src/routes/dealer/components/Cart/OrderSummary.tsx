@@ -1,10 +1,3 @@
-import type { FC } from 'hono/jsx';
-
-const formatter = new Intl.NumberFormat('en-PH', {
-    style: 'currency',
-    currency: 'PHP',
-});
-
 const OrderSummary = () => {
     return (
         <div class="mt-4 flex items-center justify-between">
