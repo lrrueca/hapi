@@ -1,0 +1,100 @@
+import seed from '@lib/seed/index.flat.json' with { type: 'json' };
+import orders from '@lib/seed/orders.json' with { type: 'json' };
+
+export type BadOrderWithAccount = {
+    order: Order;
+    account: Account | undefined;
+};
+
+export type BadOrderFilters = {
+    /** Free-text match against the bad order id or reporting account name. */
+    q?: string;
+    /** Restrict results to a single order status. */
+    status?: Order['orderStatus'];
+};
+
+const seedAccounts = seed.accounts as unknown as Account[];
+const accountsById = new Map(
+    seedAccounts.map((account) => [account.id, account]),
+);
+const seedBadOrders = orders as unknown as Order[];
+
+/**
+ * Account types whose bad orders are received by the distributor. A
+ * distributor only receives bad orders from its dealers and direct stores
+ * (hapistores report bad orders to their dealer, not directly to the
+ * distributor).
+ */
+const SENDER_ACCOUNT_TYPES = new Set(['dealer', 'direct-store']);
+
+/**
+ * List every bad order reported by a dealer or direct-store account,
+ * together with the resolved reporting account.
+ *
+ * Bad orders are filtered server-side: only bad orders whose
+ * `orderBy.accountId` resolves to a dealer or direct-store account are
+ * returned, and optional `status` / `q` filters narrow the result set.
+ */
+export const getAllAsync = async (
+    filters: BadOrderFilters = {},
+): Promise<BadOrderWithAccount[]> => {
+    let results = seedBadOrders
+        .map((order) => ({
+            order,
+            account: accountsById.get(order.orderBy.accountId),
+        }))
+        .filter(
+            (entry): entry is BadOrderWithAccount =>
+                !!entry.account && SENDER_ACCOUNT_TYPES.has(entry.account.type),
+        );
+
+    if (filters.status) {
+        results = results.filter(
+            (entry) => entry.order.orderStatus === filters.status,
+        );
+    }
+
+    if (filters.q) {
+        const query = filters.q.trim().toLowerCase();
+        results = results.filter(
+            (entry) =>
+                entry.order.id.toLowerCase().includes(query) ||
+                entry.order.orderBy.name.toLowerCase().includes(query) ||
+                (entry.account?.name.toLowerCase().includes(query) ?? false),
+        );
+    }
+
+    return results;
+};
+
+/**
+ * Look up a single bad order (reported by a dealer / direct-store
+ * account) by id.
+ *
+ * Returns `undefined` when the id does not match a bad order or when the
+ * reporting account is missing or not a valid sender type.
+ */
+export const getBadOrderById = async (
+    id: string,
+): Promise<BadOrderWithAccount | undefined> => {
+    const order = seedBadOrders.find((candidate) => candidate.id === id);
+    if (!order) {
+        return undefined;
+    }
+
+    const account = accountsById.get(order.orderBy.accountId);
+    if (!account || !SENDER_ACCOUNT_TYPES.has(account.type)) {
+        return undefined;
+    }
+
+    return { order, account };
+};
+
+/**
+ * Sum of `product.price * quantity` across all bad order items.
+ */
+export const getBadOrderSubtotal = (order: Order): number =>
+    order.orderItems.reduce(
+        (subtotal, item) => subtotal + item.product.price * item.quantity,
+        0,
+    );
