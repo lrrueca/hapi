@@ -30,7 +30,7 @@ document.addEventListener('alpine:init', () => {
                 }
 
                 this.loading = false;
-            }, 4000);
+            }, 2000);
         },
     });
 });

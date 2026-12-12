@@ -49,6 +49,7 @@ const Home = () => {
                     message="Loading products. Please wait..."
                 />
             </div>
+            <script src="/catalog.js" defer></script>
         </Layout>
     );
 };
