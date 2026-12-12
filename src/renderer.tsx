@@ -23,7 +23,7 @@ export const renderer = jsxRenderer(({ title, children }) => {
                     href="/Selecta_2003.svg"
                 />
                 <script src="/htmx.min.js"></script>
-                {import.meta.env.PROD ? (
+                {process.env.NODE_ENV === 'production' ? (
                     <Link rel="stylesheet" href="/assets/style.css" />
                 ) : (
                     <Link rel="stylesheet" href="/src/styles/style.css" />
