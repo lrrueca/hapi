@@ -1,4 +1,3 @@
-import type { FC } from 'hono/jsx';
 import _ from 'lodash';
 import Layout from '../components/Layout';
 import Product from '../components/Home/Product';
@@ -22,13 +21,10 @@ const LoadMoreButton = () => {
     );
 };
 
-const Home: FC = () => {
+const Home = () => {
     return (
         <Layout>
-            <div
-                x-data="$store.catalog.products"
-                x-init="$store.catalog.searchProducts()"
-            >
+            <div x-init="$store.catalog.searchProducts()">
                 <div class="mb-4 flex flex-col gap-4">
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div class="font-medium">Product Catalog</div>
@@ -48,7 +44,10 @@ const Home: FC = () => {
                     </template>
                 </div>
                 <LoadMoreButton />
-                <Loading show="$store.catalog.loading" />
+                <Loading
+                    show="$store.catalog.loading"
+                    message="Loading products. Please wait..."
+                />
             </div>
         </Layout>
     );

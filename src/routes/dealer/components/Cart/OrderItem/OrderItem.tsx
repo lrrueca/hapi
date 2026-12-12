@@ -7,20 +7,25 @@ const formatter = new Intl.NumberFormat('en-PH', {
     currency: 'PHP',
 });
 
-const Image: FC<{ src: string }> = ({ src }) => {
+const Image = () => {
     return (
         <figure class="h-full shrink-0">
             <img
-                src={src}
-                alt="Product"
                 class="w-16 object-contain"
-                onerror="this.onerror=null; this.src='/Selecta_2003.svg'; this.classList.add('p-24')"
+                x-bind:src="item.imageUrl"
+                alt="Product"
+                // onerror="this.onerror=null; this.src='/Selecta_2003.svg'; this.classList.add('p-16')"
+                x-on:error="
+                    $el.onerror = null;
+                    $el.src = '/Selecta_2003.svg';
+                    $el.classList.add('p-2');
+                "
             />
         </figure>
     );
 };
 
-const Quantity: FC = () => {
+const Quantity = () => {
     const quantityButton =
         'btn join-item bg-base-100 focus:border-base-300 hover:border-base-300 hover:shadow-none btn-sm';
 
@@ -29,38 +34,62 @@ const Quantity: FC = () => {
 
     return (
         <div class="join">
-            <button class={cx(quantityButton, 'border-r-0')}>−</button>
-            <input type="number" class={quantityInput} value="1" min="1" />
-            <button class={cx(quantityButton, 'border-l-0')}>+</button>
+            <button
+                class={cx(quantityButton, 'border-r-0')}
+                x-on:click="if (item.quantity > 1) item.quantity--"
+            >
+                −
+            </button>
+            <input
+                type="number"
+                class={quantityInput}
+                x-bind:value="item.quantity"
+                min="1"
+            />
+            <button
+                class={cx(quantityButton, 'border-l-0')}
+                x-on:click="item.quantity++"
+            >
+                +
+            </button>
         </div>
     );
 };
 
-const Product: FC<{ name: string; price: string }> = ({ name, price }) => {
+const Product = () => {
     return (
         <div class="grow">
-            <div class="mb-1 font-medium">{name}</div>
-            <div class="mb-4 text-sm text-gray-500">{price}</div>
+            <div class="mb-1 font-medium" x-text="item.name"></div>
+            <div
+                class="mb-4 text-sm text-gray-500"
+                x-text="new Intl.NumberFormat('en-PH', {
+                            style: 'currency',
+                            currency: 'PHP'
+                        }).format(item.price)"
+            ></div>
             <div class="mb-2 flex items-center">
                 <Quantity />
                 <div class="divider divider-horizontal"></div>
-                <ItemTotalPrice qty={1} price={495} />
+                <ItemTotalPrice />
             </div>
             <RemoveButton />
         </div>
     );
 };
 
-const ItemTotalPrice: FC<{ qty: number; price: number }> = ({ qty, price }) => {
-    const total = formatter.format(qty * price);
-
-    return <div class="text-sm">{total}</div>;
+const ItemTotalPrice = () => {
+    return (
+        <div class="text-sm" x-text="$store.cart.getItemTotal(item.id)"></div>
+    );
 };
 
 const RemoveButton: FC = () => {
     return (
-        <button type="button" class="btn btn-link px-0 no-underline">
-            {/* ✕ */}
+        <button
+            type="button"
+            class="btn btn-link px-0 no-underline"
+            x-on:click="$store.cart.removeItem(item.id)"
+        >
             <Icon icon="ph:trash" width="18" />
             <span class="">Remove</span>
         </button>
@@ -70,8 +99,8 @@ const RemoveButton: FC = () => {
 const OrderItem: FC = () => {
     return (
         <div class="flex items-start gap-4 rounded-md border border-zinc-200 p-4">
-            <Image src="https://assets.unileversolutions.com/v1/124823333.png" />
-            <Product name="Selecta Supreme Cookies 1.4L" price="₱495.00" />
+            <Image />
+            <Product />
         </div>
     );
 };

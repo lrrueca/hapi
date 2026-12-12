@@ -17,7 +17,7 @@ const Cart: FC = () => {
             Cart{' '}
             <span
                 class="badge badge-sm border bg-zinc-200"
-                x-text="$store.cart.count()"
+                x-text="$store.cart.countItems()"
             ></span>
         </a>
     );

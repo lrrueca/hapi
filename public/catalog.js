@@ -11,21 +11,26 @@ document.addEventListener('alpine:init', () => {
         async searchProducts(limit) {
             this.loading = true;
 
-            try {
-                const resp = await axios.post('/dealer/api/search-products', {
-                    ...this.searchParams,
-                    limit,
-                });
+            setTimeout(async () => {
+                try {
+                    const resp = await axios.post(
+                        '/dealer/api/search-products',
+                        {
+                            ...this.searchParams,
+                            limit,
+                        },
+                    );
 
-                const { data } = resp.data;
+                    const { data } = resp.data;
 
-                this.products = data.products;
-            } catch (err) {
-                alert('Oops! Something went wrong.');
-                console.log(err);
-            }
+                    this.products = data.products;
+                } catch (err) {
+                    alert('Oops! Something went wrong.');
+                    console.log(err);
+                }
 
-            this.loading = false;
+                this.loading = false;
+            }, 4000);
         },
     });
 });

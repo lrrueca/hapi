@@ -5,12 +5,12 @@ const formatter = new Intl.NumberFormat('en-PH', {
     currency: 'PHP',
 });
 
-const OrderSummary: FC<{ total: number }> = ({ total }) => {
-    const formatted = formatter.format(total);
-
+const OrderSummary = () => {
     return (
         <div class="mt-4 flex items-center justify-between">
-            <div class="font-medium">Total: {formatted}</div>
+            <div class="font-medium">
+                Total: <span x-text="$store.cart.getCartTotal()"></span>
+            </div>
             <button class="btn">Place Order</button>
         </div>
     );

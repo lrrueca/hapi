@@ -1,43 +1,74 @@
 document.addEventListener('alpine:init', () => {
+    const formatter = new Intl.NumberFormat('en-PH', {
+        style: 'currency',
+        currency: 'PHP',
+    });
+
     Alpine.store('cart', {
         items: Alpine.$persist([]),
 
-        addItem(product, quantity) {
-            const i = this.items.findIndex((item) => item.id === product.id);
+        loading: false,
+
+        addItem(productId, quantity) {
+            const i = this.items.findIndex((item) => item.id === productId);
 
             if (i > -1) {
                 this.items[i].quantity += quantity;
             } else {
-                this.items.push({ id: product.id, quantity });
+                this.items.push({ id: productId, quantity });
             }
         },
 
-        removeItem(product) {
-            this.items = this.items.filter((item) => item.id !== product.id);
-        },
-
-        setQuantity(product, quantity) {
-            if (quantity < 1) {
-                return this.removeItem(product);
-            }
-
-            const i = this.items.findIndex((item) => item.id === product.id);
-
-            if (i > -1) {
-                this.items[i].quantity = quantity;
-            }
+        removeItem(itemId) {
+            this.items = this.items.filter((item) => item.id !== itemId);
         },
 
         clear() {
-            this.tiems = [];
+            this.items = [];
         },
 
-        count() {
+        countItems() {
             return this.items.length;
         },
 
-        fetch() {
-            return this.items;
+        async fetchItems() {
+            this.loading = true;
+
+            setTimeout(async () => {
+                try {
+                    const resp = await axios.post(
+                        '/dealer/api/fetch-cart-items',
+                        {
+                            items: this.items,
+                        },
+                    );
+
+                    const { data } = resp.data;
+
+                    this.items = data.items;
+                } catch (err) {
+                    alert('Oops! Something went wrong.');
+                    console.error(err);
+                }
+
+                this.loading = false;
+            }, 4000);
+        },
+
+        getItemTotal(itemId) {
+            const item = this.items.find((item) => item.id === itemId);
+            const total = item ? item.quantity * item.price : 0;
+
+            return formatter.format(total);
+        },
+
+        getCartTotal() {
+            const total = this.items.reduce(
+                (acc, item) => acc + item.quantity * item.price,
+                0,
+            );
+
+            return formatter.format(total);
         },
     });
 });

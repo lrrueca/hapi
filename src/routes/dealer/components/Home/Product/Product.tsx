@@ -40,7 +40,7 @@ const Quantity = () => {
         <div class="join">
             <button
                 class={cx(styles.quantityButton, 'border-r-0')}
-                x-on:click="qty--"
+                x-on:click="if (qty > 1) qty--"
             >
                 −
             </button>
@@ -67,7 +67,7 @@ const AddToCart = () => {
         <button
             class="btn mt-4 w-full"
             type="button"
-            x-on:click="$store.cart.addItem(product, qty)"
+            x-on:click="$store.cart.addItem(product.id, qty)"
         >
             Add To Cart
         </button>
