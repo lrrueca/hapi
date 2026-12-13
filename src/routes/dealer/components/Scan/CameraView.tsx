@@ -59,7 +59,7 @@ const CameraView = () => {
 
             {/* video */}
             <video
-                x-init="$store.camera.video = $el; $store.camera.start()"
+                x-init="$store.camera.on($el)"
                 class="absolute h-full w-full object-cover"
                 autoplay
                 playsinline

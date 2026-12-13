@@ -2,10 +2,13 @@ import hono from '@hono/vite-dev-server';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, loadEnv } from 'vite';
 import viteSSRComponents from 'vite-ssr-components/plugin';
+import fs from 'fs';
+import path from 'path';
 
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, process.cwd(), '');
     process.env = { ...process.env, ...env };
+
     return {
         plugins: [
             tailwindcss(),
@@ -29,6 +32,24 @@ export default defineConfig(({ mode }) => {
         ],
         resolve: {
             tsconfigPaths: true,
+        },
+        server: {
+            host: '0.0.0.0',
+            port: 5173,
+            https: {
+                key: fs.readFileSync(
+                    path.resolve(
+                        import.meta.dirname,
+                        process.env.TLS_KEY_PATH as string,
+                    ),
+                ),
+                cert: fs.readFileSync(
+                    path.resolve(
+                        import.meta.dirname,
+                        process.env.TLS_CERT_PATH as string,
+                    ),
+                ),
+            },
         },
     };
 });

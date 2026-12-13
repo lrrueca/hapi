@@ -3,10 +3,17 @@ document.addEventListener('alpine:init', () => {
         video: null,
         stream: null,
         context: null,
-        store: 'Hapi Store',
+
+        store: '',
         datetime: 'Test',
 
-        async start() {
+        lastTime: null,
+        interval: 1000,
+
+        message: null,
+
+        async on(videoElem) {
+            this.video = videoElem;
             this.canvas = document.createElement('canvas');
             this.context = this.canvas.getContext('2d');
 
@@ -29,6 +36,9 @@ document.addEventListener('alpine:init', () => {
 
             if (this.video && this.stream) {
                 this.video.srcObject = this.stream;
+                const scan = this.scan.bind(this);
+
+                requestAnimationFrame(scan);
             }
 
             let now = new Date();
@@ -44,6 +54,61 @@ document.addEventListener('alpine:init', () => {
 
                 this.datetime = `${formattedDate} ${formattedTime}`;
             }, 1000);
+        },
+
+        async scan(timestamp) {
+            if (!('BarcodeDetector' in globalThis)) {
+                this.message =
+                    'Barcode Detector is not supported by this browser.';
+
+                return;
+            }
+
+            if (!this.lastTime) {
+                this.lastTime = timestamp;
+            }
+
+            const elapsed = timestamp - this.lastTime;
+
+            if (elapsed >= this.interval) {
+                this.lastTime = timestamp - (elapsed % this.interval);
+
+                const detector = new BarcodeDetector({
+                    formats: ['any'],
+                });
+
+                const video = this.video;
+
+                if (!video) {
+                    return;
+                }
+
+                await new Promise((resolve) => {
+                    if (
+                        video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA
+                    ) {
+                        resolve();
+                    } else {
+                        video.addEventListener('loadeddata', () => resolve(), {
+                            once: true,
+                        });
+                    }
+                });
+
+                const [result] = await detector.detect(video);
+
+                if (result) {
+                    this.message = result.rawValue;
+                }
+            }
+
+            const scan = this.scan.bind(this);
+
+            requestAnimationFrame(scan);
+        },
+
+        reset() {
+            this.message = null;
         },
     });
 });
