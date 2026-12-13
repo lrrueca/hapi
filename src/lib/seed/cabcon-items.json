@@ -1,0 +1,3432 @@
+[
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBB5",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPY7RTQ8JACJTQY8SXVM",
+    "freezerId": "01M8KPNPY73T9CWNXQJY6VM0JG",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBB6",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPY7DP9FKAD6848NKRTD",
+    "freezerId": "01M8KPNPY7W9FHPRQEWK3YDWM8",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBB7",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPY7XR7J1H7P0QWF96NP",
+    "freezerId": "01M8KPNPY7P6517E37M7AV0AZH",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBB8",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPY7XR7J1H7P0QWF96NP",
+    "freezerId": "01M8KPNPY7DR3P0RDA3FBY2A6Y",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBB9",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPY8MEDDX7QCH9R8GB1D",
+    "freezerId": "01M8KPNPYBA1GN6QA0K5SQ209H",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBBA",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPY8MEDDX7QCH9R8GB1D",
+    "freezerId": "01M8KPNPYAF4V66YC59FKN2WRA",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBBB",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPY87WM5WM3JK01YKY7C",
+    "freezerId": "01M8KPNPYBCE7YK0JKJ9G2HR3F",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBBC",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPY9NTKMHFYANNZKA7M9",
+    "freezerId": "01M8KPNPYA2T6A5D9K8CRA8WCM",
+    "status": "mismatch",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBBD",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPY9NB9P88E7V1FS5XRV",
+    "freezerId": "01M8KPNPY7KM84T88V11BSJX8D",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBBE",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPY9NB9P88E7V1FS5XRV",
+    "freezerId": "01M8KPNPYCWCZSB842BWV1GZME",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBBF",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPY9NB9P88E7V1FS5XRV",
+    "freezerId": "01M8KPNPY8BYKD3T27054K9Y93",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBBG",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPY9Q76YPFFK9G3D8H1G",
+    "freezerId": "01M8KPNPY8W9QZ7ZN0VSAK3EV5",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBBH",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPYA5DK51FZ6S5FX3X8G",
+    "freezerId": "01M8KPNPY9FEDF6VHAVDHKCACD",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBBJ",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPYAJ8SMMEC3B45P3296",
+    "freezerId": "01M8KPNPY83X7XY91QJP2KA53V",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBBK",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPYAJ8SMMEC3B45P3296",
+    "freezerId": "01M8KPNPY9HNX7QGHAMHH4XB9Z",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBBM",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPYAJ8SMMEC3B45P3296",
+    "freezerId": "01M8KPNPYCEHYYNW11EC1H4QSZ",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBBN",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPYAQM3WM53T5YYEZJJW",
+    "freezerId": "01M8KPNPY9369B9YZQ5STWXVSE",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBBP",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPYAQM3WM53T5YYEZJJW",
+    "freezerId": "01M8KPNPY73640AJ1EH1Q40C30",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBBQ",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPYBN9ESBD3ZCZ47Y6CT",
+    "freezerId": "01M8KPNPY7N60AW5EKKMX394T8",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBBR",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPYBN9ESBD3ZCZ47Y6CT",
+    "freezerId": "01M8KPNPYCR6FT1FRWCG9VK1VZ",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBBS",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPYBD96Y2NPY8G66S9PB",
+    "freezerId": "01M8KPNPY9NGR4WB0VRF3VAJ3X",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBBT",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPYBAQSTWWW0P6S4MYHE",
+    "freezerId": "01M8KPNPY9M1T8C33QP2JN2XBH",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBBV",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPYBAQSTWWW0P6S4MYHE",
+    "freezerId": "01M8KPNPY7H3EWGR37VB715AKN",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBBW",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPYBAQSTWWW0P6S4MYHE",
+    "freezerId": "01M8KPNPYBVJKA1FTVZZ5GRFBA",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9EKZV00A2GRA0161P6GPBBX",
+    "cabconId": "01M91KYWGXVV5RY34AJ55XBS1H",
+    "accountId": "01M8KPNPYCWSWJ13SYRZGTQF2M",
+    "freezerId": "01M8KPNPYAN1Y0EJQBEB0DCPD6",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZ9",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYC3CT9J90A6J2P4PVG",
+    "freezerId": "01M8KPNPYG5JX1T9G7TQAFEQCC",
+    "status": "matched",
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZA",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYD3W3M9P39MM0ENM28",
+    "freezerId": "01M8KPNPYGZQF6D77VS3H1600B",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZB",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYD3W3M9P39MM0ENM28",
+    "freezerId": "01M8KPNPYDFFE19X81BXF39P3J",
+    "status": "matched",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-14T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZC",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYD3W3M9P39MM0ENM28",
+    "freezerId": "01M8KPNPYGSS116CPV8ETNEZXW",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZD",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYD6VRSZB1D5TEF4VHE",
+    "freezerId": "01M8KPNPYCD88B27199GA82MFG",
+    "status": "manual-submit",
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZE",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYD2NNMKG9W81F8JT1W",
+    "freezerId": "01M8KPNPYDY29DWERET3YFK8Q7",
+    "status": "manual-submit",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZF",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYD2NNMKG9W81F8JT1W",
+    "freezerId": "01M8KPNPYERZPH8G2V6ECQE0N2",
+    "status": "mismatch",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZG",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYD2NNMKG9W81F8JT1W",
+    "freezerId": "01M8KPNPYCGZ54Y8Z29K77VQKD",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZH",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYE37QNNPS2J5C84RRF",
+    "freezerId": "01M8KPNPYFNX63J6KZZ1Z2PK40",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZJ",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYE37QNNPS2J5C84RRF",
+    "freezerId": "01M8KPNPYCAS6WBEWRRY4527WY",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZK",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYEQ0AYPQD5J8MYZ20Z",
+    "freezerId": "01M8KPNPYGFVR59K0CRAWQE5A8",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-14T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZM",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYEG693N1JSA4RK2GY0",
+    "freezerId": "01M8KPNPYEAJT8YK13R4EKPJPB",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZN",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYEG693N1JSA4RK2GY0",
+    "freezerId": "01M8KPNPYE1BZBQTNZMCDC5VYH",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZP",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYEEHDZCZW9VY5YQA8J",
+    "freezerId": "01M8KPNPYF7WJ70ATTFW0Y9AHM",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZQ",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYF5AK6VFG47XD37RZJ",
+    "freezerId": "01M8KPNPYEH7GAQ4M9Y8DTFD5W",
+    "status": "matched",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZR",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYF59HDD41Z8HXNQH0X",
+    "freezerId": "01M8KPNPYGT3MNH4CNPJRWYARC",
+    "status": "manual-submit",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZS",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYF59HDD41Z8HXNQH0X",
+    "freezerId": "01M8KPNPYGT3MXDHPBKYT5JFDK",
+    "status": "manual-submit",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZT",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYF59HDD41Z8HXNQH0X",
+    "freezerId": "01M8KPNPYF8RWMP5WPJCV8M2DS",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZV",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYFRJWKV9WJBAJXCQ1C",
+    "freezerId": "01M8KPNPYDY1FGNXA0QWT69KYY",
+    "status": "manual-submit",
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZW",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYF7XQQ6YVKW5MGH0EA",
+    "freezerId": "01M8KPNPYFY7N8ZGPE2ZJN3MKP",
+    "status": "mismatch",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZX",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYF7XQQ6YVKW5MGH0EA",
+    "freezerId": "01M8KPNPYFSHB7MG39Q9YYGZMN",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZY",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYF7XQQ6YVKW5MGH0EA",
+    "freezerId": "01M8KPNPYF6M2V3527GQMPJGXY",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPEZZ",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYG49VPMFJ12SVVAJQZ",
+    "freezerId": "01M8KPNPYE91RQ7MH91YPG08Y3",
+    "status": "matched",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF00",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYGRREFJEZJG64C5RAF",
+    "freezerId": "01M8KPNPYHRCHZRBR04TCCTGCA",
+    "status": "matched",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF01",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYG6CRNAMQKQ11934JS",
+    "freezerId": "01M8KPNPYEGJHPAJ75T72J006X",
+    "status": "manual-submit",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF02",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYG6CRNAMQKQ11934JS",
+    "freezerId": "01M8KPNPYCFNEW65GNNPHGK1KC",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF03",
+    "cabconId": "01M91KYWGX1GB0K26WZDBEJBW9",
+    "accountId": "01M8KPNPYG6CRNAMQKQ11934JS",
+    "freezerId": "01M8KPNPYG6ZZNTRMF477BBKM9",
+    "status": "manual-submit",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF04",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYHCZ8AP9PBM2RV4C7Q",
+    "freezerId": "01M8KPNPYN07HW23KP4FCSCWBC",
+    "status": "manual-submit",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF05",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYHCZ8AP9PBM2RV4C7Q",
+    "freezerId": "01M8KPNPYPEMEMGPG2AQ5KMW28",
+    "status": "manual-submit",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF06",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYHCZ8AP9PBM2RV4C7Q",
+    "freezerId": "01M8KPNPYKVVPCJ4DPPJX3DXA4",
+    "status": "manual-submit",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF07",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYJSFJ0S036S1ZGJ8T1",
+    "freezerId": "01M8KPNPYKFQ3SKCJ3P5YK1MM5",
+    "status": "matched",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF08",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYJSFJ0S036S1ZGJ8T1",
+    "freezerId": "01M8KPNPYPTQXYT0G9Q3TWV4KD",
+    "status": "manual-submit",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF09",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYJSB6RA0ZB6GPVAXTT",
+    "freezerId": "01M8KPNPYHN0P6TK564H7KFAK3",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF0A",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYJSB6RA0ZB6GPVAXTT",
+    "freezerId": "01M8KPNPYKMH0BGGR1RP0DAKHV",
+    "status": "matched",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF0B",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYJSB6RA0ZB6GPVAXTT",
+    "freezerId": "01M8KPNPYK2JHC3MXKQ6Y49DZ4",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF0C",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYK2D2ZFVG24HB9B98E",
+    "freezerId": "01M8KPNPYPNBHX6Y35K4F74PV7",
+    "status": "manual-submit",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF0D",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYKYMK46MHJZ1HFVMAQ",
+    "freezerId": "01M8KPNPYKPTYBNEWQCX9BNBXD",
+    "status": "manual-submit",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF0E",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYKYMK46MHJZ1HFVMAQ",
+    "freezerId": "01M8KPNPYJPANZGDMGGZNBG7B0",
+    "status": "mismatch",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF0F",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYKYMK46MHJZ1HFVMAQ",
+    "freezerId": "01M8KPNPYJYDBNYKY2MPFAG1D8",
+    "status": "manual-submit",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF0G",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYKX62AJX2JR4XCK8JF",
+    "freezerId": "01M8KPNPYKVWR33FA890Q005RH",
+    "status": "matched",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF0H",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYKX62AJX2JR4XCK8JF",
+    "freezerId": "01M8KPNPYJXCK2CFCZESTZNK57",
+    "status": "manual-submit",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF0J",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYM0ZFJBJZFVG0EN5ZH",
+    "freezerId": "01M8KPNPYKCYM0JYSCDTMXTD1Z",
+    "status": "manual-submit",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF0K",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYM0ZFJBJZFVG0EN5ZH",
+    "freezerId": "01M8KPNPYM6E40G59Q1DE4DVSY",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF0M",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYM40WEZ4C953W1BHHG",
+    "freezerId": "01M8KPNPYKJPNVEM8R9RMVXT7E",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF0N",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYMSBDHYK7YK7A0A44S",
+    "freezerId": "01M8KPNPYM86W8VRNTZ37SCQRF",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF0P",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYNRSA4N9DY30NWNERV",
+    "freezerId": "01M8KPNPYM0SBG4ZBX4NXGHYTV",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF0Q",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYNRSA4N9DY30NWNERV",
+    "freezerId": "01M8KPNPYMN9TET1D9300MSK79",
+    "status": "manual-submit",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF0R",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYNRSA4N9DY30NWNERV",
+    "freezerId": "01M8KPNPYNNW91NMAS10J9ZD3N",
+    "status": "matched",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF0S",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYNEP5744MXZBQRBJ8D",
+    "freezerId": "01M8KPNPYHR5XR8A9XGVXSSCVB",
+    "status": "mismatch",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF0T",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYNEP5744MXZBQRBJ8D",
+    "freezerId": "01M8KPNPYH39K5MTG9KPWEVA0K",
+    "status": "manual-submit",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF0V",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYNMS9D3XPKAKKVR28M",
+    "freezerId": "01M8KPNPYME8KZGYWJD09B6K36",
+    "status": "manual-submit",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF0W",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYNM5JR6A6TQA7JG1NN",
+    "freezerId": "01M8KPNPYNXEMSFCPSCHS255CV",
+    "status": "matched",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF0X",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYNM5JR6A6TQA7JG1NN",
+    "freezerId": "01M8KPNPYME7B1QNQRQWY4VVSN",
+    "status": "matched",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF0Y",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYPGGHX36VFBANGPTGC",
+    "freezerId": "01M8KPNPYJD2DCS3ER1TCXZFRV",
+    "status": "matched",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF0Z",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYPGGHX36VFBANGPTGC",
+    "freezerId": "01M8KPNPYNX69GTD2XE7XZ5KAM",
+    "status": "manual-submit",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF10",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYPTFM41EN80JVSYA48",
+    "freezerId": "01M8KPNPYP1K8ATNB9JD0S1KXH",
+    "status": "manual-submit",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF11",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYPTFM41EN80JVSYA48",
+    "freezerId": "01M8KPNPYNVNCF3CHNR7ZHZYFG",
+    "status": "matched",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF12",
+    "cabconId": "01M91KYWGY97HTGCBN4130ZM0M",
+    "accountId": "01M8KPNPYPTFM41EN80JVSYA48",
+    "freezerId": "01M8KPNPYHH9BXJ5XXSZ45YH6G",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF13",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPY7RTQ8JACJTQY8SXVM",
+    "freezerId": "01M8KPNPY80FFE8AQAPZZK4H54",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF14",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPY7RTQ8JACJTQY8SXVM",
+    "freezerId": "01M8KPNPY8SV6H4DX3R03TQXBQ",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF15",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPY7DP9FKAD6848NKRTD",
+    "freezerId": "01M8KPNPYAD7FEB23FCX6P506S",
+    "status": "matched",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF16",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPY7DP9FKAD6848NKRTD",
+    "freezerId": "01M8KPNPY7QVHJ5ZVGCPKCNX93",
+    "status": "matched",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF17",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPY7DP9FKAD6848NKRTD",
+    "freezerId": "01M8KPNPY8E9AGXED5WP4WQ2YS",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF18",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPY7XR7J1H7P0QWF96NP",
+    "freezerId": "01M8KPNPY9QXX3FDJYYMP8E3AX",
+    "status": "manual-submit",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF19",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPY8MEDDX7QCH9R8GB1D",
+    "freezerId": "01M8KPNPY9R7T8W04M1SHATA12",
+    "status": "mismatch",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF1A",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPY87WM5WM3JK01YKY7C",
+    "freezerId": "01M8KPNPY92KDRKE56G0D70W1H",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF1B",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPY9NTKMHFYANNZKA7M9",
+    "freezerId": "01M8KPNPY8695SY1S87JD1Z9QW",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF1C",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPY9NTKMHFYANNZKA7M9",
+    "freezerId": "01M8KPNPYCT9PY3ZVTMJ6JR2WC",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF1D",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPY9NB9P88E7V1FS5XRV",
+    "freezerId": "01M8KPNPYBDXRJNSP1SF6V697B",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF1E",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPY9NB9P88E7V1FS5XRV",
+    "freezerId": "01M8KPNPY9B34XJ3PE71WDRRSP",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF1F",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPY9NB9P88E7V1FS5XRV",
+    "freezerId": "01M8KPNPYBQGQ1D1JFF28S5Z7R",
+    "status": "matched",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF1G",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPY9Q76YPFFK9G3D8H1G",
+    "freezerId": "01M8KPNPYBBSTX51NN2P6B0MKN",
+    "status": "manual-submit",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF1H",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPYA5DK51FZ6S5FX3X8G",
+    "freezerId": "01M8KPNPYBT9R5P19K3RHZNKJ9",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF1J",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPYA5DK51FZ6S5FX3X8G",
+    "freezerId": "01M8KPNPY8N9F77XJWVFF6G0AM",
+    "status": "matched",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF1K",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPYAJ8SMMEC3B45P3296",
+    "freezerId": "01M8KPNPYB2JD9R5QZEDQDJRC3",
+    "status": "mismatch",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF1M",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPYAJ8SMMEC3B45P3296",
+    "freezerId": "01M8KPNPYAWNW7NYYP97CSFC1R",
+    "status": "matched",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF1N",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPYAQM3WM53T5YYEZJJW",
+    "freezerId": "01M8KPNPYA1T2GCFC5ZYDS3FC2",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF1P",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPYAQM3WM53T5YYEZJJW",
+    "freezerId": "01M8KPNPY7SKPFN00MX7Q5ZF9R",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF1Q",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPYAQM3WM53T5YYEZJJW",
+    "freezerId": "01M8KPNPYAF7Y07YWHS2C8TX52",
+    "status": "matched",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF1R",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPYBN9ESBD3ZCZ47Y6CT",
+    "freezerId": "01M8KPNPYAEJ0SY2G1H3Z6HF37",
+    "status": "manual-submit",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF1S",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPYBN9ESBD3ZCZ47Y6CT",
+    "freezerId": "01M8KPNPYBSCZBJZ645NH9EKY0",
+    "status": "manual-submit",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF1T",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPYBN9ESBD3ZCZ47Y6CT",
+    "freezerId": "01M8KPNPYB2MDEG9B45MAWCJ5G",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF1V",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPYBD96Y2NPY8G66S9PB",
+    "freezerId": "01M8KPNPY7WHBTNH0CGQB4GB2A",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF1W",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPYBD96Y2NPY8G66S9PB",
+    "freezerId": "01M8KPNPY70YXRXKD8V2TM4Q61",
+    "status": "matched",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF1X",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPYBD96Y2NPY8G66S9PB",
+    "freezerId": "01M8KPNPY9N13HE16X3G1BPDMT",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF1Y",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPYBAQSTWWW0P6S4MYHE",
+    "freezerId": "01M8KPNPYASCEWRHYY9P15NK8Y",
+    "status": "manual-submit",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF1Z",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPYBAQSTWWW0P6S4MYHE",
+    "freezerId": "01M8KPNPYBYNZGSPMVHCPKW11X",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF20",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPYCWSWJ13SYRZGTQF2M",
+    "freezerId": "01M8KPNPYA7W8XW1T0V9SMT46C",
+    "status": "manual-submit",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF21",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPYCWSWJ13SYRZGTQF2M",
+    "freezerId": "01M8KPNPYAG9KDA39EKMQ2V7E3",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF22",
+    "cabconId": "01M91KYWGYFR2ZXNW6EZYJBX2E",
+    "accountId": "01M8KPNPYCWSWJ13SYRZGTQF2M",
+    "freezerId": "01M8KPNPY8QDJ01DKQ4TDXJF6C",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF23",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYC3CT9J90A6J2P4PVG",
+    "freezerId": "01M8KPNPYHSMN295A9QADZZVVV",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF24",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYD3W3M9P39MM0ENM28",
+    "freezerId": "01M8KPNPYD7H54TF79Y5Y1QSDM",
+    "status": "matched",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF25",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYD3W3M9P39MM0ENM28",
+    "freezerId": "01M8KPNPYEE84R98WCPXA2YHK0",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF26",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYD6VRSZB1D5TEF4VHE",
+    "freezerId": "01M8KPNPYEJTPK0N0HHAKP0EE0",
+    "status": "matched",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF27",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYD2NNMKG9W81F8JT1W",
+    "freezerId": "01M8KPNPYF4ZSVRPTR7865J10R",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF28",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYD2NNMKG9W81F8JT1W",
+    "freezerId": "01M8KPNPYE1QCVR0FS7S7K1RDD",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF29",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYE37QNNPS2J5C84RRF",
+    "freezerId": "01M8KPNPYFEXYE6WT50ADSWPDT",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF2A",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYE37QNNPS2J5C84RRF",
+    "freezerId": "01M8KPNPYD8K5EZ62A660HAFDE",
+    "status": "mismatch",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF2B",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYE37QNNPS2J5C84RRF",
+    "freezerId": "01M8KPNPYDC18EPTZ6V50TSR9H",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF2C",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYEQ0AYPQD5J8MYZ20Z",
+    "freezerId": "01M8KPNPYC4RMEH1H13BT5V095",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF2D",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYEQ0AYPQD5J8MYZ20Z",
+    "freezerId": "01M8KPNPYE00PGRCJTKYQE2DEG",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF2E",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYEQ0AYPQD5J8MYZ20Z",
+    "freezerId": "01M8KPNPYCA6K54EAX1A8053FH",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF2F",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYEG693N1JSA4RK2GY0",
+    "freezerId": "01M8KPNPYG522FYM84Y1MZH85X",
+    "status": "mismatch",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF2G",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYEEHDZCZW9VY5YQA8J",
+    "freezerId": "01M8KPNPYEGR6K6BKN2Q99J7EP",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF2H",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYF5AK6VFG47XD37RZJ",
+    "freezerId": "01M8KPNPYEJXKJSA471TWYT50P",
+    "status": "matched",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF2J",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYF5AK6VFG47XD37RZJ",
+    "freezerId": "01M8KPNPYGM2TED3EKZEHEAKE5",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF2K",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYF5AK6VFG47XD37RZJ",
+    "freezerId": "01M8KPNPYFFC9C6FMC3X1CVHZN",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF2M",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYF59HDD41Z8HXNQH0X",
+    "freezerId": "01M8KPNPYE0JS3HJ9TJKZVRM7K",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF2N",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYFRJWKV9WJBAJXCQ1C",
+    "freezerId": "01M8KPNPYFBN05Q4FK8K00SFNS",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF2P",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYFRJWKV9WJBAJXCQ1C",
+    "freezerId": "01M8KPNPYHGV541RHWMEHJH1MH",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF2Q",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYFRJWKV9WJBAJXCQ1C",
+    "freezerId": "01M8KPNPYE45HM8KF3F2TWBHY6",
+    "status": "mismatch",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF2R",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYF7XQQ6YVKW5MGH0EA",
+    "freezerId": "01M8KPNPYFSCD52CKYZF01SZR7",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF2S",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYG49VPMFJ12SVVAJQZ",
+    "freezerId": "01M8KPNPYE0JZKM99230JDN14B",
+    "status": "matched",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF2T",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYGRREFJEZJG64C5RAF",
+    "freezerId": "01M8KPNPYEJ9TB7D7TSS4ST8FH",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF2V",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYGRREFJEZJG64C5RAF",
+    "freezerId": "01M8KPNPYF2NG6VV8EH5NZZX0W",
+    "status": "mismatch",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF2W",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYGRREFJEZJG64C5RAF",
+    "freezerId": "01M8KPNPYF686KKY9SGWZW42TY",
+    "status": "matched",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF2X",
+    "cabconId": "01M91KYWGY7VXQHX1QAFMTSECM",
+    "accountId": "01M8KPNPYG6CRNAMQKQ11934JS",
+    "freezerId": "01M8KPNPYH1B2P4FTK9MV7Y1SF",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF2Y",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYHCZ8AP9PBM2RV4C7Q",
+    "freezerId": "01M8KPNPYPSFE1E2VWFNE5W29D",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF2Z",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYJSFJ0S036S1ZGJ8T1",
+    "freezerId": "01M8KPNPYKRX3HFJZG79V8VTNM",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF30",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYJSFJ0S036S1ZGJ8T1",
+    "freezerId": "01M8KPNPYMKTSPVPBHK4R4W4JT",
+    "status": "mismatch",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF31",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYJSB6RA0ZB6GPVAXTT",
+    "freezerId": "01M8KPNPYN3C7XW31WVAQRSZS2",
+    "status": "mismatch",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF32",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYJSB6RA0ZB6GPVAXTT",
+    "freezerId": "01M8KPNPYKQNSJ0E5GAPQ4J9WV",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF33",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYK2D2ZFVG24HB9B98E",
+    "freezerId": "01M8KPNPYNRPGKEBMV575A2H5Q",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF34",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYKYMK46MHJZ1HFVMAQ",
+    "freezerId": "01M8KPNPYMVMB9HK5MSHFA9EN8",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF35",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYKX62AJX2JR4XCK8JF",
+    "freezerId": "01M8KPNPYMMAK2B098GNSQM1Q3",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF36",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYKX62AJX2JR4XCK8JF",
+    "freezerId": "01M8KPNPYPHKR9E2MZKK2QH229",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF37",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYKX62AJX2JR4XCK8JF",
+    "freezerId": "01M8KPNPYNK8KEQMMMDP97P3YQ",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF38",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYM0ZFJBJZFVG0EN5ZH",
+    "freezerId": "01M8KPNPYH995VRF174EP2BKM8",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF39",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYM0ZFJBJZFVG0EN5ZH",
+    "freezerId": "01M8KPNPYM7Z0WR3NE6QF60SNZ",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF3A",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYM40WEZ4C953W1BHHG",
+    "freezerId": "01M8KPNPYN4QDHYFXYSFBDBZSA",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-14T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF3B",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYM40WEZ4C953W1BHHG",
+    "freezerId": "01M8KPNPYN2PK58M1C3RK3T7XG",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF3C",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYMSBDHYK7YK7A0A44S",
+    "freezerId": "01M8KPNPYPC7FTXTPW7T0KD8H0",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF3D",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYNRSA4N9DY30NWNERV",
+    "freezerId": "01M8KPNPYPY99WZF0YM74DKGDB",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-14T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF3E",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYNRSA4N9DY30NWNERV",
+    "freezerId": "01M8KPNPYJKWJC7W8SHEP3SCF4",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF3F",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYNRSA4N9DY30NWNERV",
+    "freezerId": "01M8KPNPYMG46FCA1G4P651SWG",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF3G",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYNEP5744MXZBQRBJ8D",
+    "freezerId": "01M8KPNPYPFE5W4GRAFH1MHGZE",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF3H",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYNEP5744MXZBQRBJ8D",
+    "freezerId": "01M8KPNPYHTMD1GDSNSS7HEKX1",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF3J",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYNEP5744MXZBQRBJ8D",
+    "freezerId": "01M8KPNPYJ6X591Z3H3CGVQNMC",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF3K",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYNMS9D3XPKAKKVR28M",
+    "freezerId": "01M8KPNPYN9D2XYJ3Y5T84G1PE",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF3M",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYNM5JR6A6TQA7JG1NN",
+    "freezerId": "01M8KPNPYHA686W31WHA3YVPDE",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF3N",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYPGGHX36VFBANGPTGC",
+    "freezerId": "01M8KPNPYHW8M7FP4VSGCDV76K",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF3P",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYPGGHX36VFBANGPTGC",
+    "freezerId": "01M8KPNPYMFHHVGZ7C53KZK4EA",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF3Q",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYPGGHX36VFBANGPTGC",
+    "freezerId": "01M8KPNPYNDTT92ZGM7T37W7KR",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF3R",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYPTFM41EN80JVSYA48",
+    "freezerId": "01M8KPNPYKQ4BZMJG92GD8JH3A",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF3S",
+    "cabconId": "01M91KYWGYE3828GRQTBK9QSTW",
+    "accountId": "01M8KPNPYPTFM41EN80JVSYA48",
+    "freezerId": "01M8KPNPYMM2ANM85B7VEHY21Y",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9KRS9006D82Y83FJSVTPF3T",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPY7RTQ8JACJTQY8SXVM",
+    "freezerId": "01M8KPNPY71ZNKMXW9KDVAHW0R",
+    "status": "matched",
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-15T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GKT",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPY7DP9FKAD6848NKRTD",
+    "freezerId": "01M8KPNPYAEPP2H9JESNBSNAA3",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GKV",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPY7XR7J1H7P0QWF96NP",
+    "freezerId": "01M8KPNPYB9JT63KT5GZCMSGRJ",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GKW",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPY8MEDDX7QCH9R8GB1D",
+    "freezerId": "01M8KPNPYARMDQABTYAWFXSQD1",
+    "status": "manual-submit",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GKX",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPY8MEDDX7QCH9R8GB1D",
+    "freezerId": "01M8KPNPY7VQ450Y0HYGMJR0V0",
+    "status": "manual-submit",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GKY",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPY8MEDDX7QCH9R8GB1D",
+    "freezerId": "01M8KPNPY7Z32SMKT08TJKKHSB",
+    "status": "mismatch",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GKZ",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPY87WM5WM3JK01YKY7C",
+    "freezerId": "01M8KPNPYCKGN4VHGZ67KMNBAA",
+    "status": "matched",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GM0",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPY87WM5WM3JK01YKY7C",
+    "freezerId": "01M8KPNPYB52JB78SSCH5ANJGJ",
+    "status": "manual-submit",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GM1",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPY9NTKMHFYANNZKA7M9",
+    "freezerId": "01M8KPNPYBW8DQ183SBCZXQXAH",
+    "status": "mismatch",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GM2",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPY9NB9P88E7V1FS5XRV",
+    "freezerId": "01M8KPNPY629EZEQZX1RBFKNHY",
+    "status": "manual-submit",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GM3",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPY9NB9P88E7V1FS5XRV",
+    "freezerId": "01M8KPNPYAAPYC2DFW9NF5PSCR",
+    "status": "manual-submit",
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GM4",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPY9NB9P88E7V1FS5XRV",
+    "freezerId": "01M8KPNPY7616MCR35YEVQ8GJ5",
+    "status": "manual-submit",
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GM5",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPY9Q76YPFFK9G3D8H1G",
+    "freezerId": "01M8KPNPYANXYGJ9RZ7QVA8X66",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GM6",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPY9Q76YPFFK9G3D8H1G",
+    "freezerId": "01M8KPNPYBYV19KX9RAQ8JGHWB",
+    "status": "matched",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GM7",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPY9Q76YPFFK9G3D8H1G",
+    "freezerId": "01M8KPNPY8PZAGWH923SDHS66G",
+    "status": "manual-submit",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GM8",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPYA5DK51FZ6S5FX3X8G",
+    "freezerId": "01M8KPNPY7XY1R9VS6X38M62EA",
+    "status": "manual-submit",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GM9",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPYA5DK51FZ6S5FX3X8G",
+    "freezerId": "01M8KPNPYAXT58XPEAVFAPPRCB",
+    "status": "matched",
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-15T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GMA",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPYAJ8SMMEC3B45P3296",
+    "freezerId": "01M8KPNPYAS1TKR1249KPPGBGR",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GMB",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPYAQM3WM53T5YYEZJJW",
+    "freezerId": "01M8KPNPYA4ZHKDESDX0X7BW30",
+    "status": "manual-submit",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GMC",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPYAQM3WM53T5YYEZJJW",
+    "freezerId": "01M8KPNPY9XHG9BGX4RC6Z7DS3",
+    "status": "matched",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-17T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GMD",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPYAQM3WM53T5YYEZJJW",
+    "freezerId": "01M8KPNPY714B6JRBKKKHHSQHC",
+    "status": "matched",
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-16T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GME",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPYBN9ESBD3ZCZ47Y6CT",
+    "freezerId": "01M8KPNPYCEVS73D21VGJ82T4P",
+    "status": "manual-submit",
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GMF",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPYBD96Y2NPY8G66S9PB",
+    "freezerId": "01M8KPNPY82A2V089W36J6GQN0",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GMG",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPYBAQSTWWW0P6S4MYHE",
+    "freezerId": "01M8KPNPY9ZASJVW5K3WJG3K51",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GMH",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPYBAQSTWWW0P6S4MYHE",
+    "freezerId": "01M8KPNPY82EPAM9JGE8YZW494",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GMJ",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPYBAQSTWWW0P6S4MYHE",
+    "freezerId": "01M8KPNPY9G7Q693P3VFEMA5ED",
+    "status": "manual-submit",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GMK",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPYCWSWJ13SYRZGTQF2M",
+    "freezerId": "01M8KPNPYAT575FH4MP80YG64G",
+    "status": "mismatch",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-16T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GMM",
+    "cabconId": "01M91KYWGY1JB3RRD9N9444BVP",
+    "accountId": "01M8KPNPYCWSWJ13SYRZGTQF2M",
+    "freezerId": "01M8KPNPY785C9D8710CB6A6WR",
+    "status": "matched",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-16T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GMN",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYC3CT9J90A6J2P4PVG",
+    "freezerId": "01M8KPNPYEQ3NDY72YNG5NDXM2",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GMP",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYC3CT9J90A6J2P4PVG",
+    "freezerId": "01M8KPNPYGBYS88AHSFCWZ52PC",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GMQ",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYD3W3M9P39MM0ENM28",
+    "freezerId": "01M8KPNPYD9JHPNSFWFM1MBRF4",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GMR",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYD6VRSZB1D5TEF4VHE",
+    "freezerId": "01M8KPNPYD1FBV508F6QFVDS4F",
+    "status": "matched",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GMS",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYD2NNMKG9W81F8JT1W",
+    "freezerId": "01M8KPNPYHR2W15AWGSGHZB9QT",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GMT",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYD2NNMKG9W81F8JT1W",
+    "freezerId": "01M8KPNPYE79FK6Q47RS6FFD0W",
+    "status": "matched",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GMV",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYD2NNMKG9W81F8JT1W",
+    "freezerId": "01M8KPNPYDXB4SYAHEZDQMNSB5",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GMW",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYE37QNNPS2J5C84RRF",
+    "freezerId": "01M8KPNPYDKN1PN609XW05RT6X",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GMX",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYEQ0AYPQD5J8MYZ20Z",
+    "freezerId": "01M8KPNPYG1NPWCAEK6ARMXKFY",
+    "status": "matched",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GMY",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYEQ0AYPQD5J8MYZ20Z",
+    "freezerId": "01M8KPNPYECKYXA528ENMPMKXY",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GMZ",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYEQ0AYPQD5J8MYZ20Z",
+    "freezerId": "01M8KPNPYD7MZB6503Q9T1GE1E",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GN0",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYEG693N1JSA4RK2GY0",
+    "freezerId": "01M8KPNPYFVHF1HTPRS7WXCBD1",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GN1",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYEG693N1JSA4RK2GY0",
+    "freezerId": "01M8KPNPYDEVAXYMDV097Y02PC",
+    "status": "matched",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GN2",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYEEHDZCZW9VY5YQA8J",
+    "freezerId": "01M8KPNPYCQMHHVCH7V09J62EP",
+    "status": "mismatch",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GN3",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYEEHDZCZW9VY5YQA8J",
+    "freezerId": "01M8KPNPYE9ZTGA654TVEPR2HR",
+    "status": "matched",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GN4",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYF5AK6VFG47XD37RZJ",
+    "freezerId": "01M8KPNPYFWR0HQ50G5XQSYB8W",
+    "status": "matched",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GN5",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYF59HDD41Z8HXNQH0X",
+    "freezerId": "01M8KPNPYE4RENHHNCVY9TQ1M1",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GN6",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYF59HDD41Z8HXNQH0X",
+    "freezerId": "01M8KPNPYG0V9HQEBJSJC753KE",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GN7",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYFRJWKV9WJBAJXCQ1C",
+    "freezerId": "01M8KPNPYCVWP0A4X6QN7B425P",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GN8",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYFRJWKV9WJBAJXCQ1C",
+    "freezerId": "01M8KPNPYDXQ4N5ACQF2WKPN1B",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GN9",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYFRJWKV9WJBAJXCQ1C",
+    "freezerId": "01M8KPNPYGPCHECGBQ2BH0AHVQ",
+    "status": "matched",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GNA",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYF7XQQ6YVKW5MGH0EA",
+    "freezerId": "01M8KPNPYDFFSQ1DYHVP5CW0NR",
+    "status": "mismatch",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GNB",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYG49VPMFJ12SVVAJQZ",
+    "freezerId": "01M8KPNPYFZBREFPA9RRGNCPSQ",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GNC",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYG49VPMFJ12SVVAJQZ",
+    "freezerId": "01M8KPNPYFHBEA6CBC5BBP741V",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GND",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYGRREFJEZJG64C5RAF",
+    "freezerId": "01M8KPNPYD7P6E3SMJ6JSG59FF",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GNE",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYG6CRNAMQKQ11934JS",
+    "freezerId": "01M8KPNPYFZ27WZHJXGWX74CHC",
+    "status": "mismatch",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GNF",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYG6CRNAMQKQ11934JS",
+    "freezerId": "01M8KPNPYDCRZ0PX2MK3DAPQ7T",
+    "status": "matched",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GNG",
+    "cabconId": "01M91KYWGYPFEVVNYRMZM29MBY",
+    "accountId": "01M8KPNPYG6CRNAMQKQ11934JS",
+    "freezerId": "01M8KPNPYGDP6KMCEJVWPTS1AJ",
+    "status": "matched",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GNH",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYHCZ8AP9PBM2RV4C7Q",
+    "freezerId": "01M8KPNPYKQRJKEGKDNQFZFANQ",
+    "status": "manual-submit",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GNJ",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYHCZ8AP9PBM2RV4C7Q",
+    "freezerId": "01M8KPNPYH0YAQZSWNFWRXQDDQ",
+    "status": "manual-submit",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GNK",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYHCZ8AP9PBM2RV4C7Q",
+    "freezerId": "01M8KPNPYKQ8QJF5K24MYHQK94",
+    "status": "matched",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GNM",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYJSFJ0S036S1ZGJ8T1",
+    "freezerId": "01M8KPNPYM4GF89ZB82T0YAVR9",
+    "status": "manual-submit",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GNN",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYJSFJ0S036S1ZGJ8T1",
+    "freezerId": "01M8KPNPYPJ2YAV825YERQNPS3",
+    "status": "mismatch",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GNP",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYJSB6RA0ZB6GPVAXTT",
+    "freezerId": "01M8KPNPYJAYFATHRMEMP4WMJ8",
+    "status": "matched",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GNQ",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYK2D2ZFVG24HB9B98E",
+    "freezerId": "01M8KPNPYJKEFWW09XN5G2AFS8",
+    "status": "mismatch",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GNR",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYKYMK46MHJZ1HFVMAQ",
+    "freezerId": "01M8KPNPYN3GHYZDX7BPQCTWW3",
+    "status": "manual-submit",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GNS",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYKYMK46MHJZ1HFVMAQ",
+    "freezerId": "01M8KPNPYMXEW5A3T033Z290Z1",
+    "status": "matched",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GNT",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYKYMK46MHJZ1HFVMAQ",
+    "freezerId": "01M8KPNPYJNS7N5N5EV67A3DBN",
+    "status": "manual-submit",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GNV",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYKX62AJX2JR4XCK8JF",
+    "freezerId": "01M8KPNPYHYFWVH5QK4FT8PE4Y",
+    "status": "manual-submit",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GNW",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYM0ZFJBJZFVG0EN5ZH",
+    "freezerId": "01M8KPNPYNPZFATNY2MFKP29BH",
+    "status": "matched",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GNX",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYM0ZFJBJZFVG0EN5ZH",
+    "freezerId": "01M8KPNPYMP919SXW7N6NQZRRT",
+    "status": "manual-submit",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GNY",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYM0ZFJBJZFVG0EN5ZH",
+    "freezerId": "01M8KPNPYJC7C3HWH9WG0R0G9X",
+    "status": "mismatch",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GNZ",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYM40WEZ4C953W1BHHG",
+    "freezerId": "01M8KPNPYMEF0ZM2RDJQCDZZQ9",
+    "status": "manual-submit",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GP0",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYM40WEZ4C953W1BHHG",
+    "freezerId": "01M8KPNPYN8JNY96WBF89EXK89",
+    "status": "mismatch",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GP1",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYMSBDHYK7YK7A0A44S",
+    "freezerId": "01M8KPNPYMZW6ZYCYYQM5XTQF2",
+    "status": "manual-submit",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GP2",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYMSBDHYK7YK7A0A44S",
+    "freezerId": "01M8KPNPYJDNJ3VJGT8BQZCSJ5",
+    "status": "manual-submit",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GP3",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYMSBDHYK7YK7A0A44S",
+    "freezerId": "01M8KPNPYKGPRWGB708WR8MFT4",
+    "status": "matched",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GP4",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYNRSA4N9DY30NWNERV",
+    "freezerId": "01M8KPNPYHB80HX81BDT2K3JAJ",
+    "status": "matched",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GP5",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYNEP5744MXZBQRBJ8D",
+    "freezerId": "01M8KPNPYHPQ9T674VFVM9BSJN",
+    "status": "manual-submit",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GP6",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYNEP5744MXZBQRBJ8D",
+    "freezerId": "01M8KPNPYMM4B4DAJ82TKPE0WF",
+    "status": "matched",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GP7",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYNEP5744MXZBQRBJ8D",
+    "freezerId": "01M8KPNPYJ8QTGP6846KACZRT7",
+    "status": "matched",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GP8",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYNMS9D3XPKAKKVR28M",
+    "freezerId": "01M8KPNPYNST8J9SQB5FXDQWGY",
+    "status": "manual-submit",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GP9",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYNMS9D3XPKAKKVR28M",
+    "freezerId": "01M8KPNPYPZEJFRCGDXM308JYZ",
+    "status": "matched",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GPA",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYNM5JR6A6TQA7JG1NN",
+    "freezerId": "01M8KPNPYN7S403PK8B3YAAVRM",
+    "status": "matched",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GPB",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYNM5JR6A6TQA7JG1NN",
+    "freezerId": "01M8KPNPYK9FSFRC0NH4556C2G",
+    "status": "manual-submit",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GPC",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYNM5JR6A6TQA7JG1NN",
+    "freezerId": "01M8KPNPYKSATQHV45DWXCJF2N",
+    "status": "manual-submit",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GPD",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYPGGHX36VFBANGPTGC",
+    "freezerId": "01M8KPNPYM2SQWDB7Y6QY2QSN4",
+    "status": "manual-submit",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GPE",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYPGGHX36VFBANGPTGC",
+    "freezerId": "01M8KPNPYP922WG6XF7M75RH12",
+    "status": "manual-submit",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GPF",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYPGGHX36VFBANGPTGC",
+    "freezerId": "01M8KPNPYNRQSJZ376TY173GVG",
+    "status": "manual-submit",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GPG",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYPTFM41EN80JVSYA48",
+    "freezerId": "01M8KPNPYKC7G9K0640N0Z1ZB9",
+    "status": "manual-submit",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GPH",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYPTFM41EN80JVSYA48",
+    "freezerId": "01M8KPNPYNHA5T112PE3GSJGZ7",
+    "status": "matched",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GPJ",
+    "cabconId": "01M91KYWGYPEC94DVXNWZBAP20",
+    "accountId": "01M8KPNPYPTFM41EN80JVSYA48",
+    "freezerId": "01M8KPNPYMGFGW9ZR072SDTZD0",
+    "status": "manual-submit",
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GPK",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPY7RTQ8JACJTQY8SXVM",
+    "freezerId": "01M8KPNPYAS0K4WZNWGN0B3733",
+    "status": "mismatch",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-14T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GPM",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPY7RTQ8JACJTQY8SXVM",
+    "freezerId": "01M8KPNPY75DHMY3152HFF65RB",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GPN",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPY7RTQ8JACJTQY8SXVM",
+    "freezerId": "01M8KPNPY77XJ5HR5MCKQW667B",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GPP",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPY7DP9FKAD6848NKRTD",
+    "freezerId": "01M8KPNPYB09J69CHHE21D18WN",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GPQ",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPY7XR7J1H7P0QWF96NP",
+    "freezerId": "01M8KPNPYA0ZTQBV746T4G54MD",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GPR",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPY7XR7J1H7P0QWF96NP",
+    "freezerId": "01M8KPNPY94SW9KT7NR7A67MYN",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GPS",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPY8MEDDX7QCH9R8GB1D",
+    "freezerId": "01M8KPNPYBH1SPKFANM008B2XF",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GPT",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPY87WM5WM3JK01YKY7C",
+    "freezerId": "01M8KPNPYABVZRGS18KXSEKTQN",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GPV",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPY87WM5WM3JK01YKY7C",
+    "freezerId": "01M8KPNPY92WTN1R6QAME2HHCM",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GPW",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPY9NTKMHFYANNZKA7M9",
+    "freezerId": "01M8KPNPY7R17X1PDMAAQ9X6D5",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GPX",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPY9NB9P88E7V1FS5XRV",
+    "freezerId": "01M8KPNPYB7TZTMRGJDP8M0FSD",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GPY",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPY9NB9P88E7V1FS5XRV",
+    "freezerId": "01M8KPNPY7M9F8HFFNE6ND8ZJH",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GPZ",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPY9Q76YPFFK9G3D8H1G",
+    "freezerId": "01M8KPNPYC529GS26R1AJHGMTB",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQ0",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPY9Q76YPFFK9G3D8H1G",
+    "freezerId": "01M8KPNPYBXEWFPJRPBTYXFJXG",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQ1",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPYA5DK51FZ6S5FX3X8G",
+    "freezerId": "01M8KPNPYA3R217GVCKZ5X0SE3",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQ2",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPYA5DK51FZ6S5FX3X8G",
+    "freezerId": "01M8KPNPYAEHH3TJ053SX3KAM9",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQ3",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPYA5DK51FZ6S5FX3X8G",
+    "freezerId": "01M8KPNPYBEQPET0G4NDDBEP1G",
+    "status": "matched",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-16T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQ4",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPYAJ8SMMEC3B45P3296",
+    "freezerId": "01M8KPNPYCSZ547A7W27ME0F6E",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQ5",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPYAJ8SMMEC3B45P3296",
+    "freezerId": "01M8KPNPY7PS65R5F7WFZR4R9K",
+    "status": "mismatch",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-14T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQ6",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPYAQM3WM53T5YYEZJJW",
+    "freezerId": "01M8KPNPYBGKG2FANMCSA9GQCQ",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQ7",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPYBN9ESBD3ZCZ47Y6CT",
+    "freezerId": "01M8KPNPY75SN7W9JSE4CFNTY8",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQ8",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPYBD96Y2NPY8G66S9PB",
+    "freezerId": "01M8KPNPY70BN414EGR0VP2PYS",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQ9",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPYBAQSTWWW0P6S4MYHE",
+    "freezerId": "01M8KPNPYB0BRX06XAWXHBAP1S",
+    "status": "matched",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-16T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQA",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPYCWSWJ13SYRZGTQF2M",
+    "freezerId": "01M8KPNPY7EHXGFC4JZ19TQYEZ",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQB",
+    "cabconId": "01M91KYWGYWGD64KRWFVBHN8NB",
+    "accountId": "01M8KPNPYCWSWJ13SYRZGTQF2M",
+    "freezerId": "01M8KPNPY81R3TEMQR88BYQN32",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQC",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYC3CT9J90A6J2P4PVG",
+    "freezerId": "01M8KPNPYEPT6GMNX93AX51XNZ",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQD",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYC3CT9J90A6J2P4PVG",
+    "freezerId": "01M8KPNPYD4ZX0G75PQDPFTCJJ",
+    "status": "mismatch",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQE",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYC3CT9J90A6J2P4PVG",
+    "freezerId": "01M8KPNPYDEQ40D1Z1X0RXVV2F",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-14T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQF",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYD3W3M9P39MM0ENM28",
+    "freezerId": "01M8KPNPYFG36FJ1ZH0GYP12Y2",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQG",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYD3W3M9P39MM0ENM28",
+    "freezerId": "01M8KPNPYFWH88YGGDE7YNXP08",
+    "status": "mismatch",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQH",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYD3W3M9P39MM0ENM28",
+    "freezerId": "01M8KPNPYG2C77CQA37SR11X6N",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQJ",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYD6VRSZB1D5TEF4VHE",
+    "freezerId": "01M8KPNPYE61DX819S7W8PVBCJ",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQK",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYD6VRSZB1D5TEF4VHE",
+    "freezerId": "01M8KPNPYD544B1FMCT2XCMYEM",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQM",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYD6VRSZB1D5TEF4VHE",
+    "freezerId": "01M8KPNPYDNZ0R86A2PF0ADKCA",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQN",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYD2NNMKG9W81F8JT1W",
+    "freezerId": "01M8KPNPYDCEZ2V70084H94J3K",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQP",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYD2NNMKG9W81F8JT1W",
+    "freezerId": "01M8KPNPYHN0HTD16BB7PJ4932",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQQ",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYD2NNMKG9W81F8JT1W",
+    "freezerId": "01M8KPNPYCAAP0YEBT45HP5QHM",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQR",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYE37QNNPS2J5C84RRF",
+    "freezerId": "01M8KPNPYGQVXM796GC5QXXMD5",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQS",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYE37QNNPS2J5C84RRF",
+    "freezerId": "01M8KPNPYF51T75SM76SNRN7HZ",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQT",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYEQ0AYPQD5J8MYZ20Z",
+    "freezerId": "01M8KPNPYDRSE7BDT21P4Y56Y3",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQV",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYEQ0AYPQD5J8MYZ20Z",
+    "freezerId": "01M8KPNPYDCZ018AWY1CBWF1N1",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQW",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYEQ0AYPQD5J8MYZ20Z",
+    "freezerId": "01M8KPNPYE359RV5996RN3W795",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQX",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYEG693N1JSA4RK2GY0",
+    "freezerId": "01M8KPNPYDTTC6K3R9GZAS5WPF",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQY",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYEEHDZCZW9VY5YQA8J",
+    "freezerId": "01M8KPNPYE5FYFP564KGBC3T6D",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GQZ",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYEEHDZCZW9VY5YQA8J",
+    "freezerId": "01M8KPNPYEPGY5D4KG462RFVA0",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GR0",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYF5AK6VFG47XD37RZJ",
+    "freezerId": "01M8KPNPYFT3GZZZG8S6MN005C",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GR1",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYF5AK6VFG47XD37RZJ",
+    "freezerId": "01M8KPNPYCFPKEYWATYT523YJM",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GR2",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYF5AK6VFG47XD37RZJ",
+    "freezerId": "01M8KPNPYGAZZPYRNH2KCT5XWD",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GR3",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYF59HDD41Z8HXNQH0X",
+    "freezerId": "01M8KPNPYGGW89HBP1NYNYJ1A6",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GR4",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYF59HDD41Z8HXNQH0X",
+    "freezerId": "01M8KPNPYFDHHB3XZRNQZCFXJB",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GR5",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYFRJWKV9WJBAJXCQ1C",
+    "freezerId": "01M8KPNPYEBQJSG6EQKA6RGGPK",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GR6",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYF7XQQ6YVKW5MGH0EA",
+    "freezerId": "01M8KPNPYCJC84Z9K6QNC6HFCV",
+    "status": "mismatch",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GR7",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYG49VPMFJ12SVVAJQZ",
+    "freezerId": "01M8KPNPYGMPZ1G5RFBKHYCMWY",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GR8",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYG49VPMFJ12SVVAJQZ",
+    "freezerId": "01M8KPNPYE4PNRTHZPC7X5VF5H",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GR9",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYG49VPMFJ12SVVAJQZ",
+    "freezerId": "01M8KPNPYD1MM05B67ASWG4XFK",
+    "status": "mismatch",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GRA",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYGRREFJEZJG64C5RAF",
+    "freezerId": "01M8KPNPYFQVN9WKVVVPAJXWVY",
+    "status": "matched",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GRB",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYGRREFJEZJG64C5RAF",
+    "freezerId": "01M8KPNPYEGAC87MB8XA6T6933",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GRC",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYGRREFJEZJG64C5RAF",
+    "freezerId": "01M8KPNPYF8P2HPQ041VAJG8SW",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GRD",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYG6CRNAMQKQ11934JS",
+    "freezerId": "01M8KPNPYFHGJQNZCHJFDWETWE",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GRE",
+    "cabconId": "01M91KYWGYCW8TMES1YTTTFM4M",
+    "accountId": "01M8KPNPYG6CRNAMQKQ11934JS",
+    "freezerId": "01M8KPNPYGG61KFRC6B5SY18XS",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GRF",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYHCZ8AP9PBM2RV4C7Q",
+    "freezerId": "01M8KPNPYJ1RVZVKG2KSV0PY77",
+    "status": "manual-submit",
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GRG",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYJSFJ0S036S1ZGJ8T1",
+    "freezerId": "01M8KPNPYMYPXWD6D887S7MVC5",
+    "status": "manual-submit",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GRH",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYJSFJ0S036S1ZGJ8T1",
+    "freezerId": "01M8KPNPYMTF4EY8ZCRSC4CFKQ",
+    "status": "manual-submit",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GRJ",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYJSB6RA0ZB6GPVAXTT",
+    "freezerId": "01M8KPNPYP5Z2JQ4QHY6JRYEMH",
+    "status": "manual-submit",
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GRK",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYJSB6RA0ZB6GPVAXTT",
+    "freezerId": "01M8KPNPYN8T2SKNEMZ6T36S31",
+    "status": "manual-submit",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GRM",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYK2D2ZFVG24HB9B98E",
+    "freezerId": "01M8KPNPYPST2WD2P8VHK7RR3E",
+    "status": "mismatch",
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GRN",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYKYMK46MHJZ1HFVMAQ",
+    "freezerId": "01M8KPNPYNWWT17YHC3Q8P7BEB",
+    "status": "manual-submit",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GRP",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYKX62AJX2JR4XCK8JF",
+    "freezerId": "01M8KPNPYP7MNK08X21SJ0PJ1K",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GRQ",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYKX62AJX2JR4XCK8JF",
+    "freezerId": "01M8KPNPYJ359M4QEMSHEW730A",
+    "status": "matched",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-17T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GRR",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYM0ZFJBJZFVG0EN5ZH",
+    "freezerId": "01M8KPNPYNMQDTFGG7MZRPPFPD",
+    "status": "matched",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GRS",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYM40WEZ4C953W1BHHG",
+    "freezerId": "01M8KPNPYPZ5QK79KNR18K4MXR",
+    "status": "manual-submit",
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GRT",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYM40WEZ4C953W1BHHG",
+    "freezerId": "01M8KPNPYKR8JHJX4E7KEK1G52",
+    "status": "manual-submit",
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GRV",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYMSBDHYK7YK7A0A44S",
+    "freezerId": "01M8KPNPYPBG8R96M5BMD7MB9Q",
+    "status": "matched",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GRW",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYNRSA4N9DY30NWNERV",
+    "freezerId": "01M8KPNPYKGZT6NJMV5HJ2X2PT",
+    "status": "manual-submit",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GRX",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYNEP5744MXZBQRBJ8D",
+    "freezerId": "01M8KPNPYKDC9HBAS6XGDHPRJ5",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GRY",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYNEP5744MXZBQRBJ8D",
+    "freezerId": "01M8KPNPYNHA6GRDEFAAZKCN53",
+    "status": "matched",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GRZ",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYNEP5744MXZBQRBJ8D",
+    "freezerId": "01M8KPNPYPDYV9H1CEE0MGQ0TM",
+    "status": "manual-submit",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GS0",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYNMS9D3XPKAKKVR28M",
+    "freezerId": "01M8KPNPYPZKCRK49SYGPV5J6N",
+    "status": "matched",
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-15T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GS1",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYNM5JR6A6TQA7JG1NN",
+    "freezerId": "01M8KPNPYN5VCNRDB7SJ8PZ8RS",
+    "status": "matched",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GS2",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYPGGHX36VFBANGPTGC",
+    "freezerId": "01M8KPNPYNXHWGFHX50A4WJQ9T",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GS3",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYPGGHX36VFBANGPTGC",
+    "freezerId": "01M8KPNPYKZ0E6TYHK8XR09V31",
+    "status": "manual-submit",
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GS4",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYPGGHX36VFBANGPTGC",
+    "freezerId": "01M8KPNPYPJMB76MTMAX91KFAQ",
+    "status": "manual-submit",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M9PB6000MQQ736FHDS3Y6GS5",
+    "cabconId": "01M91KYWGYQHSN3MKKTJPG88G9",
+    "accountId": "01M8KPNPYPTFM41EN80JVSYA48",
+    "freezerId": "01M8KPNPYJ3SBWCD7TXM0Y9MF2",
+    "status": "manual-submit",
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "deletedAt": null
+  }
+]
