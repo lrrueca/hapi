@@ -90,10 +90,10 @@ export const getOrderById = async (
 };
 
 /**
- * Sum of `product.price * quantity` across all order items.
+ * Sum of `variation.price * quantity` across all order items.
  */
 export const getOrderSubtotal = (order: Order): number =>
     order.orderItems.reduce(
-        (subtotal, item) => subtotal + item.product.price * item.quantity,
+        (subtotal, item) => subtotal + item.variation.price * item.quantity,
         0,
     );
