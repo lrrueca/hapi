@@ -1,5 +1,6 @@
 export const accountType = [
-  { dealer: "Dealer" },
-  { hapistore: "Hapistore" },
-  { "direct-store": "Direct Store" },
+    { distributor: "Distributor" },
+    { dealer: "Dealer" },
+    { hapistore: "Hapistore" },
+    { "direct-store": "Direct Store" },
 ];

@@ -1,4 +1,6 @@
 export const userRole = [
+  { "distributor-admin": "Distributor Admin" },
+  { "distributor-user": "Distributor User" },
   { "dealer-admin": "Dealer Admin" },
   { "dealer-user": "Dealer User" },
   { "hapistore-admin": "Hapistore Admin" },
