@@ -37,7 +37,10 @@ const Controls = () => {
                 >
                     <span>Reset</span>
                 </button>
-                <button class="btn w-1/2 shrink rounded">
+                <button
+                    class="btn w-1/2 shrink rounded"
+                    x-on:click="$store.camera.capture()"
+                >
                     <span>Capture</span>
                 </button>
             </div>
@@ -53,7 +56,7 @@ const Scan = () => {
                 <ScanResult />
                 <Controls />
             </div>
-            <script src="/camera.js" defer></script>
+            <script src="/camera.js" type="module" defer></script>
             <script src="/barcode-detector.min.js" defer></script>
         </Layout>
     );
