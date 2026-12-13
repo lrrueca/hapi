@@ -57,8 +57,8 @@ const Scan = () => {
                 <Controls />
             </div>
             <script src="/html2canvas-pro.min.js" defer></script>
-            <script src="/camera.js" type="module" defer></script>
             <script src="/barcode-detector.min.js" defer></script>
+            <script src="/camera.js" type="module" defer></script>
         </Layout>
     );
 };
