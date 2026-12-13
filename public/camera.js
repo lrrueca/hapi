@@ -260,29 +260,93 @@ document.addEventListener('alpine:init', () => {
                 const w = rect.width;
                 const h = rect.height;
 
-                // Create a blurred copy of the camera image.
-                const blurred = document.createElement('canvas');
-                blurred.width = width;
-                blurred.height = height;
+                // Crop the camera image to the bar area.
+                const imageData = ctx.getImageData(
+                    Math.max(0, Math.floor(x)),
+                    Math.max(0, Math.floor(y)),
+                    Math.min(width - Math.floor(x), Math.ceil(w)),
+                    Math.min(height - Math.floor(y), Math.ceil(h)),
+                );
 
-                const blurredCtx = blurred.getContext('2d');
-                blurredCtx.filter = 'blur(4px)';
-                blurredCtx.drawImage(output, 0, 0);
-                blurredCtx.filter = 'none';
+                const pixels = imageData.data;
+                const original = new Uint8ClampedArray(pixels);
 
-                // Clip the blur to the bar area.
-                ctx.save();
-                ctx.beginPath();
-                ctx.rect(x, y, w, h);
-                ctx.clip();
+                const blurRadius = 4;
+                const areaWidth = imageData.width;
+                const areaHeight = imageData.height;
 
-                ctx.drawImage(blurred, 0, 0);
+                // Horizontal box blur.
+                for (let py = 0; py < areaHeight; py++) {
+                    for (let px = 0; px < areaWidth; px++) {
+                        for (let channel = 0; channel < 3; channel++) {
+                            let total = 0;
+                            let count = 0;
 
-                // Apply translucent white tint.
+                            for (
+                                let offset = -blurRadius;
+                                offset <= blurRadius;
+                                offset++
+                            ) {
+                                const sx = px + offset;
+
+                                if (sx >= 0 && sx < areaWidth) {
+                                    total +=
+                                        original[
+                                            (py * areaWidth + sx) * 4 + channel
+                                        ];
+                                    count++;
+                                }
+                            }
+
+                            pixels[(py * areaWidth + px) * 4 + channel] =
+                                total / count;
+                        }
+                    }
+                }
+
+                // Vertical box blur.
+                const horizontal = new Uint8ClampedArray(pixels);
+
+                for (let py = 0; py < areaHeight; py++) {
+                    for (let px = 0; px < areaWidth; px++) {
+                        for (let channel = 0; channel < 3; channel++) {
+                            let total = 0;
+                            let count = 0;
+
+                            for (
+                                let offset = -blurRadius;
+                                offset <= blurRadius;
+                                offset++
+                            ) {
+                                const sy = py + offset;
+
+                                if (sy >= 0 && sy < areaHeight) {
+                                    total +=
+                                        horizontal[
+                                            (sy * areaWidth + px) * 4 + channel
+                                        ];
+                                    count++;
+                                }
+                            }
+
+                            pixels[(py * areaWidth + px) * 4 + channel] =
+                                total / count;
+                        }
+                    }
+                }
+
+                // Draw the blurred pixels back.
+                const blurCanvas = document.createElement('canvas');
+                blurCanvas.width = areaWidth;
+                blurCanvas.height = areaHeight;
+
+                blurCanvas.getContext('2d').putImageData(imageData, 0, 0);
+
+                ctx.drawImage(blurCanvas, x, y);
+
+                // Add the translucent white tint.
                 ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
                 ctx.fillRect(x, y, w, h);
-
-                ctx.restore();
             }
 
             drawFrostedBar(topBar);
