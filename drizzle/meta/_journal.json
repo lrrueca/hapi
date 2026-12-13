@@ -127,6 +127,20 @@
       "when": 1797132669194,
       "tag": "0017_drop_notification_table",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797150727518,
+      "tag": "0018_create_access_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797150800000,
+      "tag": "0019_drop_access_table",
+      "breakpoints": true
     }
   ]
 }
