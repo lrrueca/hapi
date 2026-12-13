@@ -1,0 +1,74 @@
+[
+  {
+    "id": "01M91VQXN00000000000001000",
+    "senderId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+    "receiverId": "01M8KPNPY7RTQ8JACJTQY8SXVM",
+    "status": "unread",
+    "message": "Deployment 01M91VQX72P7CVT6YSZ1QWVE3T is in-transit.",
+    "link": "/dealer/management/deployments",
+    "readAt": null,
+    "createdAt": "2027-04-01T00:00:00.000Z",
+    "updatedAt": "2027-05-01T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M91VQXN00000000000001001",
+    "senderId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+    "receiverId": "01M8KPNPY87WM5WM3JK01YKY7C",
+    "status": "read",
+    "message": "Deployment 01M91VQX72YXJ33EDGHAKFCFAC is delivered.",
+    "link": "/dealer/management/deployments",
+    "readAt": "2027-05-01T00:00:00.000Z",
+    "createdAt": "2027-04-01T00:00:00.000Z",
+    "updatedAt": "2027-05-01T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M91VQXN00000000000001002",
+    "senderId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+    "receiverId": "01M8KPNPYA5DK51FZ6S5FX3X8G",
+    "status": "unread",
+    "message": "Deployment 01M91VQX72354358EMX2KY0GEG is delivered.",
+    "link": "/dealer/management/deployments",
+    "readAt": null,
+    "createdAt": "2027-04-01T00:00:00.000Z",
+    "updatedAt": "2027-05-01T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M91VQXN00000000000001003",
+    "senderId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+    "receiverId": "01M8KPNPY7RTQ8JACJTQY8SXVM",
+    "status": "read",
+    "message": "Deployment 01M91VQX72NTZ8CPQBENDCEJH3 is delivered.",
+    "link": "/dealer/management/deployments",
+    "readAt": "2027-05-01T00:00:00.000Z",
+    "createdAt": "2027-04-01T00:00:00.000Z",
+    "updatedAt": "2027-05-01T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M91VQXN00000000000001004",
+    "senderId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+    "receiverId": "01M8KPNPY87WM5WM3JK01YKY7C",
+    "status": "unread",
+    "message": "Deployment 01M91VQX72DPCG8GY261RPFB9N is delivered.",
+    "link": "/dealer/management/deployments",
+    "readAt": null,
+    "createdAt": "2027-04-01T00:00:00.000Z",
+    "updatedAt": "2027-05-01T00:00:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "01M91VQXN00000000000001005",
+    "senderId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+    "receiverId": "01M8KPNPYA5DK51FZ6S5FX3X8G",
+    "status": "read",
+    "message": "Deployment 01M91VQX72JFBHZ368SGYJEBK2 is in-transit.",
+    "link": "/dealer/management/deployments",
+    "readAt": "2027-05-01T00:00:00.000Z",
+    "createdAt": "2027-04-01T00:00:00.000Z",
+    "updatedAt": "2027-05-01T00:00:00.000Z",
+    "deletedAt": null
+  }
+]
