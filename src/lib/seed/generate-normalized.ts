@@ -4,8 +4,8 @@
  * Writes two seed files that mirror the Drizzle schemas in `src/lib/db/schema`:
  *
  *   - `freezer-variations.json` ← derived from the freezers in
- *     `index.flat.json`, one row per distinct (brand, model, capacity, unit)
- *     spec, matching the `freezer_variation_spec_unique` constraint.
+ *     `index.flat.json`, one row per distinct (brand, model, capacity, unit,
+ *     yearModel) spec.
  *   - `cabcon-items.json` ← reported freezer line items, one per
  *     (cabcon, reporting account) pairing, matching the `cabcon_item` table.
  *
@@ -114,10 +114,8 @@ type FreezerVariation = {
     brand: string;
     model: string;
     /**
-     * Year of the *earliest* unit sharing this spec. The table's unique
-     * constraint is on (brand, model, capacity, unit) and deliberately
-     * excludes `yearModel`, so a variation cannot represent a range of
-     * model years — see the note at the bottom of this file.
+     * Model year of this spec. The same brand/model/capacity is manufactured
+     * across several years, so each year is its own variation row.
      */
     yearModel: number;
     capacity: number;
@@ -183,12 +181,12 @@ if (distributors.length > 0) {
 // ---------------------------------------------------------------------------
 
 const specKey = (f: Freezer) =>
-    [f.brand, f.model, f.capacity, f.unit].join('|');
+    [f.brand, f.model, f.capacity, f.unit, f.yearModel].join('|');
 
 /**
- * Group the physical units by spec. The grouping key is exactly the
- * `freezer_variation_spec_unique` constraint, so the result is guaranteed
- * insertable.
+ * Group the physical units by spec. The grouping key includes `yearModel`,
+ * because the same brand/model/capacity is legitimately manufactured across
+ * several model years — each year is its own variation row.
  */
 const bySpec = new Map<string, Freezer[]>();
 for (const freezer of liveFreezers) {
@@ -208,14 +206,15 @@ const variations: FreezerVariation[] = [...bySpec.entries()]
     // Sort for a stable file order across runs.
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([, group]) => {
-        const [brand, model, capacity, unit] = specKey(group[0]).split('|');
+        const [brand, model, capacity, unit, yearModel] = specKey(
+            group[0],
+        ).split('|');
         const createdAt = oldest(group);
         return {
             id: ulid(createdAt.getTime()),
             brand,
             model,
-            // Earliest model year among units sharing this spec (see note below).
-            yearModel: Math.min(...group.map((f) => f.yearModel)),
+            yearModel: Number(yearModel),
             capacity: Number(capacity),
             unit,
             createdAt: createdAt.toISOString(),
@@ -444,16 +443,3 @@ console.log(
 console.log(
     `Freezers covered: ${new Set(cabconItems.map((i) => i.freezerId)).size}/${liveFreezers.length}`,
 );
-
-/**
- * NOTE — schema/model mismatch to resolve before migrating:
- *
- * `freezer_variation` puts `yearModel` on the variation but the unique
- * constraint is `on(t.brand, t.model, t.capacity, t.unit)` — `yearModel` is
- * excluded. The seed freezers span model years 2018–2026 within the same
- * spec, so a variation row cannot faithfully represent them: this file keeps
- * the earliest model year per spec and loses the rest.
- *
- * Either add `yearModel` to the unique constraint (making it part of the
- * spec), or move `yearModel` onto `freezer` as a per-unit attribute.
- */
