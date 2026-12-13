@@ -1,7 +1,8 @@
-import { pgTable, varchar, unique, timestamp } from 'drizzle-orm/pg-core'
-import ulid from '$lib/ulid'
+import { pgTable, varchar, unique } from 'drizzle-orm/pg-core'
+import ulid from '@lib/ulid'
 import { user } from './user'
 import { account } from './account'
+import { timestampMixin } from './mixin'
 
 /**
  * Association table linking users to accounts.
@@ -20,9 +21,7 @@ export const access = pgTable(
             .references(() => account.id)
             .notNull(),
 
-        createdAt: timestamp('created_at').defaultNow().notNull(),
-        updatedAt: timestamp('updated_at').defaultNow().notNull(),
-        deletedAt: timestamp('deleted_at')
+        ...timestampMixin()
     },
     (t) => [unique('access_user_account_unique').on(t.userId, t.accountId)]
 )
