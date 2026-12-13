@@ -36,8 +36,8 @@ export const account = pgTable('account', {
     addressLine1: varchar('address_line_1', { length: 255 }).notNull(),
     addressLine2: varchar('address_line_2', { length: 255 }).notNull(),
     phone: varchar('phone', { length: 32 }).notNull(),
-    isrCode: varchar('isr_code', { length: 20 }),
-    sapCode: varchar('sap_code', { length: 20 }),
+    isrCode: varchar('isr_code', { length: 26 }),
+    sapCode: varchar('sap_code', { length: 26 }),
 
     ...timestampMixin()
 })
