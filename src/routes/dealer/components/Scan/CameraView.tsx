@@ -51,7 +51,7 @@ const TopBar = () => {
                 </span>
             </div>
             <div class="text-base font-medium whitespace-nowrap text-white sm:text-lg">
-                CABCONJAN2020
+                {import.meta.env.VITE_CABCON_CODE}
             </div>
         </div>
     );
@@ -95,7 +95,7 @@ const ScanGuide = () => {
 
 const CameraView = () => {
     return (
-        <div class="relative h-60 w-full" id="camera-view">
+        <div class="relative mx-auto h-60 w-full max-w-150" id="camera-view">
             {/* brand and cabcon code */}
             <TopBar />
 

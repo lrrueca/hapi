@@ -6,7 +6,7 @@ const Brand: FC = () => {
             <span>
                 <img src="/Selecta_2003.svg" alt="App Logo" width="24" />
             </span>
-            <span>Hapi</span>
+            <span>{import.meta.env.VITE_APP_NAME}</span>
         </a>
     );
 };
