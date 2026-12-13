@@ -95,7 +95,7 @@ const ScanGuide = () => {
 
 const CameraView = () => {
     return (
-        <div class="w-full; relative h-60" id="camera-view">
+        <div class="relative h-60 w-full" id="camera-view">
             {/* brand and cabcon code */}
             <TopBar />
 
