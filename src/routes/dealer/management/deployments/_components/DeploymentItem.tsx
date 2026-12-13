@@ -7,7 +7,7 @@ import { DeploymentEditItem } from './DeploymentEditItem';
 export const DeploymentItem: FC<{ item: DeploymentWithAccounts }> = ({
     item,
 }) => {
-    const { deployment, origin, destination, freezers } = item;
+    const { deployment, origin, destination, freezers, receivedCount } = item;
 
     return (
         <>
@@ -20,27 +20,17 @@ export const DeploymentItem: FC<{ item: DeploymentWithAccounts }> = ({
                         <div class="value-highlight">{destination?.name}</div>
 
                         <div class="flex flex-row gap-2 border-t border-gray-200">
-                            <span class="basis-1/2">
-                                <div class="label border-none">
-                                    Origin Status:
-                                </div>
+                            <span>
+                                <div class="label border-none">Status:</div>
                                 <div>
-                                    {_.startCase(deployment.originStatus)}
-                                </div>
-                            </span>
-                            <span class="basis-1/2">
-                                <div class="label border-none">
-                                    Destination Status:
-                                </div>
-                                <div>
-                                    {_.startCase(deployment.destinationStatus)}
+                                    {_.startCase(deployment.status)}
                                 </div>
                             </span>
                         </div>
                     </div>
                     <div>
                         <div class="label">Freezers:</div>
-                        <div>{`${freezers.length} Total`}</div>
+                        <div>{`${receivedCount} / ${freezers.length} received`}</div>
                         <div class="label">Address:</div>
                         <div>{deployment.destinationAddressLine1}</div>
                         <div>{deployment.destinationAddressLine2}</div>

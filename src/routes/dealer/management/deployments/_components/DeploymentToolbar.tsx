@@ -1,8 +1,7 @@
 import { Icon } from '@components/Icon';
 import type { FC } from 'hono/jsx';
 import {
-    deploymentDestinationStatusOptions,
-    deploymentOriginStatusOptions,
+    deploymentStatus,
 } from '@lib/config/deployment.config';
 
 export const DeploymentToolbar: FC = () => {
@@ -51,40 +50,18 @@ export const DeploymentToolbar: FC = () => {
                             <fieldset class="fieldset bg-base-200 border-base-300 rounded-box flex w-full flex-col gap-4 border p-4">
                                 <legend class="fieldset-legend">Filter</legend>
 
-                                <label for="select-origin-status" class="label">
-                                    Origin Status
+                                <label for="select-status" class="label">
+                                    Status
                                 </label>
                                 <select
-                                    id="select-origin-status"
+                                    id="select-status"
                                     class="select select-bordered w-full"
                                 >
                                     <option disabled selected>
-                                        Select Origin Status
+                                        Select Status
                                     </option>
                                     {Object.entries(
-                                        deploymentOriginStatusOptions[0],
-                                    ).map(([value, label]) => (
-                                        <option key={value} value={value}>
-                                            {label}
-                                        </option>
-                                    ))}
-                                </select>
-
-                                <label
-                                    for="select-destination-status"
-                                    class="label"
-                                >
-                                    Destination Status
-                                </label>
-                                <select
-                                    id="select-destination-status"
-                                    class="select select-bordered w-full"
-                                >
-                                    <option disabled selected>
-                                        Select Destination Status
-                                    </option>
-                                    {Object.entries(
-                                        deploymentDestinationStatusOptions[0],
+                                        deploymentStatus[0],
                                     ).map(([value, label]) => (
                                         <option key={value} value={value}>
                                             {label}

@@ -6,6 +6,8 @@ export type DeploymentWithAccounts = {
     origin: Account | undefined;
     destination: Account | undefined;
     freezers: Freezer[];
+    receivedCount: number;
+    items: DeploymentItem[];
 };
 
 const seedAccounts = seed.accounts as unknown as Account[];
@@ -29,6 +31,8 @@ export const getAllAsync = async (): Promise<DeploymentWithAccounts[]> =>
         origin: accountsById.get(deployment.originId),
         destination: accountsById.get(deployment.destinationId),
         freezers: deployment.deploymentItems.map((item) => item.freezer),
+        receivedCount: deployment.deploymentItems.filter((item) => item.received).length,
+        items: deployment.deploymentItems,
     }));
 
 /**

@@ -12,7 +12,7 @@ import {
     getFreezerById,
 } from './deployments.handler';
 import _ from 'lodash';
-import { deploymentOriginStatusOptions } from '@lib/config/deployment.config';
+import { deploymentStatus } from '@lib/config/deployment.config';
 
 const deploymentRouter = new Hono();
 
@@ -77,7 +77,7 @@ deploymentRouter.get('/destination-account/:id', async (c) => {
                         Deployment Status
                     </label>
                     <select id="deployment-status" class="input">
-                        {Object.entries(deploymentOriginStatusOptions[0]).map(
+                        {Object.entries(deploymentStatus[0]).map(
                             ([value, label], i) => (
                                 <option
                                     key={value}

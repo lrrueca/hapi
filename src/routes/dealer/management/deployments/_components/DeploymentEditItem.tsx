@@ -3,14 +3,13 @@ import type { FC } from 'hono/jsx';
 import _ from 'lodash';
 import type { DeploymentWithAccounts } from '../deployments.handler';
 import {
-    deploymentDestinationStatusOptions,
-    deploymentOriginStatusOptions,
+    deploymentStatus,
 } from '@lib/config/deployment.config';
 
 export const DeploymentEditItem: FC<{ item: DeploymentWithAccounts }> = ({
     item,
 }) => {
-    const { deployment, origin, destination, freezers } = item;
+    const { deployment, origin, destination, items, receivedCount } = item;
 
     return (
         <div class="drawer drawer-end">
@@ -67,20 +66,20 @@ export const DeploymentEditItem: FC<{ item: DeploymentWithAccounts }> = ({
                             />
 
                             <label
-                                for={`deployment-origin-status-${deployment.id}`}
+                                for={`deployment-status-${deployment.id}`}
                                 class="label"
                             >
-                                Origin Status
+                                Status
                             </label>
                             <select
-                                id={`deployment-origin-status-${deployment.id}`}
+                                id={`deployment-status-${deployment.id}`}
                                 class="select"
                             >
                                 <option disabled selected>
-                                    {_.startCase(deployment.originStatus)}
+                                    {_.startCase(deployment.status)}
                                 </option>
                                 {Object.entries(
-                                    deploymentOriginStatusOptions[0],
+                                    deploymentStatus[0],
                                 ).map(([value, label]) => (
                                     <option key={value} value={value}>
                                         {label}
@@ -102,33 +101,11 @@ export const DeploymentEditItem: FC<{ item: DeploymentWithAccounts }> = ({
                                 value={destination?.name}
                             />
 
-                            <label
-                                for={`deployment-destination-status-${deployment.id}`}
-                                class="label"
-                            >
-                                Destination Status
-                            </label>
-                            <select
-                                id={`deployment-destination-status-${deployment.id}`}
-                                class="select"
-                            >
-                                <option disabled selected>
-                                    {_.startCase(deployment.destinationStatus)}
-                                </option>
-                                {Object.entries(
-                                    deploymentDestinationStatusOptions[0],
-                                ).map(([value, label]) => (
-                                    <option key={value} value={value}>
-                                        {label}
-                                    </option>
-                                ))}
-                            </select>
-
                             {/* freezers to add or delete section */}
                             <div class="mt-4 flex flex-col gap-4 rounded bg-gray-100 p-4">
                                 <div class="flex flex-row items-center">
                                     <span class="text-base">
-                                        Freezers: {`${freezers.length} Total`}
+                                        Freezers: {`${receivedCount} / ${items.length} received`}
                                     </span>
                                     <span class="ml-auto">
                                         <button class="btn btn-neutral text-xs">
@@ -136,20 +113,23 @@ export const DeploymentEditItem: FC<{ item: DeploymentWithAccounts }> = ({
                                         </button>
                                     </span>
                                 </div>
-                                {freezers.map((freezer, idx) => (
+                                {items.map((item) => (
                                     <div
-                                        key={freezer.id}
+                                        key={item.id}
                                         class="bg-base-100 flex flex-col gap-1 rounded border border-gray-200 p-2"
                                     >
                                         <span class="text-xs">
-                                            {freezer.barcode}
+                                            {item.freezer.barcode}
                                         </span>
                                         <span class="text-lg text-balance">
-                                            {`${_.startCase(freezer.brand)} - ${_.startCase(freezer.model)}`}
+                                            {`${_.startCase(item.freezer.brand)} - ${_.startCase(item.freezer.model)}`}
                                         </span>
                                         <span class="text-xs">
-                                            {`${freezer.capacity}${freezer.unit}`}{' '}
-                                            &middot; {`${freezer.yearModel}`}
+                                            {`${item.freezer.capacity}${item.freezer.unit}`}{' '}
+                                            &middot; {`${item.freezer.yearModel}`}
+                                        </span>
+                                        <span class="text-xs">
+                                            {item.received ? 'Received' : 'Not received'}
                                         </span>
                                         <span class="flex py-1">
                                             <button class="btn ml-auto border-gray-200 p-1 px-2 text-xs">
