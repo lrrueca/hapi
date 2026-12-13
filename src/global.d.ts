@@ -6,6 +6,13 @@ declare module 'hono/jsx' {
     }
 }
 
+declare module 'hono' {
+    interface ContextVariableMap {
+        userId: string;
+        accountId: string;
+    }
+}
+
 declare global {
     interface Account {
         id: string;
@@ -35,6 +42,7 @@ declare global {
         role: string;
         isActive: boolean;
         username: string;
+        password: string;
         createdAt: Date | string;
         updatedAt: Date | string;
         deletedAt: Date | string | null;

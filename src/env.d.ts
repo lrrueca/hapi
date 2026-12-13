@@ -8,7 +8,10 @@ interface ImportMeta {
 }
 
 interface HonoEnv {
-  Variable: {};
+  Variable: {
+    userId?: string;
+    accountId?: string;
+  };
   Bindings: {
     APPKEY: string;
     PROD: boolean;
