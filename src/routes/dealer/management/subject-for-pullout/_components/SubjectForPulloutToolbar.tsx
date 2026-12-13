@@ -1,9 +1,6 @@
 import { Icon } from '@components/Icon';
 import type { FC } from 'hono/jsx';
-import {
-    pulloutDestinationStatusOptions,
-    pulloutOriginStatusOptions,
-} from '@lib/config/pullout.config';
+import { deploymentStatus } from '@lib/config/deployment.config';
 
 export const SubjectForPulloutToolbar: FC = () => {
     return (
@@ -51,45 +48,23 @@ export const SubjectForPulloutToolbar: FC = () => {
                             <fieldset class="fieldset bg-base-200 border-base-300 rounded-box flex w-full flex-col gap-4 border p-4">
                                 <legend class="fieldset-legend">Filter</legend>
 
-                                <label for="select-origin-status" class="label">
-                                    Origin Status
+                                <label for="select-status" class="label">
+                                    Status
                                 </label>
                                 <select
-                                    id="select-origin-status"
+                                    id="select-status"
                                     class="select select-bordered w-full"
                                 >
                                     <option disabled selected>
-                                        Select Origin Status
+                                        Select Status
                                     </option>
-                                    {Object.entries(
-                                        pulloutOriginStatusOptions[0],
-                                    ).map(([value, label]) => (
-                                        <option key={value} value={value}>
-                                            {label}
-                                        </option>
-                                    ))}
-                                </select>
-
-                                <label
-                                    for="select-destination-status"
-                                    class="label"
-                                >
-                                    Destination Status
-                                </label>
-                                <select
-                                    id="select-destination-status"
-                                    class="select select-bordered w-full"
-                                >
-                                    <option disabled selected>
-                                        Select Destination Status
-                                    </option>
-                                    {Object.entries(
-                                        pulloutDestinationStatusOptions[0],
-                                    ).map(([value, label]) => (
-                                        <option key={value} value={value}>
-                                            {label}
-                                        </option>
-                                    ))}
+                                    {Object.entries(deploymentStatus[0]).map(
+                                        ([value, label]) => (
+                                            <option key={value} value={value}>
+                                                {label}
+                                            </option>
+                                        ),
+                                    )}
                                 </select>
 
                                 <label class="label cursor-pointer gap-2">
@@ -116,7 +91,7 @@ export const SubjectForPulloutToolbar: FC = () => {
                     </div>
                 </dialog>
 
-                {/* new pullout button */}
+                {/* new subject-for-pullout button */}
                 <label
                     for="drawer-add-subject-for-pullout-form"
                     class="btn btn-neutral btn-sm rounded-full"

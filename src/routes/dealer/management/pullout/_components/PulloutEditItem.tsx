@@ -2,10 +2,7 @@ import { Icon } from '@components/Icon';
 import type { FC } from 'hono/jsx';
 import _ from 'lodash';
 import type { PulloutWithAccounts } from '../pullout.handler';
-import {
-    pulloutDestinationStatusOptions,
-    pulloutOriginStatusOptions,
-} from '@lib/config/pullout.config';
+import { deploymentStatus } from '@lib/config/deployment.config';
 
 export const PulloutEditItem: FC<{ item: PulloutWithAccounts }> = ({
     item,
@@ -49,7 +46,7 @@ export const PulloutEditItem: FC<{ item: PulloutWithAccounts }> = ({
                                 type="text"
                                 class="input"
                                 placeholder="Pullout Date"
-                                value={String(pullout.pulloutDate)}
+                                value={String(pullout.deploymentDate)}
                             />
 
                             <label
@@ -67,25 +64,25 @@ export const PulloutEditItem: FC<{ item: PulloutWithAccounts }> = ({
                             />
 
                             <label
-                                for={`pullout-origin-status-${pullout.id}`}
+                                for={`pullout-status-${pullout.id}`}
                                 class="label"
                             >
-                                Origin Status
+                                Status
                             </label>
                             <select
-                                id={`pullout-origin-status-${pullout.id}`}
+                                id={`pullout-status-${pullout.id}`}
                                 class="select"
                             >
                                 <option disabled selected>
-                                    {_.startCase(pullout.originStatus)}
+                                    {_.startCase(pullout.status)}
                                 </option>
-                                {Object.entries(
-                                    pulloutOriginStatusOptions[0],
-                                ).map(([value, label]) => (
-                                    <option key={value} value={value}>
-                                        {label}
-                                    </option>
-                                ))}
+                                {Object.entries(deploymentStatus[0]).map(
+                                    ([value, label]) => (
+                                        <option key={value} value={value}>
+                                            {label}
+                                        </option>
+                                    ),
+                                )}
                             </select>
 
                             <label
@@ -101,28 +98,6 @@ export const PulloutEditItem: FC<{ item: PulloutWithAccounts }> = ({
                                 placeholder="Destination"
                                 value={destination?.name}
                             />
-
-                            <label
-                                for={`pullout-destination-status-${pullout.id}`}
-                                class="label"
-                            >
-                                Destination Status
-                            </label>
-                            <select
-                                id={`pullout-destination-status-${pullout.id}`}
-                                class="select"
-                            >
-                                <option disabled selected>
-                                    {_.startCase(pullout.destinationStatus)}
-                                </option>
-                                {Object.entries(
-                                    pulloutDestinationStatusOptions[0],
-                                ).map(([value, label]) => (
-                                    <option key={value} value={value}>
-                                        {label}
-                                    </option>
-                                ))}
-                            </select>
 
                             {/* freezers to add or delete section */}
                             <div class="mt-4 flex flex-col gap-4 rounded bg-gray-100 p-4">

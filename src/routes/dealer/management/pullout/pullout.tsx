@@ -8,7 +8,7 @@ import {
 } from './_components/index';
 import { getAccountById, getAllAsync, getFreezerById } from './pullout.handler';
 import _ from 'lodash';
-import { pulloutOriginStatusOptions } from '@lib/config/pullout.config';
+import { deploymentStatus } from '@lib/config/deployment.config';
 
 const pulloutRouter = new Hono();
 
@@ -73,7 +73,7 @@ pulloutRouter.get('/destination-account/:id', async (c) => {
                         Pullout Status
                     </label>
                     <select id="pullout-status" class="input">
-                        {Object.entries(pulloutOriginStatusOptions[0]).map(
+                        {Object.entries(deploymentStatus[0]).map(
                             ([value, label], i) => (
                                 <option
                                     key={value}

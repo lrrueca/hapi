@@ -3,7 +3,7 @@ import { Hono } from 'hono';
 import { Pagination, SubjectForPulloutAddForm, SubjectForPulloutList, SubjectForPulloutToolbar } from './_components/index';
 import { getAccountById, getAllAsync, getFreezerById } from './subjectForPullout.handler';
 import _ from 'lodash';
-import { pulloutOriginStatusOptions } from '@/lib/config/pullout.config';
+import { deploymentStatus } from '@lib/config/deployment.config';
 
 const subjectForPulloutRouter = new Hono();
 
@@ -70,7 +70,7 @@ subjectForPulloutRouter.get('/destination-account/:id', async (c) => {
         >
           <label for="subject-for-pullout-status" class="label">SubjectForPullout Status</label>
           <select id="subject-for-pullout-status" class="input">
-            {Object.entries(pulloutOriginStatusOptions[0]).map(([value, label], i) => (
+            {Object.entries(deploymentStatus[0]).map(([value, label], i) => (
               <option key={value} value={value} selected={i === 0}>
                 {label}
               </option>

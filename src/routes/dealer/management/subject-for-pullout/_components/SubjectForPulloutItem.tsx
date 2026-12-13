@@ -17,24 +17,14 @@ export const SubjectForPulloutItem: FC<{
                         <div class="label border-none">
                             SubjectForPullout Date:
                         </div>
-                        <div>{String(pullout.pulloutDate)}</div>
+                        <div>{String(pullout.deploymentDate)}</div>
                         <div class="label">Id: {pullout.id}</div>
                         <div class="value-highlight">{destination?.name}</div>
 
                         <div class="flex flex-row gap-2 border-t border-gray-200">
                             <span class="basis-1/2">
-                                <div class="label border-none">
-                                    Origin Status:
-                                </div>
-                                <div>{_.startCase(pullout.originStatus)}</div>
-                            </span>
-                            <span class="basis-1/2">
-                                <div class="label border-none">
-                                    Destination Status:
-                                </div>
-                                <div>
-                                    {_.startCase(pullout.destinationStatus)}
-                                </div>
+                                <div class="label border-none">Status:</div>
+                                <div>{_.startCase(pullout.status)}</div>
                             </span>
                         </div>
                     </div>
@@ -62,7 +52,7 @@ export const SubjectForPulloutItem: FC<{
                 </div>
             </li>
 
-            {/* pullout edit form drawer component */}
+            {/* subject-for-pullout edit form drawer component */}
             <SubjectForPulloutEditItem item={item} />
         </>
     );

@@ -12,7 +12,7 @@ import {
     getFreezerById,
 } from './subjectForPullout.handler';
 import _ from 'lodash';
-import { pulloutOriginStatusOptions } from '@/lib/config/pullout.config';
+import { deploymentStatus } from '@lib/config/deployment.config';
 
 const subjectForPulloutRouter = new Hono();
 
@@ -77,7 +77,7 @@ subjectForPulloutRouter.get('/destination-account/:id', async (c) => {
                         SubjectForPullout Status
                     </label>
                     <select id="subject-for-pullout-status" class="input">
-                        {Object.entries(pulloutOriginStatusOptions[0]).map(
+                        {Object.entries(deploymentStatus[0]).map(
                             ([value, label], i) => (
                                 <option
                                     key={value}

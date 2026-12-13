@@ -1,8 +1,8 @@
 import seed from '@lib/seed/index.flat.json' with { type: 'json' };
-import pullouts from '@lib/seed/pullouts.json' with { type: 'json' };
+import deployments from '@lib/seed/deployments.json' with { type: 'json' };
 
 export type SubjectForPulloutWithAccounts = {
-    pullout: SubjectForPullout;
+    pullout: Deployment;
     origin: Account | undefined;
     destination: Account | undefined;
     freezers: Freezer[];
@@ -16,36 +16,42 @@ const seedFreezers = seed.freezers as unknown as Freezer[];
 const freezersById = new Map(
     seedFreezers.map((freezer) => [freezer.id, freezer]),
 );
-const seedSubjectForPullouts = pullouts as unknown as SubjectForPullout[];
+const seedDeployments = deployments as unknown as Deployment[];
 
 /**
- * List every pullout together with its resolved origin and destination
- * accounts.
+ * List every subject-for-pullout together with its resolved origin and
+ * destination accounts.
  *
- * SubjectForPullouts reference their accounts by `originId`/`destinationId`; each is
- * resolved from the flattened seed data. SubjectForPullouts without a matching account
- * get `undefined`. The freezer units carried by a pullout are exposed as a
- * flat `freezers` array, taken from its `pulloutItems`.
+ * Subject-for-pullouts are deployments whose `deploymentType` is
+ * `subject-for-pullout` — freezers flagged in advance so they are queued for
+ * pullout. They reference their accounts by `originId`/`destinationId`; each
+ * is resolved from the flattened seed data. Subject-for-pullouts without a
+ * matching account get `undefined`. The freezer units carried by a
+ * subject-for-pullout are exposed as a flat `freezers` array, taken from its
+ * `deploymentItems`.
  */
 export const getAllAsync = async (): Promise<SubjectForPulloutWithAccounts[]> =>
-    seedSubjectForPullouts.map((pullout) => ({
-        pullout,
-        origin: accountsById.get(pullout.originId),
-        destination: accountsById.get(pullout.destinationId),
-        freezers: pullout.pulloutItems.map((item) => item.freezer),
-    }));
+    seedDeployments
+        .filter((deployment) => deployment.deploymentType === 'subject-for-pullout')
+        .map((deployment) => ({
+            pullout: deployment,
+            origin: accountsById.get(deployment.originId),
+            destination: accountsById.get(deployment.destinationId),
+            freezers: deployment.deploymentItems.map((item) => item.freezer),
+        }));
 
 /**
- * Valid account types that may act as a pullout destination. A pullout
- * ships from a distributor origin to a dealer or direct-store destination.
+ * Valid account types that may act as a subject-for-pullout destination. A
+ * subject-for-pullout ships from a child account origin (dealer /
+ * direct-store / hapistore) to a distributor destination.
  */
-const DESTINATION_ACCOUNT_TYPES = new Set(['dealer', 'direct-store']);
+const DESTINATION_ACCOUNT_TYPES = new Set(['distributor']);
 
 /**
  * Look up a single account by id from the flattened seed data.
  *
- * Only accounts that are valid pullout destinations (dealer / direct-store)
- * are returned; any other id or type yields `undefined`.
+ * Only accounts that are valid subject-for-pullout destinations
+ * (distributor) are returned; any other id or type yields `undefined`.
  */
 export const getAccountById = async (
     id: string,

@@ -2,10 +2,7 @@ import { Icon } from '@components/Icon';
 import type { FC } from 'hono/jsx';
 import _ from 'lodash';
 import type { SubjectForPulloutWithAccounts } from '../subjectForPullout.handler';
-import {
-    pulloutDestinationStatusOptions,
-    pulloutOriginStatusOptions,
-} from '@lib/config/pullout.config';
+import { deploymentStatus } from '@lib/config/deployment.config';
 
 export const SubjectForPulloutEditItem: FC<{
     item: SubjectForPulloutWithAccounts;
@@ -49,7 +46,7 @@ export const SubjectForPulloutEditItem: FC<{
                                 type="text"
                                 class="input"
                                 placeholder="SubjectForPullout Date"
-                                value={String(pullout.pulloutDate)}
+                                value={String(pullout.deploymentDate)}
                             />
 
                             <label
@@ -67,25 +64,25 @@ export const SubjectForPulloutEditItem: FC<{
                             />
 
                             <label
-                                for={`subject-for-pullout-origin-status-${pullout.id}`}
+                                for={`subject-for-pullout-status-${pullout.id}`}
                                 class="label"
                             >
-                                Origin Status
+                                Status
                             </label>
                             <select
-                                id={`subject-for-pullout-origin-status-${pullout.id}`}
+                                id={`subject-for-pullout-status-${pullout.id}`}
                                 class="select"
                             >
                                 <option disabled selected>
-                                    {_.startCase(pullout.originStatus)}
+                                    {_.startCase(pullout.status)}
                                 </option>
-                                {Object.entries(
-                                    pulloutOriginStatusOptions[0],
-                                ).map(([value, label]) => (
-                                    <option key={value} value={value}>
-                                        {label}
-                                    </option>
-                                ))}
+                                {Object.entries(deploymentStatus[0]).map(
+                                    ([value, label]) => (
+                                        <option key={value} value={value}>
+                                            {label}
+                                        </option>
+                                    ),
+                                )}
                             </select>
 
                             <label
@@ -101,28 +98,6 @@ export const SubjectForPulloutEditItem: FC<{
                                 placeholder="Destination"
                                 value={destination?.name}
                             />
-
-                            <label
-                                for={`subject-for-pullout-destination-status-${pullout.id}`}
-                                class="label"
-                            >
-                                Destination Status
-                            </label>
-                            <select
-                                id={`subject-for-pullout-destination-status-${pullout.id}`}
-                                class="select"
-                            >
-                                <option disabled selected>
-                                    {_.startCase(pullout.destinationStatus)}
-                                </option>
-                                {Object.entries(
-                                    pulloutDestinationStatusOptions[0],
-                                ).map(([value, label]) => (
-                                    <option key={value} value={value}>
-                                        {label}
-                                    </option>
-                                ))}
-                            </select>
 
                             {/* freezers to add or delete section */}
                             <div class="mt-4 flex flex-col gap-4 rounded bg-gray-100 p-4">
