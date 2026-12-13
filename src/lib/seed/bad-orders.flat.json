@@ -1,0 +1,799 @@
+{
+  "badOrders": [
+    {
+      "claimerId": "01M8KPNPYM40WEZ4C953W1BHHG",
+      "id": "01N5Y4P9000000000000000C1S",
+      "orderId": "01N5XFBS0K000000Q5V6ZM0000",
+      "status": "approved",
+      "total": "2750",
+      "remarks": [
+        "Will replace in next shipment"
+      ],
+      "reviewedAt": "2027-12-02",
+      "createdAt": "2027-11-29",
+      "updatedAt": "2027-12-02",
+      "deletedAt": null
+    },
+    {
+      "claimerId": "01M8KPNPYF59HDD41Z8HXNQH0X",
+      "id": "01N5Y4P9000000000000000C1V",
+      "orderId": "01N5XA49JE00000055XYTR8000",
+      "status": "reported",
+      "total": "0",
+      "remarks": [],
+      "reviewedAt": null,
+      "createdAt": "2027-11-29",
+      "updatedAt": "2027-12-01",
+      "deletedAt": null
+    },
+    {
+      "claimerId": "01M8KPNPY7DP9FKAD6848NKRTD",
+      "id": "01N5RZWV000000000000000C1Z",
+      "orderId": "01N5T7R461000000SPNTXNG000",
+      "status": "reported",
+      "total": "0",
+      "remarks": [
+        "Requesting full deduction"
+      ],
+      "reviewedAt": null,
+      "createdAt": "2027-11-27",
+      "updatedAt": "2027-11-30",
+      "deletedAt": null
+    },
+    {
+      "claimerId": "01M8KPNPYF59HDD41Z8HXNQH0X",
+      "id": "01N5RZWV000000000000000C21",
+      "orderId": "01N5SDP5F2000000F0H5RZG000",
+      "status": "reported",
+      "total": "0",
+      "remarks": [
+        "Partial deduction requested"
+      ],
+      "reviewedAt": null,
+      "createdAt": "2027-11-27",
+      "updatedAt": "2027-12-01",
+      "deletedAt": null
+    },
+    {
+      "claimerId": "01M8KPNPYHCZ8AP9PBM2RV4C7Q",
+      "id": "01N5PDG4000000000000000C25",
+      "orderId": "01N5PV2GWR000000JHR8NZ8000",
+      "status": "reported",
+      "total": "0",
+      "remarks": [
+        "Will replace in next shipment"
+      ],
+      "reviewedAt": null,
+      "createdAt": "2027-11-26",
+      "updatedAt": "2027-11-28",
+      "deletedAt": null
+    },
+    {
+      "claimerId": "01M8KPNPYBN9ESBD3ZCZ47Y6CT",
+      "id": "01N5KV3D000000000000000C28",
+      "orderId": "01N5KB6ENH000000CKNYQ80000",
+      "status": "approved",
+      "total": "700.48",
+      "remarks": [
+        "Customer reported issue upon delivery"
+      ],
+      "reviewedAt": "2027-11-27",
+      "createdAt": "2027-11-25",
+      "updatedAt": "2027-11-30",
+      "deletedAt": null
+    },
+    {
+      "claimerId": "01M8KPNPYNEP5744MXZBQRBJ8D",
+      "id": "01N5EP9Z000000000000000C2A",
+      "orderId": "01N5G96CYK0000003NSAAZ0000",
+      "status": "reported",
+      "total": "0",
+      "remarks": [],
+      "reviewedAt": null,
+      "createdAt": "2027-11-23",
+      "updatedAt": "2027-11-26",
+      "deletedAt": null
+    },
+    {
+      "claimerId": "01M8KPNPYBN9ESBD3ZCZ47Y6CT",
+      "id": "01N56Z3T000000000000000C2D",
+      "orderId": "01N58FQ1HM00000028BNW90000",
+      "status": "approved",
+      "total": "2790",
+      "remarks": [],
+      "reviewedAt": "2027-11-22",
+      "createdAt": "2027-11-20",
+      "updatedAt": "2027-11-20",
+      "deletedAt": null
+    },
+    {
+      "claimerId": "01M8KPNPYNRSA4N9DY30NWNERV",
+      "id": "01N54CQ3000000000000000C2H",
+      "orderId": "01N55AZQVZ00000085PVSW8000",
+      "status": "processing",
+      "total": "0",
+      "remarks": [
+        "Partial deduction requested"
+      ],
+      "reviewedAt": "2027-11-20",
+      "createdAt": "2027-11-19",
+      "updatedAt": "2027-11-23",
+      "deletedAt": null
+    },
+    {
+      "claimerId": "01M8KPNPYAQM3WM53T5YYEZJJW",
+      "id": "01N54CQ3000000000000000C2K",
+      "orderId": "01N53VMCYK000000KSFCWHG000",
+      "status": "reported",
+      "total": "0",
+      "remarks": [
+        "Customer reported issue upon delivery"
+      ],
+      "reviewedAt": null,
+      "createdAt": "2027-11-19",
+      "updatedAt": "2027-11-20",
+      "deletedAt": null
+    },
+    {
+      "claimerId": "01M8KPNPYA5DK51FZ6S5FX3X8G",
+      "id": "01N4MYAS000000000000000C2P",
+      "orderId": "01N4PA8XT9000000SQM73SR000",
+      "status": "reported",
+      "total": "0",
+      "remarks": [
+        "Will replace in next shipment"
+      ],
+      "reviewedAt": null,
+      "createdAt": "2027-11-13",
+      "updatedAt": "2027-11-13",
+      "deletedAt": null
+    },
+    {
+      "claimerId": "01M8KPNPY9Q76YPFFK9G3D8H1G",
+      "id": "01N4JBY2000000000000000C2S",
+      "orderId": "01N4JTFDNH000000ZPB6WK0000",
+      "status": "rejected",
+      "total": "0",
+      "remarks": [],
+      "reviewedAt": "2027-11-14",
+      "createdAt": "2027-11-12",
+      "updatedAt": "2027-11-15",
+      "deletedAt": null
+    },
+    {
+      "claimerId": "01M8KPNPYBN9ESBD3ZCZ47Y6CT",
+      "id": "01N4AMQX000000000000000C2X",
+      "orderId": "01N49VPMST000000P0W1GC8000",
+      "status": "reported",
+      "total": "0",
+      "remarks": [],
+      "reviewedAt": null,
+      "createdAt": "2027-11-09",
+      "updatedAt": "2027-11-09",
+      "deletedAt": null
+    },
+    {
+      "claimerId": "01M8KPNPYJSB6RA0ZB6GPVAXTT",
+      "id": "01N482B6000000000000000C30",
+      "orderId": "01N49RNMXW000000NWVVZB0000",
+      "status": "processing",
+      "total": "0",
+      "remarks": [
+        "Urgent - affecting sales",
+        "Partial deduction requested"
+      ],
+      "reviewedAt": "2027-11-09",
+      "createdAt": "2027-11-08",
+      "updatedAt": "2027-11-13",
+      "deletedAt": null
+    },
+    {
+      "claimerId": "01M8KPNPYD3W3M9P39MM0ENM28",
+      "id": "01N482B6000000000000000C32",
+      "orderId": "01N48HEWWS0000005GZGW3R000",
+      "status": "reported",
+      "total": "0",
+      "remarks": [],
+      "reviewedAt": null,
+      "createdAt": "2027-11-08",
+      "updatedAt": "2027-11-09",
+      "deletedAt": null
+    },
+    {
+      "claimerId": "01M8KPNPYHCZ8AP9PBM2RV4C7Q",
+      "id": "01N482B6000000000000000C36",
+      "orderId": "01N47W6KKX0000008NKXQX0000",
+      "status": "reported",
+      "total": "0",
+      "remarks": [],
+      "reviewedAt": null,
+      "createdAt": "2027-11-08",
+      "updatedAt": "2027-11-11",
+      "deletedAt": null
+    },
+    {
+      "claimerId": "01M8KPNPY9Q76YPFFK9G3D8H1G",
+      "id": "01N482B6000000000000000C39",
+      "orderId": "01N47RHZTN000000V4HS80R000",
+      "status": "reported",
+      "total": "0",
+      "remarks": [
+        "Requesting full deduction",
+        "Customer reported issue upon delivery"
+      ],
+      "reviewedAt": null,
+      "createdAt": "2027-11-08",
+      "updatedAt": "2027-11-12",
+      "deletedAt": null
+    },
+    {
+      "claimerId": "01M8KPNPYAQM3WM53T5YYEZJJW",
+      "id": "01N42XHR000000000000000C3B",
+      "orderId": "01N425G1R4000000Q0WKM2R000",
+      "status": "rejected",
+      "total": "0",
+      "remarks": [],
+      "reviewedAt": "2027-11-08",
+      "createdAt": "2027-11-06",
+      "updatedAt": "2027-11-11",
+      "deletedAt": null
+    },
+    {
+      "claimerId": "01M8KPNPYJSB6RA0ZB6GPVAXTT",
+      "id": "01N42XHR000000000000000C3F",
+      "orderId": "01N425EYNN000000TYB7GZG000",
+      "status": "reported",
+      "total": "0",
+      "remarks": [
+        "Requesting full deduction",
+        "Will replace in next shipment"
+      ],
+      "reviewedAt": null,
+      "createdAt": "2027-11-06",
+      "updatedAt": "2027-11-08",
+      "deletedAt": null
+    },
+    {
+      "claimerId": "01M8KPNPY87WM5WM3JK01YKY7C",
+      "id": "01N3BQZ9000000000000000C3J",
+      "orderId": "01N3D27DQ4000000DV777W8000",
+      "status": "rejected",
+      "total": "0",
+      "remarks": [
+        "Photos attached as evidence",
+        "Partial deduction requested"
+      ],
+      "reviewedAt": "2027-10-31",
+      "createdAt": "2027-10-28",
+      "updatedAt": "2027-11-01",
+      "deletedAt": null
+    },
+    {
+      "claimerId": "01M8KPNPYNEP5744MXZBQRBJ8D",
+      "id": "01N395JJ000000000000000C3N",
+      "orderId": "01N3AF740C000000FY85XTR000",
+      "status": "reported",
+      "total": "0",
+      "remarks": [
+        "Customer reported issue upon delivery",
+        "Customer reported issue upon delivery"
+      ],
+      "reviewedAt": null,
+      "createdAt": "2027-10-27",
+      "updatedAt": "2027-11-01",
+      "deletedAt": null
+    },
+    {
+      "claimerId": "01M8KPNPYNRSA4N9DY30NWNERV",
+      "id": "01N36K5V000000000000000C3Q",
+      "orderId": "01N36W5QFJ00000054NSD4G000",
+      "status": "reported",
+      "total": "0",
+      "remarks": [],
+      "reviewedAt": null,
+      "createdAt": "2027-10-26",
+      "updatedAt": "2027-10-29",
+      "deletedAt": null
+    },
+    {
+      "claimerId": "01M8KPNPYBN9ESBD3ZCZ47Y6CT",
+      "id": "01N36K5V000000000000000C3T",
+      "orderId": "01N35W1CWB000000TCBFFZ0000",
+      "status": "reported",
+      "total": "0",
+      "remarks": [
+        "Requesting full deduction"
+      ],
+      "reviewedAt": null,
+      "createdAt": "2027-10-26",
+      "updatedAt": "2027-10-26",
+      "deletedAt": null
+    }
+  ],
+  "badOrderItems": [
+    {
+      "id": "01N5Y4P9000000000000000C1T",
+      "badOrderId": "01N5Y4P9000000000000000C1S",
+      "productId": "01M89H9EAFD3B6B28NQEMSGTZB",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977QZW",
+      "quantity": 3,
+      "reason": "Expired product",
+      "createdAt": "2027-11-29",
+      "updatedAt": "2027-12-02",
+      "deletedAt": null
+    },
+    {
+      "id": "01N5Y4P9000000000000000C1W",
+      "badOrderId": "01N5Y4P9000000000000000C1V",
+      "productId": "01M89H9EAMP6AFYPZF251XQYF7",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R0P",
+      "quantity": 2,
+      "reason": "Incomplete shipment",
+      "createdAt": "2027-11-29",
+      "updatedAt": "2027-12-01",
+      "deletedAt": null
+    },
+    {
+      "id": "01N5Y4P9000000000000000C1X",
+      "badOrderId": "01N5Y4P9000000000000000C1V",
+      "productId": "01M89H9EAKR0HQMNV08EYNRGYT",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R07",
+      "quantity": 2,
+      "reason": "Expired product",
+      "createdAt": "2027-11-29",
+      "updatedAt": "2027-12-01",
+      "deletedAt": null
+    },
+    {
+      "id": "01N5Y4P9000000000000000C1Y",
+      "badOrderId": "01N5Y4P9000000000000000C1V",
+      "productId": "01M89H9EAMB5TS4ENPSQH3NEXP",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R0X",
+      "quantity": 1,
+      "reason": "Container leaked",
+      "createdAt": "2027-11-29",
+      "updatedAt": "2027-12-01",
+      "deletedAt": null
+    },
+    {
+      "id": "01N5RZWV000000000000000C20",
+      "badOrderId": "01N5RZWV000000000000000C1Z",
+      "productId": "01M89H9EAMCK5N7KMKBV6VG51Q",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R0C",
+      "quantity": 2,
+      "reason": "Container leaked",
+      "createdAt": "2027-11-27",
+      "updatedAt": "2027-11-30",
+      "deletedAt": null
+    },
+    {
+      "id": "01N5RZWV000000000000000C22",
+      "badOrderId": "01N5RZWV000000000000000C21",
+      "productId": "01M89H9EAM505X68QA3HF3TVVJ",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R15",
+      "quantity": 1,
+      "reason": "Damaged packaging",
+      "createdAt": "2027-11-27",
+      "updatedAt": "2027-12-01",
+      "deletedAt": null
+    },
+    {
+      "id": "01N5RZWV000000000000000C23",
+      "badOrderId": "01N5RZWV000000000000000C21",
+      "productId": "01M89H9EAMXYXN79SBXZN66NQW",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R0N",
+      "quantity": 3,
+      "reason": "Melted during transit",
+      "createdAt": "2027-11-27",
+      "updatedAt": "2027-12-01",
+      "deletedAt": null
+    },
+    {
+      "id": "01N5RZWV000000000000000C24",
+      "badOrderId": "01N5RZWV000000000000000C21",
+      "productId": "01M89H9EAFD3B6B28NQEMSGTZB",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977QZW",
+      "quantity": 3,
+      "reason": "Damaged packaging",
+      "createdAt": "2027-11-27",
+      "updatedAt": "2027-12-01",
+      "deletedAt": null
+    },
+    {
+      "id": "01N5PDG4000000000000000C26",
+      "badOrderId": "01N5PDG4000000000000000C25",
+      "productId": "01M89H9EAMDK5G0TJC1HWKEN5E",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R16",
+      "quantity": 2,
+      "reason": "Expired product",
+      "createdAt": "2027-11-26",
+      "updatedAt": "2027-11-28",
+      "deletedAt": null
+    },
+    {
+      "id": "01N5PDG4000000000000000C27",
+      "badOrderId": "01N5PDG4000000000000000C25",
+      "productId": "01M89H9EAMZEHPTMPF0PWEG9KF",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R0H",
+      "quantity": 3,
+      "reason": "Wrong item delivered",
+      "createdAt": "2027-11-26",
+      "updatedAt": "2027-11-28",
+      "deletedAt": null
+    },
+    {
+      "id": "01N5KV3D000000000000000C29",
+      "badOrderId": "01N5KV3D000000000000000C28",
+      "productId": "01M89H9EANMVGHDRTR358XK4BT",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R1B",
+      "quantity": 2,
+      "reason": "Incomplete shipment",
+      "createdAt": "2027-11-25",
+      "updatedAt": "2027-11-30",
+      "deletedAt": null
+    },
+    {
+      "id": "01N5EP9Z000000000000000C2B",
+      "badOrderId": "01N5EP9Z000000000000000C2A",
+      "productId": "01M89H9EAFD3B6B28NQEMSGTZB",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977QZW",
+      "quantity": 3,
+      "reason": "Container leaked",
+      "createdAt": "2027-11-23",
+      "updatedAt": "2027-11-26",
+      "deletedAt": null
+    },
+    {
+      "id": "01N5EP9Z000000000000000C2C",
+      "badOrderId": "01N5EP9Z000000000000000C2A",
+      "productId": "01M89H9EAK7QYGYQVWEPAWHMGF",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R05",
+      "quantity": 3,
+      "reason": "Expired product",
+      "createdAt": "2027-11-23",
+      "updatedAt": "2027-11-26",
+      "deletedAt": null
+    },
+    {
+      "id": "01N56Z3T000000000000000C2E",
+      "badOrderId": "01N56Z3T000000000000000C2D",
+      "productId": "01M89H9EAMCK5N7KMKBV6VG51Q",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R0C",
+      "quantity": 1,
+      "reason": "Damaged packaging",
+      "createdAt": "2027-11-20",
+      "updatedAt": "2027-11-20",
+      "deletedAt": null
+    },
+    {
+      "id": "01N56Z3T000000000000000C2F",
+      "badOrderId": "01N56Z3T000000000000000C2D",
+      "productId": "01M89H9EAFG1YP8606D3E5WFRT",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977QZX",
+      "quantity": 2,
+      "reason": "Freezer malfunction - items thawed",
+      "createdAt": "2027-11-20",
+      "updatedAt": "2027-11-20",
+      "deletedAt": null
+    },
+    {
+      "id": "01N56Z3T000000000000000C2G",
+      "badOrderId": "01N56Z3T000000000000000C2D",
+      "productId": "01M89H9EAEX84CYT6C5ZTRNW2R",
+      "variationId": "01M9NG0XECWFEHGHCXJQ1QHSFV",
+      "quantity": 2,
+      "reason": "Physical damage to containers",
+      "createdAt": "2027-11-20",
+      "updatedAt": "2027-11-20",
+      "deletedAt": null
+    },
+    {
+      "id": "01N54CQ3000000000000000C2J",
+      "badOrderId": "01N54CQ3000000000000000C2H",
+      "productId": "01M89H9EAKX91PRTDA7EX02057",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R0A",
+      "quantity": 2,
+      "reason": "Damaged packaging",
+      "createdAt": "2027-11-19",
+      "updatedAt": "2027-11-23",
+      "deletedAt": null
+    },
+    {
+      "id": "01N54CQ3000000000000000C2M",
+      "badOrderId": "01N54CQ3000000000000000C2K",
+      "productId": "01M89H9EAFDXGSCHMZDQED015A",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977QZZ",
+      "quantity": 1,
+      "reason": "Damaged packaging",
+      "createdAt": "2027-11-19",
+      "updatedAt": "2027-11-20",
+      "deletedAt": null
+    },
+    {
+      "id": "01N54CQ3000000000000000C2N",
+      "badOrderId": "01N54CQ3000000000000000C2K",
+      "productId": "01M89H9EANZW6QMXKPJNDJ1DAV",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R1H",
+      "quantity": 3,
+      "reason": "Melted during transit",
+      "createdAt": "2027-11-19",
+      "updatedAt": "2027-11-20",
+      "deletedAt": null
+    },
+    {
+      "id": "01N4MYAS000000000000000C2Q",
+      "badOrderId": "01N4MYAS000000000000000C2P",
+      "productId": "01M89H9EAMHSZZBNBNC2J0ZTWE",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R10",
+      "quantity": 1,
+      "reason": "Freezer malfunction - items thawed",
+      "createdAt": "2027-11-13",
+      "updatedAt": "2027-11-13",
+      "deletedAt": null
+    },
+    {
+      "id": "01N4MYAS000000000000000C2R",
+      "badOrderId": "01N4MYAS000000000000000C2P",
+      "productId": "01M89H9EAN71QWMZM7TRJEGJEB",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R1C",
+      "quantity": 3,
+      "reason": "Incomplete shipment",
+      "createdAt": "2027-11-13",
+      "updatedAt": "2027-11-13",
+      "deletedAt": null
+    },
+    {
+      "id": "01N4JBY2000000000000000C2T",
+      "badOrderId": "01N4JBY2000000000000000C2S",
+      "productId": "01M89H9EAM97VFSANDJFGS7VDZ",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R11",
+      "quantity": 2,
+      "reason": "Container leaked",
+      "createdAt": "2027-11-12",
+      "updatedAt": "2027-11-15",
+      "deletedAt": null
+    },
+    {
+      "id": "01N4JBY2000000000000000C2V",
+      "badOrderId": "01N4JBY2000000000000000C2S",
+      "productId": "01M89H9EAFWJ4EN06ZRQPC223M",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977QZV",
+      "quantity": 2,
+      "reason": "Container leaked",
+      "createdAt": "2027-11-12",
+      "updatedAt": "2027-11-15",
+      "deletedAt": null
+    },
+    {
+      "id": "01N4JBY2000000000000000C2W",
+      "badOrderId": "01N4JBY2000000000000000C2S",
+      "productId": "01M89H9EAMEP5ZF0B91XN5KQPM",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R0J",
+      "quantity": 3,
+      "reason": "Incomplete shipment",
+      "createdAt": "2027-11-12",
+      "updatedAt": "2027-11-15",
+      "deletedAt": null
+    },
+    {
+      "id": "01N4AMQX000000000000000C2Y",
+      "badOrderId": "01N4AMQX000000000000000C2X",
+      "productId": "01M89H9EAKGDPWA65XY6QRBQJX",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R08",
+      "quantity": 2,
+      "reason": "Melted during transit",
+      "createdAt": "2027-11-09",
+      "updatedAt": "2027-11-09",
+      "deletedAt": null
+    },
+    {
+      "id": "01N4AMQX000000000000000C2Z",
+      "badOrderId": "01N4AMQX000000000000000C2X",
+      "productId": "01M89H9EAMMXRMNAMSKB6RJ039",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R0K",
+      "quantity": 3,
+      "reason": "Melted during transit",
+      "createdAt": "2027-11-09",
+      "updatedAt": "2027-11-09",
+      "deletedAt": null
+    },
+    {
+      "id": "01N482B6000000000000000C31",
+      "badOrderId": "01N482B6000000000000000C30",
+      "productId": "01M89H9EAMYSGXPYG3Z1HPKDWX",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R12",
+      "quantity": 2,
+      "reason": "Incomplete shipment",
+      "createdAt": "2027-11-08",
+      "updatedAt": "2027-11-13",
+      "deletedAt": null
+    },
+    {
+      "id": "01N482B6000000000000000C33",
+      "badOrderId": "01N482B6000000000000000C32",
+      "productId": "01M89H9EAK414C1BZB4PCKSGFQ",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R06",
+      "quantity": 2,
+      "reason": "Damaged packaging",
+      "createdAt": "2027-11-08",
+      "updatedAt": "2027-11-09",
+      "deletedAt": null
+    },
+    {
+      "id": "01N482B6000000000000000C34",
+      "badOrderId": "01N482B6000000000000000C32",
+      "productId": "01M89H9EAMP6AFYPZF251XQYF7",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R0P",
+      "quantity": 3,
+      "reason": "Damaged packaging",
+      "createdAt": "2027-11-08",
+      "updatedAt": "2027-11-09",
+      "deletedAt": null
+    },
+    {
+      "id": "01N482B6000000000000000C35",
+      "badOrderId": "01N482B6000000000000000C32",
+      "productId": "01M89H9EAMMXRMNAMSKB6RJ039",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R0K",
+      "quantity": 3,
+      "reason": "Container leaked",
+      "createdAt": "2027-11-08",
+      "updatedAt": "2027-11-09",
+      "deletedAt": null
+    },
+    {
+      "id": "01N482B6000000000000000C37",
+      "badOrderId": "01N482B6000000000000000C36",
+      "productId": "01M89H9EAMDK5G0TJC1HWKEN5E",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R16",
+      "quantity": 3,
+      "reason": "Wrong item delivered",
+      "createdAt": "2027-11-08",
+      "updatedAt": "2027-11-11",
+      "deletedAt": null
+    },
+    {
+      "id": "01N482B6000000000000000C38",
+      "badOrderId": "01N482B6000000000000000C36",
+      "productId": "01M89H9EAMKRQ0RTC9BJRKQHNK",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R0T",
+      "quantity": 3,
+      "reason": "Freezer malfunction - items thawed",
+      "createdAt": "2027-11-08",
+      "updatedAt": "2027-11-11",
+      "deletedAt": null
+    },
+    {
+      "id": "01N482B6000000000000000C3A",
+      "badOrderId": "01N482B6000000000000000C39",
+      "productId": "01M89H9EAEX84CYT6C5ZTRNW2R",
+      "variationId": "01M9NG0XECWFEHGHCXJQ1QHSFV",
+      "quantity": 1,
+      "reason": "Incomplete shipment",
+      "createdAt": "2027-11-08",
+      "updatedAt": "2027-11-12",
+      "deletedAt": null
+    },
+    {
+      "id": "01N42XHR000000000000000C3C",
+      "badOrderId": "01N42XHR000000000000000C3B",
+      "productId": "01M89H9EAMXT3PGQMATHT9B8A1",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R19",
+      "quantity": 2,
+      "reason": "Freezer malfunction - items thawed",
+      "createdAt": "2027-11-06",
+      "updatedAt": "2027-11-11",
+      "deletedAt": null
+    },
+    {
+      "id": "01N42XHR000000000000000C3D",
+      "badOrderId": "01N42XHR000000000000000C3B",
+      "productId": "01M89H9EAFD3B6B28NQEMSGTZB",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977QZW",
+      "quantity": 3,
+      "reason": "Freezer malfunction - items thawed",
+      "createdAt": "2027-11-06",
+      "updatedAt": "2027-11-11",
+      "deletedAt": null
+    },
+    {
+      "id": "01N42XHR000000000000000C3E",
+      "badOrderId": "01N42XHR000000000000000C3B",
+      "productId": "01M89H9EANWZ9MANM9EDPGB51A",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R1G",
+      "quantity": 2,
+      "reason": "Expired product",
+      "createdAt": "2027-11-06",
+      "updatedAt": "2027-11-11",
+      "deletedAt": null
+    },
+    {
+      "id": "01N42XHR000000000000000C3G",
+      "badOrderId": "01N42XHR000000000000000C3F",
+      "productId": "01M89H9EAM5YPFC17FV45S2PVD",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R18",
+      "quantity": 2,
+      "reason": "Melted during transit",
+      "createdAt": "2027-11-06",
+      "updatedAt": "2027-11-08",
+      "deletedAt": null
+    },
+    {
+      "id": "01N42XHR000000000000000C3H",
+      "badOrderId": "01N42XHR000000000000000C3F",
+      "productId": "01M89H9EAMNR6KGXT1CBEN5N79",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R13",
+      "quantity": 3,
+      "reason": "Physical damage to containers",
+      "createdAt": "2027-11-06",
+      "updatedAt": "2027-11-08",
+      "deletedAt": null
+    },
+    {
+      "id": "01N3BQZ9000000000000000C3K",
+      "badOrderId": "01N3BQZ9000000000000000C3J",
+      "productId": "01M89H9EAM505X68QA3HF3TVVJ",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R15",
+      "quantity": 2,
+      "reason": "Expired product",
+      "createdAt": "2027-10-28",
+      "updatedAt": "2027-11-01",
+      "deletedAt": null
+    },
+    {
+      "id": "01N3BQZ9000000000000000C3M",
+      "badOrderId": "01N3BQZ9000000000000000C3J",
+      "productId": "01M89H9EANMVGHDRTR358XK4BT",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R1B",
+      "quantity": 3,
+      "reason": "Freezer malfunction - items thawed",
+      "createdAt": "2027-10-28",
+      "updatedAt": "2027-11-01",
+      "deletedAt": null
+    },
+    {
+      "id": "01N395JJ000000000000000C3P",
+      "badOrderId": "01N395JJ000000000000000C3N",
+      "productId": "01M89H9EAKGDPWA65XY6QRBQJX",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R08",
+      "quantity": 2,
+      "reason": "Melted during transit",
+      "createdAt": "2027-10-27",
+      "updatedAt": "2027-11-01",
+      "deletedAt": null
+    },
+    {
+      "id": "01N36K5V000000000000000C3R",
+      "badOrderId": "01N36K5V000000000000000C3Q",
+      "productId": "01M89H9EAEX84CYT6C5ZTRNW2R",
+      "variationId": "01M9NG0XECWFEHGHCXJQ1QHSFV",
+      "quantity": 3,
+      "reason": "Melted during transit",
+      "createdAt": "2027-10-26",
+      "updatedAt": "2027-10-29",
+      "deletedAt": null
+    },
+    {
+      "id": "01N36K5V000000000000000C3S",
+      "badOrderId": "01N36K5V000000000000000C3Q",
+      "productId": "01M89H9EAKVZVB561MAA42XZ6N",
+      "variationId": "01M9NG0XEJA8FP6DNZTD977R01",
+      "quantity": 1,
+      "reason": "Damaged packaging",
+      "createdAt": "2027-10-26",
+      "updatedAt": "2027-10-29",
+      "deletedAt": null
+    },
+    {
+      "id": "01N36K5V000000000000000C3V",
+      "badOrderId": "01N36K5V000000000000000C3T",
+      "productId": "01M89H9EAEX84CYT6C5ZTRNW2R",
+      "variationId": "01M9NG0XECWFEHGHCXJQ1QHSFV",
+      "quantity": 1,
+      "reason": "Container leaked",
+      "createdAt": "2027-10-26",
+      "updatedAt": "2027-10-26",
+      "deletedAt": null
+    }
+  ]
+}
