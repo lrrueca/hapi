@@ -4,7 +4,7 @@
  * Reads accounts/users from `index.flat.json` and products from `products.json`,
  * then writes ~180 randomized orders to `orders.json`.
  *
- * Run with: pnpm tsx src/lib/db/seed-generators/generate-orders.ts
+ * Run with: pnpm tsx src/lib/seed/scripts/generate-orders.ts
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';

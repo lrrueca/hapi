@@ -13,7 +13,7 @@
  * seed fixtures (foreign keys, no embedded objects) so a future
  * `seed` script can insert them directly.
  *
- * Run with: npx tsx src/lib/db/seed-generators/generate-normalized.ts
+ * Run with: npx tsx src/lib/seed/scripts/generate-normalized.ts
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
