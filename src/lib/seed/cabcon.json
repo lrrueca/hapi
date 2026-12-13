@@ -3,132 +3,132 @@
     "id": "01M91KYWGXVV5RY34AJ55XBS1H",
     "codeMonth": "CABCON2020APR",
     "status": true,
-    "startDate": "Thu, Dec-10-2026",
-    "endDate": "Tue, Dec-08-2026",
-    "authorId": "01M91KYWGXZSD607HTXH7H43WF",
+    "startDate": "2026-12-10T00:00:00.000Z",
+    "endDate": "2026-12-08T00:00:00.000Z",
+    "authorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
     "createdAt": "Apr-20-2026, Mon",
     "updatedAt": "Aug-12-2027, Thu",
-    "deletedAt": ""
+    "deletedAt": null
   },
   {
     "id": "01M91KYWGX1GB0K26WZDBEJBW9",
     "codeMonth": "CABCON2020MAR",
     "status": false,
-    "startDate": "Tue, Dec-08-2026",
-    "endDate": "Sat, Dec-12-2026",
-    "authorId": "01M91KYWGY4EGSB7Z5CGP04E3N",
+    "startDate": "2026-12-08T00:00:00.000Z",
+    "endDate": "2026-12-12T00:00:00.000Z",
+    "authorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
     "createdAt": "Oct-16-2027, Sat",
     "updatedAt": "Jun-23-2027, Wed",
-    "deletedAt": ""
+    "deletedAt": null
   },
   {
     "id": "01M91KYWGY97HTGCBN4130ZM0M",
-    "codeMonth": "CABCON2020APR",
+    "codeMonth": "CABCON2020APR-1",
     "status": false,
-    "startDate": "Sun, Dec-06-2026",
-    "endDate": "Tue, Dec-08-2026",
-    "authorId": "01M91KYWGYVS8KZPP9JVJNPH4C",
+    "startDate": "2026-12-06T00:00:00.000Z",
+    "endDate": "2026-12-08T00:00:00.000Z",
+    "authorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
     "createdAt": "Jul-16-2027, Fri",
     "updatedAt": "Sep-27-2026, Sun",
-    "deletedAt": ""
+    "deletedAt": null
   },
   {
     "id": "01M91KYWGYFR2ZXNW6EZYJBX2E",
     "codeMonth": "CABCON2020FEB",
     "status": false,
-    "startDate": "Mon, Dec-07-2026",
-    "endDate": "Wed, Dec-09-2026",
-    "authorId": "01M91KYWGYSMMTFXM7WYC6D3ZD",
+    "startDate": "2026-12-07T00:00:00.000Z",
+    "endDate": "2026-12-09T00:00:00.000Z",
+    "authorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
     "createdAt": "Feb-18-2026, Wed",
     "updatedAt": "Jan-24-2026, Sat",
-    "deletedAt": ""
+    "deletedAt": null
   },
   {
     "id": "01M91KYWGY7VXQHX1QAFMTSECM",
-    "codeMonth": "CABCON2020FEB",
+    "codeMonth": "CABCON2020FEB-1",
     "status": true,
-    "startDate": "Wed, Dec-09-2026",
-    "endDate": "Wed, Dec-09-2026",
-    "authorId": "01M91KYWGY5F74B62VG3C8T5MK",
+    "startDate": "2026-12-09T00:00:00.000Z",
+    "endDate": "2026-12-09T00:00:00.000Z",
+    "authorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
     "createdAt": "May-01-2026, Fri",
     "updatedAt": "Jan-31-2027, Sun",
-    "deletedAt": ""
+    "deletedAt": null
   },
   {
     "id": "01M91KYWGYE3828GRQTBK9QSTW",
     "codeMonth": "CABCON2020MAY",
     "status": true,
-    "startDate": "Thu, Dec-10-2026",
-    "endDate": "Sun, Dec-06-2026",
-    "authorId": "01M91KYWGYYBBDBQQGMHQC3X2X",
+    "startDate": "2026-12-10T00:00:00.000Z",
+    "endDate": "2026-12-06T00:00:00.000Z",
+    "authorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
     "createdAt": "Feb-06-2026, Fri",
     "updatedAt": "Apr-18-2026, Sat",
-    "deletedAt": ""
+    "deletedAt": null
   },
   {
     "id": "01M91KYWGY1JB3RRD9N9444BVP",
     "codeMonth": "CABCON2020JAN",
     "status": true,
-    "startDate": "Fri, Dec-11-2026",
-    "endDate": "Sun, Dec-13-2026",
-    "authorId": "01M91KYWGYQ8X0FB0KCTREF2FB",
+    "startDate": "2026-12-11T00:00:00.000Z",
+    "endDate": "2026-12-13T00:00:00.000Z",
+    "authorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
     "createdAt": "Sep-22-2027, Wed",
     "updatedAt": "May-19-2026, Tue",
-    "deletedAt": ""
+    "deletedAt": null
   },
   {
     "id": "01M91KYWGYPFEVVNYRMZM29MBY",
-    "codeMonth": "CABCON2020MAY",
+    "codeMonth": "CABCON2020MAY-1",
     "status": true,
-    "startDate": "Wed, Dec-09-2026",
-    "endDate": "Wed, Dec-09-2026",
-    "authorId": "01M91KYWGYE8WNF2841T2DNSBG",
+    "startDate": "2026-12-09T00:00:00.000Z",
+    "endDate": "2026-12-09T00:00:00.000Z",
+    "authorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
     "createdAt": "May-14-2026, Thu",
     "updatedAt": "Nov-09-2027, Tue",
-    "deletedAt": ""
+    "deletedAt": null
   },
   {
     "id": "01M91KYWGYPEC94DVXNWZBAP20",
-    "codeMonth": "CABCON2020JAN",
+    "codeMonth": "CABCON2020JAN-1",
     "status": true,
-    "startDate": "Sun, Dec-06-2026",
-    "endDate": "Mon, Dec-07-2026",
-    "authorId": "01M91KYWGYPNSJX6H84NAJKC57",
+    "startDate": "2026-12-06T00:00:00.000Z",
+    "endDate": "2026-12-07T00:00:00.000Z",
+    "authorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
     "createdAt": "Aug-20-2026, Thu",
     "updatedAt": "Jun-17-2026, Wed",
-    "deletedAt": ""
+    "deletedAt": null
   },
   {
     "id": "01M91KYWGYWGD64KRWFVBHN8NB",
-    "codeMonth": "CABCON2020JAN",
+    "codeMonth": "CABCON2020JAN-2",
     "status": true,
-    "startDate": "Sun, Dec-13-2026",
-    "endDate": "Sun, Dec-06-2026",
-    "authorId": "01M91KYWGYM6D46BA2AM4KP8AF",
+    "startDate": "2026-12-13T00:00:00.000Z",
+    "endDate": "2026-12-06T00:00:00.000Z",
+    "authorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
     "createdAt": "Jan-22-2026, Thu",
     "updatedAt": "May-11-2027, Tue",
-    "deletedAt": ""
+    "deletedAt": null
   },
   {
     "id": "01M91KYWGYCW8TMES1YTTTFM4M",
-    "codeMonth": "CABCON2020FEB",
+    "codeMonth": "CABCON2020FEB-2",
     "status": false,
-    "startDate": "Thu, Dec-10-2026",
-    "endDate": "Thu, Dec-10-2026",
-    "authorId": "01M91KYWGYSJNS48D87DXBDG4H",
+    "startDate": "2026-12-10T00:00:00.000Z",
+    "endDate": "2026-12-10T00:00:00.000Z",
+    "authorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
     "createdAt": "Nov-13-2026, Fri",
     "updatedAt": "Oct-09-2026, Fri",
-    "deletedAt": ""
+    "deletedAt": null
   },
   {
     "id": "01M91KYWGYQHSN3MKKTJPG88G9",
-    "codeMonth": "CABCON2020JAN",
+    "codeMonth": "CABCON2020JAN-3",
     "status": false,
-    "startDate": "Mon, Dec-07-2026",
-    "endDate": "Sun, Dec-13-2026",
-    "authorId": "01M91KYWGY5TNVWDVT4DV1DQQ7",
+    "startDate": "2026-12-07T00:00:00.000Z",
+    "endDate": "2026-12-13T00:00:00.000Z",
+    "authorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
     "createdAt": "Jun-14-2027, Mon",
     "updatedAt": "Aug-31-2027, Tue",
-    "deletedAt": ""
+    "deletedAt": null
   }
 ]
