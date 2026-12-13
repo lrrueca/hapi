@@ -4,14 +4,15 @@
  * Reads accounts/users from `index.flat.json` and products from `products.json`,
  * then writes ~180 randomized orders to `orders.json`.
  *
- * Run with: pnpm tsx src/lib/seed/generate-orders.ts
+ * Run with: pnpm tsx src/lib/db/seed-generators/generate-orders.ts
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const SEED_DIR = dirname(fileURLToPath(import.meta.url));
+// Generators live outside src/lib/seed/, which holds JSON fixtures only.
+const SEED_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'seed');
 
 // ---------------------------------------------------------------------------
 // Types (mirrors the Order interface in src/global.d.ts)

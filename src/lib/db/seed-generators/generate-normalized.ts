@@ -13,7 +13,7 @@
  * seed fixtures (foreign keys, no embedded objects) so a future
  * `seed` script can insert them directly.
  *
- * Run with: npx tsx src/lib/seed/generate-normalized.ts
+ * Run with: npx tsx src/lib/db/seed-generators/generate-normalized.ts
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -21,7 +21,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isValid } from 'ulid';
 
-const SEED_DIR = dirname(fileURLToPath(import.meta.url));
+// Generators live outside src/lib/seed/, which holds JSON fixtures only.
+const SEED_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'seed');
 const read = <T>(name: string): T =>
     JSON.parse(readFileSync(join(SEED_DIR, name), 'utf8')) as T;
 
