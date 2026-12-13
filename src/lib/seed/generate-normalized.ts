@@ -19,19 +19,53 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { monotonicFactory, isValid } from 'ulid';
+import { isValid } from 'ulid';
 
 const SEED_DIR = dirname(fileURLToPath(import.meta.url));
 const read = <T>(name: string): T =>
     JSON.parse(readFileSync(join(SEED_DIR, name), 'utf8')) as T;
 
-// IDs are generated monotonically, the same way the app does at runtime
-// (see src/lib/ulid.ts) so seed ids sort in insertion order.
-const ulid = monotonicFactory();
+// ---------------------------------------------------------------------------
+// Seeded RNG (mulberry32) so regeneration is byte-for-byte reproducible,
+// matching the convention in generate-orders.ts.
+// ---------------------------------------------------------------------------
+
+const SEED = 0x40a71e;
+let rngState = SEED;
+function rand(): number {
+    rngState |= 0;
+    rngState = (rngState + 0x6d2b79f5) | 0;
+    let t = Math.imul(rngState ^ (rngState >>> 15), 1 | rngState);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
 
 // A fixed base timestamp keeps repeated runs deterministic apart from the
 // monotonic counter, which is what actually guarantees id ordering.
 const BASE_TS = Date.UTC(2026, 11, 1);
+
+/**
+ * Deterministic ULID: 10 chars of time from the supplied millisecond value,
+ * then 16 chars of randomness drawn from the seeded RNG. Unlike the app's
+ * runtime `ulid()` (which reads the wall clock), this makes repeated runs
+ * byte-for-byte reproducible while still producing valid, sortable ids.
+ */
+const ULID_ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+function ulid(ms: number): string {
+    let time = ms;
+    let timePart = '';
+    for (let i = 0; i < 10; i++) {
+        timePart = ULID_ALPHABET[time % 32] + timePart;
+        time = Math.floor(time / 32);
+    }
+    let randPart = Math.floor(rand() * 32 ** 16);
+    let random = '';
+    for (let i = 0; i < 16; i++) {
+        random = ULID_ALPHABET[randPart % 32] + random;
+        randPart = Math.floor(randPart / 32);
+    }
+    return timePart + random;
+}
 
 // ---------------------------------------------------------------------------
 // Source shapes (flat, DB-shaped — mirrors the Drizzle tables)
@@ -244,7 +278,7 @@ const ITEM_STATUS_WEIGHTS: [CabconItem['status'], number][] = [
 ];
 
 const pickStatus = (): CabconItem['status'] => {
-    let r = Math.random();
+    let r = rand();
     for (const [status, weight] of ITEM_STATUS_WEIGHTS) {
         if (r < weight) return status;
         r -= weight;
@@ -283,15 +317,18 @@ for (const cabcon of liveCabcons) {
         );
         if (candidates.length === 0) continue;
 
-        const count = Math.min(candidates.length, 1 + Math.floor(Math.random() * 3));
+        const count = Math.min(
+            candidates.length,
+            1 + Math.floor(rand() * 3),
+        );
         const chosen = [...candidates]
-            .sort(() => Math.random() - 0.5)
+            .sort(() => rand() - 0.5)
             .slice(0, count);
 
         for (const freezer of chosen) {
             const createdAt = addDays(
                 startDate,
-                Math.floor(Math.random() * (windowDays + 1)),
+                Math.floor(rand() * (windowDays + 1)),
             );
             const status = pickStatus();
             cabconItems.push({
@@ -305,8 +342,10 @@ for (const cabcon of liveCabcons) {
                 updatedAt:
                     status === 'manual-submit'
                         ? createdAt.toISOString()
-                        : addDays(createdAt, 1 + Math.floor(Math.random() * 4))
-                              .toISOString(),
+                        : addDays(
+                              createdAt,
+                              1 + Math.floor(rand() * 4),
+                          ).toISOString(),
                 deletedAt: null,
             });
             claimedFreezers.add(freezer.id);
