@@ -138,7 +138,7 @@ badOrdersRouter.get('/:id', async (c) => {
                                 <td>
                                     <div class="flex flex-row items-center gap-3">
                                         <img
-                                            src={lineItem.product.imageUrl}
+                                            src={lineItem.variation.imageUrl}
                                             alt={lineItem.product.name}
                                             class="h-10 w-10 rounded bg-gray-50 object-contain"
                                         />
@@ -147,19 +147,19 @@ badOrdersRouter.get('/:id', async (c) => {
                                                 {lineItem.product.name}
                                             </div>
                                             <div class="text-xs text-gray-400">
-                                                {`${lineItem.product.weight}${lineItem.product.weightUnit} · ${_.startCase(lineItem.product.brand)}`}
+                                                {`${lineItem.variation.weight}${lineItem.variation.weightUnit} · ${_.startCase(lineItem.product.brand)}`}
                                             </div>
                                         </div>
                                     </div>
                                 </td>
                                 <td>
-                                    ₱{lineItem.product.price.toLocaleString()}
+                                    ₱{lineItem.variation.price.toLocaleString()}
                                 </td>
                                 <td>{lineItem.quantity}</td>
                                 <td>
                                     ₱
                                     {(
-                                        lineItem.product.price *
+                                        lineItem.variation.price *
                                         lineItem.quantity
                                     ).toLocaleString()}
                                 </td>
