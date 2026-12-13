@@ -33,6 +33,18 @@ export const ProductAddForm: FC = () => {
 
                     <fieldset class="fieldset bg-base-200 border-base-300 rounded-box mt-10 w-full border p-4">
                         <legend class="fieldset-legend">Add Product</legend>
+                        <p class="mb-2 text-xs text-gray-500">
+                            Base details, plus the first variation to sell.
+                        </p>
+
+                        <label class="label mt-2 cursor-pointer">
+                            <input type="checkbox" class="checkbox" />
+                            <span class="label-text text-sm text-gray-500">
+                                Is Available
+                            </span>
+                        </label>
+
+                        <div class="divider" />
 
                         <label for="product-name" class="label">
                             Product Name
@@ -66,6 +78,9 @@ export const ProductAddForm: FC = () => {
                                 <option value={b}>{b}</option>
                             ))}
                         </select>
+
+                        {/* variation-section */}
+                        <div class="label mt-4">Variation</div>
 
                         <label for="product-weight" class="label">
                             Weight

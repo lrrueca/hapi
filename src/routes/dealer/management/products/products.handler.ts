@@ -1,19 +1,17 @@
-import productsSeed from '@lib/seed/products.json' with { type: 'json' };
-
-const products = productsSeed as unknown as Product[];
+import { findProduct, getAllProducts } from '@lib/db/mock-products';
 
 /**
- * List all products. Sourced from the products seed data.
+ * List all products with their variations. Sourced from the mock seed data.
  */
 export const getAllAsync = async (): Promise<Product[]> => {
-    return products.filter((p) => !p.deletedAt);
+    return getAllProducts();
 };
 
 /**
- * Fetch a single product by id.
+ * Fetch a single product, with its variations, by id.
  */
 export const getProductData = async (id: string): Promise<Product> => {
-    const product = products.find((p) => p.id === id);
+    const product = findProduct(id);
     if (!product) throw new Error(`Product not found: ${id}`);
     return product;
 };

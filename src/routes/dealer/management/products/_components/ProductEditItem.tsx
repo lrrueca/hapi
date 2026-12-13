@@ -67,76 +67,113 @@ export const ProductEditItem: FC<{ item: Product }> = ({ item }) => {
                                 ))}
                             </select>
 
-                            <label for="product-weight" class="label">
-                                Weight
-                            </label>
-                            <input
-                                id="product-weight"
-                                type="number"
-                                class="input"
-                                placeholder="Weight"
-                                value={item.weight}
-                                required
-                            />
+                            {/* variations-section */}
+                            <div class="label mt-4">
+                                Variations ({item.variations.length})
+                            </div>
 
-                            <label for="product-weight-unit" class="label">
-                                Unit Size
-                            </label>
-                            <select id="product-weight-unit" class="select">
-                                <option disabled selected>
-                                    {item.weightUnit}
-                                </option>
-                                {unitSize.map((us) => (
-                                    <option value={us}>{us}</option>
-                                ))}
-                            </select>
+                            {item.variations.map((variation) => (
+                                <div class="mb-4 flex flex-col gap-2 border-t border-gray-200 pt-2">
+                                    <div class="text-xs text-gray-500">
+                                        {`${_.startCase(variation.badge)} \u00b7 ${variation.isAvailable === true ? 'Available' : 'Unavailable'}`}
+                                    </div>
 
-                            <label for="product-packaging" class="label">
-                                Packaging
-                            </label>
-                            <select id="product-packaging" class="select">
-                                <option disabled selected>
-                                    {item.packaging}
-                                </option>
-                                {packaging.map((p) => (
-                                    <option value={p}>{p}</option>
-                                ))}
-                            </select>
+                                    <label
+                                        for={`product-weight-${variation.id}`}
+                                        class="label"
+                                    >
+                                        Weight
+                                    </label>
+                                    <input
+                                        id={`product-weight-${variation.id}`}
+                                        type="number"
+                                        class="input"
+                                        placeholder="Weight"
+                                        value={variation.weight}
+                                        required
+                                    />
 
-                            <label for="product-price" class="label">
-                                Price
-                            </label>
-                            <input
-                                id="product-price"
-                                type="number"
-                                class="input"
-                                placeholder="Price"
-                                value={item.price}
-                                required
-                            />
+                                    <label
+                                        for={`product-weight-unit-${variation.id}`}
+                                        class="label"
+                                    >
+                                        Unit Size
+                                    </label>
+                                    <select
+                                        id={`product-weight-unit-${variation.id}`}
+                                        class="select"
+                                    >
+                                        <option disabled selected>
+                                            {variation.weightUnit}
+                                        </option>
+                                        {unitSize.map((us) => (
+                                            <option value={us}>{us}</option>
+                                        ))}
+                                    </select>
 
-                            <label for="product-badge" class="label">
-                                Badge
-                            </label>
-                            <select id="product-badge" class="select">
-                                <option disabled selected>
-                                    {item.badge}
-                                </option>
-                                {badges.map((b) => (
-                                    <option value={b}>{b}</option>
-                                ))}
-                            </select>
+                                    <label
+                                        for={`product-packaging-${variation.id}`}
+                                        class="label"
+                                    >
+                                        Packaging
+                                    </label>
+                                    <select
+                                        id={`product-packaging-${variation.id}`}
+                                        class="select"
+                                    >
+                                        <option disabled selected>
+                                            {variation.packaging}
+                                        </option>
+                                        {packaging.map((p) => (
+                                            <option value={p}>{p}</option>
+                                        ))}
+                                    </select>
 
-                            <label class="label mt-2 cursor-pointer">
-                                <input
-                                    type="checkbox"
-                                    class="checkbox"
-                                    checked={item.isAvailable}
-                                />
-                                <span class="label-text text-sm text-gray-500">
-                                    Is Available
-                                </span>
-                            </label>
+                                    <label
+                                        for={`product-price-${variation.id}`}
+                                        class="label"
+                                    >
+                                        Price
+                                    </label>
+                                    <input
+                                        id={`product-price-${variation.id}`}
+                                        type="number"
+                                        class="input"
+                                        placeholder="Price"
+                                        value={variation.price}
+                                        required
+                                    />
+
+                                    <label
+                                        for={`product-badge-${variation.id}`}
+                                        class="label"
+                                    >
+                                        Badge
+                                    </label>
+                                    <select
+                                        id={`product-badge-${variation.id}`}
+                                        class="select"
+                                    >
+                                        <option disabled selected>
+                                            {variation.badge}
+                                        </option>
+                                        {badges.map((b) => (
+                                            <option value={b}>{b}</option>
+                                        ))}
+                                    </select>
+
+                                    <label class="label mt-2 cursor-pointer">
+                                        <input
+                                            type="checkbox"
+                                            class="checkbox"
+                                            checked={variation.isAvailable}
+                                        />
+                                        <span class="label-text text-sm text-gray-500">
+                                            Is Available
+                                        </span>
+                                    </label>
+                                </div>
+                            ))}
 
                             <button class="btn btn-neutral mt-4">Submit</button>
                         </fieldset>

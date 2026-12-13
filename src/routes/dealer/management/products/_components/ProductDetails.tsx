@@ -3,6 +3,8 @@ import type { FC } from 'hono/jsx';
 import _ from 'lodash';
 
 export const ProductDetails: FC<{ item: Product }> = ({ item }) => {
+    const isAvailable = item.variations.some((v) => v.isAvailable);
+
     return (
         <>
             <div class="bg-base-100 rounded px-2">
@@ -23,19 +25,13 @@ export const ProductDetails: FC<{ item: Product }> = ({ item }) => {
                         </div>
                         <div class="value">{`Brand \u00b7 ${_.startCase(item.brand)}`}</div>
                         <div class="value">{item.description}</div>
+                        <div class="label">Tags:</div>
+                        <div class="value">{item.tags.join(', ')}</div>
                     </div>
                     <div class="basis-1/2 border-t border-gray-200 md:border-none">
-                        <div class="label border-none">Packaging:</div>
-                        <div class="value">{`${item.weight}${item.weightUnit} \u00b7 ${item.packaging}`}</div>
-                        <div class="label">Price:</div>
-                        <div class="value">{`₱${item.price} ${item.currency}`}</div>
-                        <div class="label">Badge:</div>
-                        <div class="value">{item.badge}</div>
                         <div class="label">Availability:</div>
                         <div class="value">
-                            {item.isAvailable === true
-                                ? 'Available'
-                                : 'Unavailable'}
+                            {isAvailable === true ? 'Available' : 'Unavailable'}
                         </div>
                         <div class="label">Date Start:</div>
                         <div class="value">{item.createdAt}</div>
@@ -43,6 +39,31 @@ export const ProductDetails: FC<{ item: Product }> = ({ item }) => {
                         <div class="value">{item.updatedAt}</div>
                     </div>
                 </div>
+
+                {/* variations-section */}
+                <div class="mt-4">
+                    <div class="label">
+                        Variations ({item.variations.length})
+                    </div>
+                    <ul class="divide-y divide-gray-200">
+                        {item.variations.map((variation) => (
+                            <li class="flex flex-row items-center justify-between gap-4 py-2">
+                                <div>
+                                    <div class="font-semibold">
+                                        {`${variation.weight}${variation.weightUnit} \u00b7 ${variation.packaging}`}
+                                    </div>
+                                    <div class="text-xs text-gray-400">
+                                        {`${_.startCase(variation.badge)} \u00b7 ${variation.isAvailable === true ? 'Available' : 'Unavailable'}`}
+                                    </div>
+                                </div>
+                                <div class="font-semibold">
+                                    {`\u20b1${variation.price} ${item.currency}`}
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+
                 {/* actions */}
                 <div class="h-10 content-end border-t border-gray-200">
                     <label
