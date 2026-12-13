@@ -11,6 +11,46 @@
 - **Management UI pattern**: Each tier has a management section sharing the same structure: `entity.tsx` (page) + `entity.handler.ts` (logic) + `_components/` (UI). Currently under `distributor/`; dealer management will be at `/dealer/manage/**` using the same pattern. Front-end dealer routes (e.g. `/dealer/pages/`) are separate.
 - **Linter/Formatter**: Prettier — 4 spaces, single quotes, semicolons, trailing commas
 
+## Architecture: Vertical Slice
+
+Hapi is organized around a **vertical slice architecture**. Rather than layering the codebase by technical concern (controllers, services, models) and cutting features across those layers, every feature is delivered as a self-contained **slice** that owns its full path end-to-end — from the route entry point, through its logic, down to its UI. This keeps each capability cohesive, independently understandable, and safe to modify without reasoning about the whole application.
+
+### Slice anatomy
+
+Each management slice lives under an account tier (`src/routes/<tier>/<feature>/`) and consists of three parts:
+
+```
+src/routes/<tier>/<feature>/
+├── <feature>.tsx          # Route / presentation — Hono routes that render JSX
+├── <feature>.handler.ts   # Logic — data access, queries, transformations
+└── _components/           # UI — presentational components used by the slice
+    └── index.tsx          # Barrel file re-exporting the slice's components
+```
+
+- **`<feature>.tsx`** — the slice's entry point. Defines the Hono router, declares its routes, and composes the UI. It delegates all data retrieval to the handler and focuses solely on rendering.
+- **`<feature>.handler.ts`** — the slice's logic layer. Encapsulates data access and any tier-specific query logic. The handler is the only place a slice reaches for data; it may read from the database (`src/lib/db/`) or the seed data (`src/lib/seed/`) depending on the migration state of the slice.
+- **`_components/`** — the slice's presentational components. Kept private to the slice and exposed through the `index.tsx` barrel. These are consumed by `<feature>.tsx`; they are not imported across slices.
+
+### Composition
+
+Slices are grouped by account tier and mounted under a tier router aggregate (e.g. `src/routes/distributor/distributor.tsx`, `src/routes/dealer/management/dealerManagement.tsx`). Each aggregate registers its slices' routers via `route(...)` and applies tier-level middleware and layout. The top-level app (`src/index.tsx`) mounts the tier aggregates under their respective URL prefixes and applies auth/account middleware to protected paths.
+
+### Shared infrastructure
+
+Cross-cutting concerns are isolated outside the slices and treated as a shared foundation:
+
+- **`src/lib/`** — database access (`src/lib/db/`), Drizzle schemas (`src/lib/db/schema/`), seed data (`src/lib/seed/`), authentication and session context (`src/lib/auth.ts`, `src/lib/auth.middleware.ts`), and per-entity configuration (`src/lib/config/`).
+- **`src/components/`** — truly global, application-wide components (layout, login, navigation) shared across tiers.
+
+The boundary is intentional: **`src/components/` is shared; `_components/` is slice-private.** Reach for shared components only when a component genuinely spans multiple tiers or features; otherwise keep it inside the owning slice's `_components/`.
+
+### Consequences for development
+
+- **Keep the slice cohesive.** Changes to a feature should generally touch its `<feature>.tsx`, `<feature>.handler.ts`, and `_components/` together, not leak logic into unrelated slices or into shared libraries.
+- **Do not couple slices.** Two slices should not import each other's `_components/` or handlers. If the same logic is needed in multiple tiers, it belongs in `src/lib/`, not in one slice importing another.
+- **Tier parity, not shared logic.** Slices that look identical across tiers (e.g. distributor vs. dealer `accounts/`) are **not** shared modules — they are separate slices with tier-specific queries and permissions. Duplication at the slice boundary is acceptable and expected; premature cross-tier abstraction is not.
+- **Data access flows through the handler.** Route files render; they do not query. Preserve this separation so the presentation layer stays thin and the logic layer stays testable and swappable (seed data today, PostgreSQL tomorrow).
+
 ## Git Commit Workflow
 
 When the user stages changes (`git add .` or similar), commit **file by file, sequentially**:
