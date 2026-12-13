@@ -82,7 +82,16 @@ const CameraView = () => {
                     'absolute bottom-0 flex w-full justify-between gap-2 px-4 py-2 text-xs text-white',
                 )}
             >
-                <div x-text="$store.camera.store"></div>
+                <div class="flex flex-col">
+                    <div
+                        x-text="$store.camera.scanResult"
+                        x-show="$store.camera.scanResult"
+                    ></div>
+                    <div
+                        x-text="$store.camera.store"
+                        x-show="$store.camera.store"
+                    ></div>
+                </div>
                 <div x-text="$store.camera.datetime"></div>
             </div>
         </div>

@@ -14,6 +14,7 @@ document.addEventListener('alpine:init', () => {
         interval: 1000,
 
         message: null,
+        scanResult: null,
 
         guide: true,
 
@@ -104,6 +105,7 @@ document.addEventListener('alpine:init', () => {
 
                 if (result) {
                     this.message = result.rawValue;
+                    this.scanResult = result.rawValue;
                 }
             }
 
