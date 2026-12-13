@@ -1,15 +1,21 @@
-import { DB_URL } from '$env/static/private'
 import { Pool } from 'pg'
 import { drizzle } from 'drizzle-orm/node-postgres'
 
 import * as schema from './schema'
 import * as relations from './relations'
 
+const DB_URL = process.env.DB_URL
+const DB_SSL = process.env.DB_SSL
+
+if (!DB_URL) {
+    throw new Error(
+        'DB_URL is not set.',
+    )
+}
+
 const pool = new Pool({
     connectionString: DB_URL,
-    ssl: {
-        rejectUnauthorized: false
-    }
+    ssl: DB_SSL === '1' ? { rejectUnauthorized: false } : undefined
 })
 
 const db = drizzle(pool, {
