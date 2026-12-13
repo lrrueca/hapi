@@ -68,6 +68,32 @@ The application manages the following entities across the account tiers:
 - **Orders** — transactions between accounts
 - **Bad Orders** — flagged/defective orders
 
+### Authentication & Account Context
+
+Hapi is a **multi-tier, multi-account** application. A single user may be associated with multiple accounts across different tiers — for example, a distributor admin who also oversees a dealer account or a direct store. The `access` join table (`user_id` ↔ `account_id`) is the source of truth for user-to-account membership; the `user` table itself carries no account reference.
+
+**Login flow:**
+
+1. The user authenticates with a username and password.
+2. Upon successful credential validation, the session is **not** immediately bound to a single account.
+3. The user is presented with an **account-selection screen** listing every account they have access to (resolved via the `access` table).
+4. Only after the user selects an account is the session context established for that specific account.
+
+**Session context:**
+
+Once an account is selected, all downstream operations — routes, database queries, and permission checks — operate within the scope of that account. Switching accounts requires an explicit account-switch flow or re-authentication (to be implemented).
+
+**Implications for developers:**
+
+- Never assume a one-to-one user-to-account mapping. Always resolve the active account from the session.
+- Consult the `access` table to determine which accounts a user may operate within.
+- Route guards and query filters must scope to the selected account, not the user alone.
+
+## Data Integrity
+
+- **No cascading deletes**: `CASCADE` on foreign keys or `DROP TABLE ... CASCADE` is **prohibited** across the application. The multi-tier account hierarchy (Distributor → Dealer → Hapistore/Direct Store) means a single cascading operation could silently destroy an entire branch of dependent data (users, freezers, deployments, orders). All destructive operations must be explicit and deliberate.
+- **Soft deletes**: Records are never hard-deleted. Every table includes a `deleted_at` timestamp column (via `timestampMixin()`). Queries must filter on `deleted_at IS NULL` to exclude soft-deleted records. The application layer is responsible for enforcing this consistently.
+
 ## Notes
 
 - **Path aliases**: `@/` → `src/`, `@routes/` → `src/routes/`, `@components/` → `src/components/`, `@lib/` → `src/lib/`
