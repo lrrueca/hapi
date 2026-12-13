@@ -28,9 +28,28 @@ interface Account {
 interface Product {
     id: string;
     name: string;
+    description: string;
+    tags: string[];
+    currency: string;
+    brand: string;
+    createdAt: string;
+    updatedAt: string;
+    deletedAt: string;
+}
+
+interface ProductVariation {
+    id: string;
+    productId: string;
+    weight: number;
+    weightUnit: string;
+    packaging: string;
+    badge: string;
+    imageUrl: string;
     price: number;
     isAvailable: boolean;
-    [key: string]: unknown;
+    createdAt: string;
+    updatedAt: string;
+    deletedAt: string;
 }
 
 type OrderStatus =
@@ -46,6 +65,7 @@ type OrderStatus =
 interface OrderItem {
     id: string;
     product: Product;
+    variation: ProductVariation;
     quantity: number;
 }
 
@@ -160,10 +180,30 @@ const flat = JSON.parse(
 const products: Product[] = JSON.parse(
     readFileSync(join(SEED_DIR, 'products.json'), 'utf-8'),
 );
+const variations: ProductVariation[] = JSON.parse(
+    readFileSync(join(SEED_DIR, 'product-variations.json'), 'utf-8'),
+);
 
 const accounts: Account[] = flat.accounts;
 const buyers = accounts.filter((a) => a.isActive && a.type !== 'distributor');
 const productById = new Map(products.map((p) => [p.id, p]));
+
+/** Variations grouped by their base product. */
+const variationsByProductId = new Map<string, ProductVariation[]>();
+for (const variation of variations) {
+    const list = variationsByProductId.get(variation.productId) ?? [];
+    list.push(variation);
+    variationsByProductId.set(variation.productId, list);
+}
+
+/**
+ * The variation an order line prices against: the first available one,
+ * falling back to the product's first variation.
+ */
+const defaultVariation = (productId: string): ProductVariation | undefined => {
+    const list = variationsByProductId.get(productId) ?? [];
+    return list.find((v) => v.isAvailable) ?? list[0];
+};
 
 // ---------------------------------------------------------------------------
 // Generate orders
@@ -238,16 +278,28 @@ function generateOrder(index: number): Order {
         [8, 2],
     ]);
     const shuffled = [...products].sort(() => rand() - 0.5);
-    const chosen = shuffled.slice(0, itemCount);
-    const orderItems: OrderItem[] = chosen.map((product) => ({
+    const chosen = shuffled
+        .map((product) => ({
+            product,
+            variation: defaultVariation(product.id),
+        }))
+        .filter(
+            (
+                entry,
+            ): entry is { product: Product; variation: ProductVariation } =>
+                !!entry.variation,
+        )
+        .slice(0, itemCount);
+    const orderItems: OrderItem[] = chosen.map(({ product, variation }) => ({
         id: ulid(orderDate.getTime() + index),
         product,
+        variation,
         quantity: randomQuantity(),
     }));
 
-    // Money math.
+    // Money math. Price lives on the variation, not the base product.
     const subtotal = orderItems.reduce(
-        (s, item) => s + item.product.price * item.quantity,
+        (s, item) => s + item.variation.price * item.quantity,
         0,
     );
     const discount = rand() < 0.3 ? round2(subtotal * (rand() * 0.1)) : 0;
@@ -333,10 +385,14 @@ for (const order of orders) {
     for (const item of order.orderItems) {
         if (!productById.has(item.product.id))
             errors.push(`${order.id}: unknown product ${item.product.id}`);
+        if (item.variation.productId !== item.product.id)
+            errors.push(
+                `${order.id}: variation ${item.variation.id} does not belong to product ${item.product.id}`,
+            );
         if (item.quantity < 1) errors.push(`${order.id}: bad quantity`);
     }
     const subtotal = order.orderItems.reduce(
-        (s, i) => s + i.product.price * i.quantity,
+        (s, i) => s + i.variation.price * i.quantity,
         0,
     );
     const expected = Math.max(
