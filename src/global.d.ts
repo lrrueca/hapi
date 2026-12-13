@@ -2,7 +2,7 @@ import 'typed-htmx';
 
 declare module 'hono/jsx' {
     namespace JSX {
-        interface HTMLAttributes extends HtmxAttributes { }
+        interface HTMLAttributes extends HtmxAttributes {}
     }
 }
 
@@ -69,14 +69,16 @@ declare global {
     interface DeploymentItem {
         id: string;
         freezer: Freezer;
+        received: boolean;
+        receivedAt: Date | string | null;
     }
 
     interface Deployment {
         id: string;
         originId: string;
-        originStatus: string;
+        deploymentType: string;
+        status: string;
         destinationId: string;
-        destinationStatus: string;
         destinationAddressLine1: string;
         destinationAddressLine2: string;
         deploymentDate: Date | string;
@@ -86,58 +88,52 @@ declare global {
         deploymentItems: DeploymentItem[];
     }
 
-    interface PulloutItem {
+    interface Notification {
         id: string;
-        freezer: Freezer;
-    }
-
-    interface Pullout {
-        id: string;
-        originId: string;
-        originStatus: string;
-        destinationId: string;
-        destinationStatus: string;
-        destinationAddressLine1: string;
-        destinationAddressLine2: string;
-        pulloutDate: Date | string;
+        senderId: string;
+        receiverId: string;
+        status: string;
+        message: string;
+        link: string;
+        readAt: Date | string | null;
         createdAt: Date | string;
         updatedAt: Date | string;
         deletedAt: Date | string | null;
-        pulloutItems: PulloutItem[];
     }
 
-    interface SubjectForPullout {
+    interface ProductVariation {
         id: string;
-        originId: string;
-        originStatus: string;
-        destinationId: string;
-        destinationStatus: string;
-        destinationAddressLine1: string;
-        destinationAddressLine2: string;
-        pulloutDate: Date | string;
+        productId: string;
+        weight: number;
+        weightUnit: string;
+        packaging: string;
+        badge: string;
+        imageUrl: string;
+        price: number;
+        isAvailable: boolean;
         createdAt: Date | string;
         updatedAt: Date | string;
         deletedAt: Date | string | null;
-        pulloutItems: PulloutItem[];
     }
 
     interface Product {
         id: string;
         name: string;
         description: string;
-        price: number;
         tags: string[];
-        imageUrl: string;
-        weight: number;
-        weightUnit: string;
         currency: string;
         brand: string;
-        packaging: string;
-        badge: string;
-        isAvailable: boolean;
+        variations: ProductVariation[];
         createdAt: Date | string;
         updatedAt: Date | string;
         deletedAt: Date | string | null;
+    }
+
+    interface OrderItem {
+        id: string;
+        product: Product;
+        variation: ProductVariation;
+        quantity: number;
     }
 
     interface Order {
@@ -145,16 +141,18 @@ declare global {
         orderBy: {
             accountId: string;
             name: string;
-        }
+        };
         orderDate: string | Date;
-        orderItems: [
-            {
-                id: string;
-                product: Product;
-                quantity: number;
-            }
-        ];
-        orderStatus: 'processing' | 'pending' | 'cancelled' | 'for-delivery' | 'in-transit' | 'delivered' | 'to-receive' | 'received';
+        orderItems: OrderItem[];
+        orderStatus:
+            | 'processing'
+            | 'pending'
+            | 'cancelled'
+            | 'for-delivery'
+            | 'in-transit'
+            | 'delivered'
+            | 'to-receive'
+            | 'received';
         deduction: number;
         discount: number;
         charges: number;
@@ -162,6 +160,37 @@ declare global {
         remarks: string[];
         deliveryDate: Date | string | null;
         dateDelivered: Date | string | null;
+        createdAt: Date | string;
+        updatedAt: Date | string;
+        deletedAt: Date | string | null;
+    }
+
+    interface BadOrderItem {
+        id: string;
+        product: Product;
+        variation: ProductVariation;
+        quantity: number;
+        reason: string;
+    }
+
+    interface BadOrder {
+        id: string;
+        claimer: {
+            accountId: string;
+            name: string;
+        };
+        orderId: string;
+        status:
+            | 'reported'
+            | 'processing'
+            | 'pending'
+            | 'rejected'
+            | 'approved'
+            | 'cancelled';
+        badOrderItems: BadOrderItem[];
+        total: number;
+        remarks: string[];
+        reviewedAt: Date | string | null;
         createdAt: Date | string;
         updatedAt: Date | string;
         deletedAt: Date | string | null;
