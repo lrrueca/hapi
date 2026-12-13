@@ -66,7 +66,7 @@ const CameraView = () => {
             ></video>
 
             {/* scan guide */}
-            <div class="px-4">
+            <div class="px-4" x-show="$store.camera.guide">
                 <div
                     class={cx(
                         guide,

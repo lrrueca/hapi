@@ -1,50 +1,6 @@
 const APP_NAME = 'Hapi';
 const CABCON_CODE = 'CABCONJAN2020';
 
-class Canvas {
-    video;
-    canvas;
-    ctx;
-
-    constructor(video) {
-        this.video = video;
-
-        this.canvas = document.createElement('canvas');
-        this.ctx = this.canvas.getContext('2d');
-
-        const canvasWidth = this.video.clientWidth;
-        const canvasHeight = this.video.clientHeight;
-
-        if (canvasWidth === 0 || canvasHeight === 0) {
-            throw new Error('Video not rendered yet. Please wait.');
-        }
-
-        this.canvas.width = canvasWidth;
-        this.canvas.height = canvasHeight;
-    }
-
-    async getImage(filename) {
-        const container = document.querySelector('#camera-view');
-        const capturedCanvas = await html2canvas(container);
-        const dataURL = capturedCanvas.toDataURL('image/png');
-
-        if (!dataURL || dataURL === 'data:,') {
-            throw new Error('Failed to capture image with overlay.');
-        }
-
-        const blob = await (await fetch(dataURL)).blob();
-        const url = URL.createObjectURL(blob);
-
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = filename;
-
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-    }
-}
-
 document.addEventListener('alpine:init', () => {
     Alpine.store('camera', {
         video: null,
@@ -58,6 +14,8 @@ document.addEventListener('alpine:init', () => {
         interval: 1000,
 
         message: null,
+
+        guide: true,
 
         async on(videoElem) {
             this.video = videoElem;
@@ -177,10 +135,14 @@ document.addEventListener('alpine:init', () => {
                     return;
                 }
 
+                this.guide = false;
+                await Alpine.nextTick();
+
                 const filename = `captured_${store}_${Date.now()}.png`;
                 await this.getImage(filename);
 
                 this.message = '';
+                this.guide = true;
             } catch (err) {
                 this.message = 'Failed to save image. Please try again.';
                 console.error('Save failed:', err);
