@@ -26,7 +26,6 @@ export const AccountItem: FC<{ item: Account; query?: string }> = ({
             </div>
             <div class="value-highlight">{item.name}</div>
             <div>{`${_.startCase(item.type)} \u00b7 ${item.isActive === true ? "Active" : "Idle"}`}</div>
-            <div>Lorem Owner Name</div>
           </div>
           <div>
             <div class="label">Address:</div>
@@ -36,7 +35,7 @@ export const AccountItem: FC<{ item: Account; query?: string }> = ({
             <div>{item.phone}</div>
           </div>
         </div>
-        <div class="actions *:inline-10">
+        <div class="actions flex gap-3 *:min-w-[44px] *:min-h-[44px] *:flex *:items-center *:justify-center">
           <a href={`/distributor/accounts/${item.id}/manage`} class="tooltip tooltip-top tooltip-start" data-tip="Manage">
             <Icon icon="ph:stack" />
           </a>
