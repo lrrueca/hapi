@@ -2,6 +2,12 @@ import { Icon } from "@components/Icon";
 import type { FC } from "hono/jsx";
 import _ from "lodash";
 
+/** Format a date value (Date or string) as a readable date string. */
+const formatDate = (value: Date | string): string => {
+    const date = typeof value === "string" ? new Date(value) : value;
+    return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+};
+
 export const AccountDetails: FC<{ item: Account }> = ({ item }) => {
   return (
     <>
@@ -36,13 +42,18 @@ export const AccountDetails: FC<{ item: Account }> = ({ item }) => {
             <div class="label">SAP Code:</div>
             <div class="value">{item.sapCode}</div>
             <div class="label">Date Start:</div>
-            <div class="value">{item.createdAt}</div>
+            <div class="value">{formatDate(item.createdAt)}</div>
             <div class="label">Updated At:</div>
-            <div class="value">{item.updatedAt}</div>
+            <div class="value">{formatDate(item.updatedAt)}</div>
           </div>
         </div>
         {/* actions */}
         <div class="border-t border-gray-200 h-10 content-end">
+          {item.type === "dealer" && (
+            <label for="drawer-add-hapistore-form" class="tooltip" data-tip="Add Hapistore">
+              <Icon icon="ph:plus" />
+            </label>
+          )}
           <label for={`account-edit-form-${item.id}`} class="tooltip" data-tip="Edit" >
             <Icon icon="ph:note-pencil" />
           </label>
