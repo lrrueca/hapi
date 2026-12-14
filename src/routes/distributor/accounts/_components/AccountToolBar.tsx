@@ -28,15 +28,17 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
     <>
       <div class="px-4 place-self-center justify-self-end flex flex-row gap-2">
         {/* filter button */}
-        <label class="btn btn-sm btn-outline rounded-full md:btn-md">
-          <button onclick="accounts_filter.showModal()">
-            <Icon icon="ph:sliders-horizontal" />
-          </button>
-        </label>
+        <button
+          type="button"
+          onclick="accounts_filter.showModal()"
+          class="btn btn-sm btn-outline rounded-full md:btn-md"
+        >
+          <Icon icon="ph:sliders-horizontal" />
+        </button>
 
         {/* filter modal */}
         <dialog id="accounts_filter" class="modal modal-top">
-          <div class="modal-box w-[clamp(320px,100%,600px)] max-w-none mx-auto rounded-b-box flex flex-col gap-4">
+          <div class="modal-box w-[clamp(320px,100%,600px)] max-w-[calc(100vw-2rem)] mx-auto rounded-b-box flex flex-col gap-4">
             <div class="modal-action mt-0">
               <form method="dialog">
                 <button class="btn btn-sm btn-ghost">
@@ -62,7 +64,6 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
                     type="search"
                     name="q"
                     placeholder="Search"
-                    autofocus
                   />
                 </label>
                 <span class="text-xs">
@@ -74,25 +75,24 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
               <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4 flex flex-col gap-4">
                 <legend class="fieldset-legend">Filter</legend>
 
-                {/* account type (multi-select) */}
+                {/* account type (checkboxes for mobile-friendly multi-select) */}
                 <label class="label">Account Type</label>
-                <select
-                  id="select-account-type"
-                  name="type"
-                  class="select select-bordered w-full"
-                  multiple
-                  size={filterableTypes.length + 1}
-                >
-                  <option value="">All Types</option>
+                <div class="flex flex-wrap gap-2">
                   {filterableTypes.map((at) =>
                     Object.entries(at).map(([key, value]) => (
-                      <option key={key} value={key} selected={selectedTypes.includes(key)}>
-                        {value}
-                      </option>
+                      <label key={key} class="label cursor-pointer gap-2">
+                        <input
+                          type="checkbox"
+                          name="type"
+                          value={key}
+                          class="checkbox checkbox-sm"
+                          checked={selectedTypes.includes(key)}
+                        />
+                        <span class="label-text text-sm">{value}</span>
+                      </label>
                     )),
                   )}
-                </select>
-                <span class="text-xs">Hold Ctrl/Cmd to select multiple</span>
+                </div>
 
                 {/* active flag (tri-state checkbox) */}
                 <label class="label cursor-pointer gap-2">
@@ -124,7 +124,7 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
               {/* sort */}
               <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4 flex flex-col gap-4">
                 <legend class="fieldset-legend">Sort By</legend>
-                <div class="flex flex-row gap-2">
+                <div class="flex flex-col sm:flex-row gap-2">
                   <select
                     id="select-sort-column"
                     name="sort"
