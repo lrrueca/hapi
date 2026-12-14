@@ -26,12 +26,14 @@ export const AccountDetails: FC<{ item: Account }> = ({ item }) => {
                 class="bg-base-100 rounded px-2"
             >
                 {/* account details */}
-                <div class="*:text-balance* flex flex-col gap-4 *:leading-8 *:text-gray-400 md:flex-row [&_.label]:w-full [&_.label]:border-t [&_.label]:border-gray-200 [&_.label]:text-xs [&_.label]:text-gray-500 md:[&_.label]:text-sm [&_.value]:font-semibold">
+                <div class="flex flex-col gap-4 *:leading-6 *:text-gray-400 md:flex-row [&_.label]:w-full [&_.label]:border-t [&_.label]:border-gray-200 [&_.label]:text-xs [&_.label]:text-gray-500 md:[&_.label]:text-sm [&_.value]:font-semibold">
                     <div class="basis-1/2">
-                        <div class="label border-none">
+                        {/* daisyUI's .label sets white-space:nowrap, which would
+                            keep the 26-char id from ever wrapping at 320px. */}
+                        <div class="label flex-wrap border-none [&>*]:min-w-0 [&>*]:break-all">
                             <span>{`Id: ${item.id}`}</span>
                             <span
-                                class="tooltip tooltip-top tooltip-start ml-2"
+                                class="tooltip tooltip-top tooltip-start ml-2 flex min-h-11 min-w-11 shrink-0 items-center justify-center"
                                 data-tip="Copy"
                             >
                                 <Icon icon="ph:copy-simple" width="16" />
@@ -47,9 +49,9 @@ export const AccountDetails: FC<{ item: Account }> = ({ item }) => {
                         <div class="label">Phone:</div>
                         <div class="value">{item.phone}</div>
                         <div class="label">ISR Code:</div>
-                        <div class="value">{item.isrCode || '-'}</div>
+                        <div class="value break-all">{item.isrCode || '-'}</div>
                         <div class="label">SAP Code:</div>
-                        <div class="value">{item.sapCode || '-'}</div>
+                        <div class="value break-all">{item.sapCode || '-'}</div>
                         <div class="label">Date Start:</div>
                         <div class="value">{formatDate(item.createdAt)}</div>
                         <div class="label">Updated At:</div>
