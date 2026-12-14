@@ -153,230 +153,23 @@ document.addEventListener('alpine:init', () => {
 
         async getImage(filename) {
             const container = document.querySelector('#camera-view');
-            const video = container?.querySelector('video');
+            const capturedCanvas = await html2canvas(container);
+            const dataURL = capturedCanvas.toDataURL('image/png');
 
-            if (!container || !video) {
-                throw new Error('Camera view or video element not found.');
+            if (!dataURL || dataURL === 'data:,') {
+                throw new Error('Failed to capture image with overlay.');
             }
 
-            if (!video.videoWidth || !video.videoHeight) {
-                throw new Error('Camera video is not ready yet.');
-            }
-
-            const width = container.clientWidth;
-            const height = container.clientHeight;
-
-            // 1. Create the final output canvas.
-            const output = document.createElement('canvas');
-            output.width = width;
-            output.height = height;
-
-            const ctx = output.getContext('2d');
-
-            // 2. Draw the camera frame with object-fit: cover cropping.
-            const vw = video.videoWidth;
-            const vh = video.videoHeight;
-            const targetAspect = width / height;
-
-            let sx = 0;
-            let sy = 0;
-            let sw = vw;
-            let sh = vh;
-
-            if (vw / vh > targetAspect) {
-                sw = vh * targetAspect;
-                sx = (vw - sw) / 2;
-            } else {
-                sh = vw / targetAspect;
-                sy = (vh - sh) / 2;
-            }
-
-            ctx.drawImage(video, sx, sy, sw, sh, 0, 0, width, height);
-
-            // 3. Clone the camera view for overlay capture.
-            const overlay = container.cloneNode(true);
-
-            // Preserve the actual rendered Alpine text.
-            const originalTextElements = container.querySelectorAll('[x-text]');
-            const clonedTextElements = overlay.querySelectorAll('[x-text]');
-
-            originalTextElements.forEach((original, index) => {
-                const cloned = clonedTextElements[index];
-
-                if (cloned) {
-                    cloned.textContent = original.textContent;
-                }
-            });
-
-            // Remove the video from the overlay.
-            overlay.querySelector('video')?.remove();
-
-            // Remove Alpine initialization attributes.
-            overlay.removeAttribute('x-init');
-            overlay.querySelectorAll('[x-init]').forEach((el) => {
-                el.removeAttribute('x-init');
-            });
-
-            // Position the clone offscreen.
-            Object.assign(overlay.style, {
-                position: 'fixed',
-                left: '-10000px',
-                top: '0',
-                width: `${width}px`,
-                height: `${height}px`,
-                overflow: 'hidden',
-                pointerEvents: 'none',
-            });
-
-            document.body.appendChild(overlay);
-
-            let overlayCanvas;
-
-            try {
-                // 4. Capture the overlay.
-                overlayCanvas = await html2canvas(overlay, {
-                    backgroundColor: null,
-                    width,
-                    height,
-                    scale: 1,
-                    logging: false,
-                });
-            } finally {
-                overlay.remove();
-            }
-
-            // 5. Recreate the frosted glass effect.
-            const topBar = container.querySelector('.absolute.inset-x-0.top-0');
-            const bottomBar = container.querySelector('.absolute.bottom-0');
-
-            function drawFrostedBar(element) {
-                if (!element) return;
-
-                const rect = element.getBoundingClientRect();
-                const containerRect = container.getBoundingClientRect();
-
-                const x = rect.left - containerRect.left;
-                const y = rect.top - containerRect.top;
-                const w = rect.width;
-                const h = rect.height;
-
-                // Crop the camera image to the bar area.
-                const imageData = ctx.getImageData(
-                    Math.max(0, Math.floor(x)),
-                    Math.max(0, Math.floor(y)),
-                    Math.min(width - Math.floor(x), Math.ceil(w)),
-                    Math.min(height - Math.floor(y), Math.ceil(h)),
-                );
-
-                const pixels = imageData.data;
-                const original = new Uint8ClampedArray(pixels);
-
-                const blurRadius = 4;
-                const areaWidth = imageData.width;
-                const areaHeight = imageData.height;
-
-                // Horizontal box blur.
-                for (let py = 0; py < areaHeight; py++) {
-                    for (let px = 0; px < areaWidth; px++) {
-                        for (let channel = 0; channel < 3; channel++) {
-                            let total = 0;
-                            let count = 0;
-
-                            for (
-                                let offset = -blurRadius;
-                                offset <= blurRadius;
-                                offset++
-                            ) {
-                                const sx = px + offset;
-
-                                if (sx >= 0 && sx < areaWidth) {
-                                    total +=
-                                        original[
-                                            (py * areaWidth + sx) * 4 + channel
-                                        ];
-                                    count++;
-                                }
-                            }
-
-                            pixels[(py * areaWidth + px) * 4 + channel] =
-                                total / count;
-                        }
-                    }
-                }
-
-                // Vertical box blur.
-                const horizontal = new Uint8ClampedArray(pixels);
-
-                for (let py = 0; py < areaHeight; py++) {
-                    for (let px = 0; px < areaWidth; px++) {
-                        for (let channel = 0; channel < 3; channel++) {
-                            let total = 0;
-                            let count = 0;
-
-                            for (
-                                let offset = -blurRadius;
-                                offset <= blurRadius;
-                                offset++
-                            ) {
-                                const sy = py + offset;
-
-                                if (sy >= 0 && sy < areaHeight) {
-                                    total +=
-                                        horizontal[
-                                            (sy * areaWidth + px) * 4 + channel
-                                        ];
-                                    count++;
-                                }
-                            }
-
-                            pixels[(py * areaWidth + px) * 4 + channel] =
-                                total / count;
-                        }
-                    }
-                }
-
-                // Draw the blurred pixels back.
-                const blurCanvas = document.createElement('canvas');
-                blurCanvas.width = areaWidth;
-                blurCanvas.height = areaHeight;
-
-                blurCanvas.getContext('2d').putImageData(imageData, 0, 0);
-
-                ctx.drawImage(blurCanvas, x, y);
-
-                // Add the translucent white tint.
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
-                ctx.fillRect(x, y, w, h);
-            }
-
-            drawFrostedBar(topBar);
-            drawFrostedBar(bottomBar);
-
-            // 6. Draw the overlay on top.
-            ctx.drawImage(overlayCanvas, 0, 0, width, height);
-
-            // 7. Export as PNG.
-            const blob = await new Promise((resolve, reject) => {
-                output.toBlob((result) => {
-                    if (result) {
-                        resolve(result);
-                    } else {
-                        reject(new Error('Failed to create PNG.'));
-                    }
-                }, 'image/png');
-            });
-
+            const blob = await (await fetch(dataURL)).blob();
             const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
 
+            const link = document.createElement('a');
             link.href = url;
-            link.download = filename || 'camera-capture.png';
+            link.download = filename;
 
             document.body.appendChild(link);
             link.click();
-            link.remove();
-
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            document.body.removeChild(link);
         },
     });
 });
