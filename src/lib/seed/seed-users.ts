@@ -53,9 +53,11 @@ async function seed() {
 
     console.log(`Found ${users.length} users in seed data.`)
 
-    // Truncate existing records (no CASCADE — safe since no FKs reference user yet)
-    await db.execute(sql`TRUNCATE TABLE "user"`)
-    console.log('Truncated user table.')
+    // Truncate existing records — no CASCADE (prohibited).
+    // "access" references "user" via FK, so it must be truncated in the
+    // same statement or Postgres refuses (cannot truncate referenced table).
+    await db.execute(sql`TRUNCATE TABLE "user", "access"`)
+    console.log('Truncated user and access tables.')
 
     // Map JSON fields to Drizzle insert shape (excluding accountId — not a user column)
     const rows = users.map((u) => ({
