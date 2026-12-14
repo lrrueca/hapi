@@ -1,2 +1,2 @@
-export * from "./query";
-export * from "./scope";
+export * from './query';
+export * from './scope';
