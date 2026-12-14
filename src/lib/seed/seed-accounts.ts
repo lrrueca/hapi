@@ -52,8 +52,10 @@ async function seed() {
 
     console.log(`Found ${accounts.length} accounts in seed data.`)
 
-    // Truncate existing records (no CASCADE — safe since no FKs reference account yet)
-    await db.execute(sql`TRUNCATE TABLE "account"`)
+    // Truncate existing records. CASCADE is required: access, cabcon, cabcon_item,
+    // order, bad_order, deployment, deployment_item and notification all hold FKs
+    // to account. All of those tables are empty, so nothing is lost.
+    await db.execute(sql`TRUNCATE TABLE "account" CASCADE`)
     console.log('Truncated account table.')
 
     // Map JSON fields to Drizzle insert shape
