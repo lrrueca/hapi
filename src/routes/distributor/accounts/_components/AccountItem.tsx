@@ -3,7 +3,16 @@ import type { FC } from "hono/jsx";
 import _ from "lodash";
 import { AccountEditItem } from "./AccountEditItem";
 
-export const AccountItem: FC<{ item: Account }> = ({ item }) => {
+/**
+ * A single account row in the list.
+ *
+ * `query` carries the current filter / sort / page state so the edit drawer's
+ * PUT request (and the refreshed list it swaps in) preserves the applied view.
+ */
+export const AccountItem: FC<{ item: Account; query?: string }> = ({
+  item,
+  query = "",
+}) => {
   return (
     <>
       <li class="account-item">
@@ -34,11 +43,29 @@ export const AccountItem: FC<{ item: Account }> = ({ item }) => {
           <a href={`/distributor/deployments/destination-account/${item.id}`} class="tooltip tooltip-top tooltip-start" data-tip="Deploy">
             <Icon icon="ph:truck" />
           </a>
+          <label
+            for={`account-edit-form-${item.id}`}
+            class="tooltip tooltip-top tooltip-start cursor-pointer"
+            data-tip="Edit"
+          >
+            <Icon icon="ph:pencil-simple" />
+          </label>
+          <button
+            type="button"
+            hx-delete={`/distributor/accounts/${item.id}${query}`}
+            hx-confirm={`Delete account "${item.name}"?`}
+            hx-target="#account-list"
+            hx-swap="outerHTML"
+            class="tooltip tooltip-top tooltip-start"
+            data-tip="Delete"
+          >
+            <Icon icon="ph:trash" />
+          </button>
         </div>
       </li>
 
       {/* account edit form drawer component */}
-      <AccountEditItem item={item} />
+      <AccountEditItem item={item} query={query} />
     </>
   );
 };

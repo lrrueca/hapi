@@ -18,7 +18,10 @@ export const AccountPage: FC<{
         <input type="radio" name="tab" class="tab" aria-label="Details" checked />
         <div class="tab-content bg-base-100 border-base-300 p-4">
           <AccountDetails item={item.account} />
-          <AccountEditItem item={item.account} />
+          <AccountEditItem
+            item={item.account}
+            redirectTo="/distributor/accounts"
+          />
         </div>
 
         {/* freezers-section */}

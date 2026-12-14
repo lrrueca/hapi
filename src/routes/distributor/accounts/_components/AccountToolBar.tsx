@@ -1,20 +1,41 @@
 import { Icon } from "@components/Icon";
 import { accountType } from "@lib/config/account.config";
 import type { FC } from "hono/jsx";
+import type { AccountListQuery } from "../accounts.handler";
 
-export const AccountToolbar: FC = () => {
+/**
+ * Account list toolbar: search, multi-select filters (account type + active),
+ * sort control, and the "New Account" action.
+ *
+ * The filter form GETs the account list page so filtering / sorting is
+ * handled server-side and the list re-renders. Current filter / sort state is
+ * echoed back into the controls so the UI reflects what is applied.
+ */
+export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
+  filters,
+}) => {
+  const selectedTypes = filters.types ?? [];
+  const isActive = filters.isActive;
+  const sort = filters.sort ?? "createdAt";
+  const direction = filters.direction ?? "desc";
+
+  // Account types available as filters (the distributor's child tiers).
+  const filterableTypes = accountType.filter((at) =>
+    Object.keys(at).some((key) => key !== "distributor"),
+  );
+
   return (
     <>
       <div class="px-4 place-self-center justify-self-end flex flex-row gap-2">
-        {/* search */}
+        {/* filter button */}
         <label class="btn btn-sm btn-outline rounded-full md:btn-md">
-          <button onclick="top_drawer.showModal()">
+          <button onclick="accounts_filter.showModal()">
             <Icon icon="ph:sliders-horizontal" />
           </button>
         </label>
 
-        {/* search modal */}
-        <dialog id="top_drawer" class="modal modal-top">
+        {/* filter modal */}
+        <dialog id="accounts_filter" class="modal modal-top">
           <div class="modal-box w-[clamp(320px,100%,600px)] max-w-none mx-auto rounded-b-box flex flex-col gap-4">
             <div class="modal-action mt-0">
               <form method="dialog">
@@ -24,7 +45,13 @@ export const AccountToolbar: FC = () => {
               </form>
             </div>
 
-            <form action="" class="flex flex-col gap-4">
+            {/* The form GETs the accounts list so filtering / sorting is
+                handled server-side and the list re-renders. */}
+            <form
+              action="/distributor/accounts"
+              method="get"
+              class="flex flex-col gap-4"
+            >
               {/* search */}
               <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
                 <legend class="fieldset-legend">Search</legend>
@@ -33,51 +60,109 @@ export const AccountToolbar: FC = () => {
                   <input
                     id="search-account"
                     type="search"
-                    required
+                    name="q"
                     placeholder="Search"
                     autofocus
                   />
                 </label>
                 <span class="text-xs">
-                  Search by Account ID, Name or Address
+                  Search by Name, Address, or Phone
                 </span>
               </fieldset>
 
-              {/* account type */}
+              {/* filters */}
               <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4 flex flex-col gap-4">
                 <legend class="fieldset-legend">Filter</legend>
+
+                {/* account type (multi-select) */}
+                <label class="label">Account Type</label>
                 <select
                   id="select-account-type"
+                  name="type"
                   class="select select-bordered w-full"
+                  multiple
+                  size={filterableTypes.length + 1}
                 >
-                  <option disabled selected>
-                    Select Account Type
-                  </option>
-                  {accountType.map((at, idx) =>
+                  <option value="">All Types</option>
+                  {filterableTypes.map((at) =>
                     Object.entries(at).map(([key, value]) => (
-                      <option key={`${idx}-${key}`} value={key}>
+                      <option key={key} value={key} selected={selectedTypes.includes(key)}>
                         {value}
                       </option>
                     )),
                   )}
                 </select>
+                <span class="text-xs">Hold Ctrl/Cmd to select multiple</span>
 
+                {/* active flag (tri-state checkbox) */}
                 <label class="label cursor-pointer gap-2">
-                  <input type="checkbox" class="checkbox" />
+                  <input
+                    type="checkbox"
+                    name="isActive"
+                    value="true"
+                    class="checkbox"
+                    checked={isActive === true}
+                  />
                   <span class="label-text text-sm text-gray-800">
-                    Is Active
+                    Active only
+                  </span>
+                </label>
+                <label class="label cursor-pointer gap-2 -mt-3">
+                  <input
+                    type="checkbox"
+                    name="isActive"
+                    value="false"
+                    class="checkbox"
+                    checked={isActive === false}
+                  />
+                  <span class="label-text text-sm text-gray-800">
+                    Idle only
                   </span>
                 </label>
               </fieldset>
 
+              {/* sort */}
+              <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4 flex flex-col gap-4">
+                <legend class="fieldset-legend">Sort By</legend>
+                <div class="flex flex-row gap-2">
+                  <select
+                    id="select-sort-column"
+                    name="sort"
+                    class="select select-bordered w-full"
+                  >
+                    <option value="createdAt" selected={sort === "createdAt"}>
+                      Created At
+                    </option>
+                    <option value="updatedAt" selected={sort === "updatedAt"}>
+                      Updated At
+                    </option>
+                    <option value="name" selected={sort === "name"}>
+                      Name
+                    </option>
+                  </select>
+                  <select
+                    id="select-sort-direction"
+                    name="dir"
+                    class="select select-bordered"
+                  >
+                    <option value="desc" selected={direction === "desc"}>
+                      Desc
+                    </option>
+                    <option value="asc" selected={direction === "asc"}>
+                      Asc
+                    </option>
+                  </select>
+                </div>
+              </fieldset>
+
               <div class="mt-4 flex justify-end gap-2">
-                <button
-                  type="button"
+                <a
+                  href="/distributor/accounts"
                   class="btn btn-ghost"
-                  onclick="top_drawer.close()"
+                  onclick="accounts_filter.close()"
                 >
-                  Cancel
-                </button>
+                  Clear
+                </a>
                 <button type="submit" class="btn btn-neutral">
                   Apply
                 </button>
