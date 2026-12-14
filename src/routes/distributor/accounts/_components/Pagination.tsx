@@ -1,4 +1,4 @@
-import type { FC } from "hono/jsx";
+import type { FC } from 'hono/jsx';
 
 /**
  * Pagination controls for the account list.
@@ -9,48 +9,48 @@ import type { FC } from "hono/jsx";
  * keeps the toolbar / list / pagination consistent.
  */
 export const Pagination: FC<{
-  page: number;
-  totalPages: number;
-  query: string;
+    page: number;
+    totalPages: number;
+    query: string;
 }> = ({ page, totalPages, query }) => {
-  if (totalPages <= 1) {
-    return null;
-  }
+    if (totalPages <= 1) {
+        return null;
+    }
 
-  const prevPage = page > 1 ? page - 1 : null;
-  const nextPage = page < totalPages ? page + 1 : null;
+    const prevPage = page > 1 ? page - 1 : null;
+    const nextPage = page < totalPages ? page + 1 : null;
 
-  const pageHref = (target: number) => {
-    const params = new URLSearchParams(query.replace(/^\?/, ""));
-    params.set("page", String(target));
-    return `/distributor/accounts?${params.toString()}`;
-  };
+    const pageHref = (target: number) => {
+        const params = new URLSearchParams(query.replace(/^\?/, ''));
+        params.set('page', String(target));
+        return `/distributor/accounts?${params.toString()}`;
+    };
 
-  return (
-    <div class="place-self-center flex justify-center">
-      <div class="join">
-        {prevPage ? (
-          <a href={pageHref(prevPage)} class="join-item btn">
-            «
-          </a>
-        ) : (
-          <button class="join-item btn" disabled>
-            «
-          </button>
-        )}
-        <button class="join-item btn" disabled>
-          Page {page} of {totalPages}
-        </button>
-        {nextPage ? (
-          <a href={pageHref(nextPage)} class="join-item btn">
-            »
-          </a>
-        ) : (
-          <button class="join-item btn" disabled>
-            »
-          </button>
-        )}
-      </div>
-    </div>
-  );
+    return (
+        <div class="flex justify-center place-self-center">
+            <div class="join">
+                {prevPage ? (
+                    <a href={pageHref(prevPage)} class="join-item btn">
+                        «
+                    </a>
+                ) : (
+                    <button class="join-item btn" disabled>
+                        «
+                    </button>
+                )}
+                <button class="join-item btn" disabled>
+                    Page {page} of {totalPages}
+                </button>
+                {nextPage ? (
+                    <a href={pageHref(nextPage)} class="join-item btn">
+                        »
+                    </a>
+                ) : (
+                    <button class="join-item btn" disabled>
+                        »
+                    </button>
+                )}
+            </div>
+        </div>
+    );
 };
