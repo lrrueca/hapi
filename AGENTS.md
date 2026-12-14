@@ -155,6 +155,19 @@ Once an account is selected, all downstream operations — routes, database quer
 - **No cascading deletes**: `CASCADE` on foreign keys or `DROP TABLE ... CASCADE` is **prohibited** across the application. The multi-tier account hierarchy (Distributor → Dealer → Hapistore/Direct Store) means a single cascading operation could silently destroy an entire branch of dependent data (users, freezers, deployments, orders). All destructive operations must be explicit and deliberate.
 - **Soft deletes**: Records are never hard-deleted. Every table includes a `deleted_at` timestamp column (via `timestampMixin()`). Queries must filter on `deleted_at IS NULL` to exclude soft-deleted records. The application layer is responsible for enforcing this consistently.
 
+## Responsive Design
+
+Hapi is a **mobile-first** application, primarily used in the field by account staff on handheld devices. The **smallest supported viewport is 320px** (iPhone SE, 320×568), and all layout decisions must hold up at that width before scaling upward.
+
+**Implications for developers:**
+
+- **Design mobile-first, enhance upward.** Write base styles for the 320px viewport, then layer `sm:` / `md:` / `lg:` breakpoints for larger screens. A layout that only works at desktop width is a bug.
+- **Stack, don't squeeze.** Prefer `flex-col` → `md:flex-row` (or `grid-cols-1` → `md:grid-cols-N`) so content stacks vertically on narrow screens and only splits into columns once there is room. Avoid fixed two-column layouts that compress at 320px.
+- **Drawers and modals go full-width on small screens.** Side drawers should use `w-full sm:w-80` (full width below `sm`, fixed width above) rather than a fixed width that overflows a 320px viewport. Modals should constrain their width with `max-w-[calc(100vw-2rem)]` so they never bleed past the screen edge.
+- **Touch targets are 44×44px minimum.** Interactive elements (buttons, icon actions, list rows) must be at least 44×44px to meet mobile tap guidelines. Icon-only actions need explicit `min-w-[44px] min-h-[44px]` sizing, not just the icon's intrinsic size.
+- **Avoid desktop-only interaction hints.** Instructions like "Hold Ctrl/Cmd to select multiple" are meaningless on touch devices. Prefer checkboxes, chips, or toggles that work with a single tap.
+- **Beware horizontal overflow.** Fixed-width elements, long unbroken strings (IDs, addresses), and side-by-side controls are the usual culprits at 320px. Verify that no component forces a horizontal scroll on the narrowest target.
+
 ## Notes
 
 - **Path aliases**: `@/` → `src/`, `@routes/` → `src/routes/`, `@components/` → `src/components/`, `@lib/` → `src/lib/`
