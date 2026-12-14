@@ -1,6 +1,6 @@
-import type { Context } from "hono";
-import type { AccountListQuery, SortDirection } from "./scope";
-import { SORTABLE_COLUMNS } from "./scope";
+import type { Context } from 'hono';
+import type { AccountListQuery, SortDirection } from './scope';
+import { SORTABLE_COLUMNS } from './scope';
 
 /** Default page size for the account list. */
 export const PAGE_SIZE = 10;
@@ -14,7 +14,7 @@ export const PAGE_SIZE = 10;
 export const parseFields = async (c: Context) => {
     const body = await c.req.parseBody();
     const field = (name: string): string =>
-        typeof body[name] === "string" ? (body[name] as string).trim() : "";
+        typeof body[name] === 'string' ? (body[name] as string).trim() : '';
     return { field, body };
 };
 
@@ -34,7 +34,7 @@ export const parseListQuery = (
     const filters: AccountListQuery = {};
 
     // Free-text search (name / address / phone).
-    const search = String(query.q ?? "").trim();
+    const search = String(query.q ?? '').trim();
     if (search) filters.search = search;
 
     // Account types (multi-select).
@@ -50,22 +50,22 @@ export const parseListQuery = (
     const rawActive = query.isActive;
     if (rawActive !== undefined) {
         filters.isActive = Array.isArray(rawActive)
-            ? rawActive.includes("true")
-            : rawActive === "true";
+            ? rawActive.includes('true')
+            : rawActive === 'true';
     }
 
     // Sort column + direction.
-    const sort = String(query.sort ?? "").trim();
+    const sort = String(query.sort ?? '').trim();
     if ((SORTABLE_COLUMNS as readonly string[]).includes(sort)) {
-        filters.sort = sort as AccountListQuery["sort"];
+        filters.sort = sort as AccountListQuery['sort'];
     }
-    const dir = String(query.dir ?? "").trim();
-    if (dir === "asc" || dir === "desc") {
+    const dir = String(query.dir ?? '').trim();
+    if (dir === 'asc' || dir === 'desc') {
         filters.direction = dir as SortDirection;
     }
 
     // Pagination (1-based).
-    const page = Number.parseInt(String(query.page ?? ""), 10);
+    const page = Number.parseInt(String(query.page ?? ''), 10);
     if (Number.isFinite(page) && page > 0) filters.page = page;
     filters.limit = PAGE_SIZE;
 
@@ -85,19 +85,19 @@ export const buildQuery = (
 ): string => {
     const params = new URLSearchParams();
 
-    if (current.search) params.set("q", current.search);
+    if (current.search) params.set('q', current.search);
     const types = current.types ?? [];
-    for (const t of types) params.append("type", t);
+    for (const t of types) params.append('type', t);
     if (current.isActive !== undefined) {
-        params.set("isActive", current.isActive ? "true" : "false");
+        params.set('isActive', current.isActive ? 'true' : 'false');
     }
-    if (current.sort) params.set("sort", current.sort);
-    if (current.direction) params.set("dir", current.direction);
+    if (current.sort) params.set('sort', current.sort);
+    if (current.direction) params.set('dir', current.direction);
     if (current.page && current.page > 1)
-        params.set("page", String(current.page));
+        params.set('page', String(current.page));
 
     for (const [key, value] of Object.entries(overrides)) {
-        if (value === undefined || value === "") {
+        if (value === undefined || value === '') {
             params.delete(key);
         } else {
             params.set(key, value);
@@ -105,5 +105,5 @@ export const buildQuery = (
     }
 
     const qs = params.toString();
-    return qs ? `?${qs}` : "";
+    return qs ? `?${qs}` : '';
 };
