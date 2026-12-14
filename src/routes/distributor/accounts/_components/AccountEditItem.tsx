@@ -29,7 +29,7 @@ export const AccountEditItem: FC<{
   // Post-submit behaviour: the list variant swaps the refreshed list into
   // `#account-list`; the manage-page variant navigates back to `redirectTo`.
   const formProps: Record<string, string | undefined> = {
-    method: "post",
+    method: "put",
     "hx-put": `/distributor/accounts/${item.id}${query}`,
     "hx-swap": "outerHTML",
   };
@@ -48,7 +48,7 @@ export const AccountEditItem: FC<{
           aria-label="close sidebar"
           class="drawer-overlay"
         />
-        <div class="menu bg-base-200 min-h-full w-80 p-4 flex flex-col gap-2">
+        <div class="menu bg-base-200 min-h-full w-full sm:w-80 p-4 flex flex-col gap-2">
           <label for={drawerId} class="ml-auto cursor-pointer">
             <Icon icon="ph:x" />
           </label>
