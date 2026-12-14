@@ -1,19 +1,29 @@
-import { and, asc, desc, eq, ilike, inArray, isNull, ne, or } from "drizzle-orm";
-import type { SQL } from "drizzle-orm";
-import { account } from "@lib/db/schema";
+import {
+    and,
+    asc,
+    desc,
+    eq,
+    ilike,
+    inArray,
+    isNull,
+    ne,
+    or,
+} from 'drizzle-orm';
+import type { SQL } from 'drizzle-orm';
+import { account } from '@lib/db/schema';
 
 /** Account types that may be filtered on (the distributor's child tiers). */
 export const FILTERABLE_ACCOUNT_TYPES = [
-    "dealer",
-    "direct-store",
-    "hapistore",
+    'dealer',
+    'direct-store',
+    'hapistore',
 ] as const;
 
 /** Columns the list can be sorted by. */
-export const SORTABLE_COLUMNS = ["name", "createdAt", "updatedAt"] as const;
+export const SORTABLE_COLUMNS = ['name', 'createdAt', 'updatedAt'] as const;
 
 /** Sort direction. */
-export type SortDirection = "asc" | "desc";
+export type SortDirection = 'asc' | 'desc';
 
 /**
  * Query options for the account list: a free-text search, multi-select type /
@@ -48,10 +58,12 @@ export type AccountListQuery = {
  * This is the *viewer* scope only; filters (search / type / active) are added
  * separately by `buildFilterConditions` so each concern stays readable.
  */
-export const buildScopeConditions = (distributorAccountId: string): SQL<unknown> =>
+export const buildScopeConditions = (
+    distributorAccountId: string,
+): SQL<unknown> =>
     and(
         eq(account.distributorId, distributorAccountId),
-        ne(account.type, "distributor"),
+        ne(account.type, 'distributor'),
         isNull(account.deletedAt),
     )!;
 
@@ -62,7 +74,9 @@ export const buildScopeConditions = (distributorAccountId: string): SQL<unknown>
  * Search is a case-insensitive partial match (`ILIKE`) across the three fields,
  * wrapped in `%` wildcards. An empty / whitespace-only search is ignored.
  */
-export const buildFilterConditions = (filters: AccountListQuery): SQL<unknown> | undefined => {
+export const buildFilterConditions = (
+    filters: AccountListQuery,
+): SQL<unknown> | undefined => {
     const conditions: SQL<unknown>[] = [];
 
     // Free-text search across name, address lines, and phone.
@@ -103,10 +117,10 @@ export const buildFilterConditions = (filters: AccountListQuery): SQL<unknown> |
  */
 export const buildOrderBy = (filters: AccountListQuery) => {
     const column =
-        filters.sort === "name"
+        filters.sort === 'name'
             ? account.name
-            : filters.sort === "updatedAt"
+            : filters.sort === 'updatedAt'
               ? account.updatedAt
               : account.createdAt;
-    return filters.direction === "asc" ? asc(column) : desc(column);
+    return filters.direction === 'asc' ? asc(column) : desc(column);
 };
