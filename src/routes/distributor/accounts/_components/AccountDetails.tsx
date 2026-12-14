@@ -27,9 +27,8 @@ export const AccountDetails: FC<{ item: Account }> = ({ item }) => {
                 <Icon icon="ph:copy-simple" width="16" />
               </span>
             </div>
-            <div class="text-gray-500 text-xl font-semibold leading-8 lg:text-2xl">{item.name}</div>
+            <div class="value">{item.name}</div>
             <div class="value">{`${_.startCase(item.type)} \u00b7 ${item.isActive === true ? "Active" : "Idle"}`}</div>
-            <div class="value">Lorem Owner Name</div>
           </div>
           <div class="basis-1/2 border-t border-gray-200 md:border-none">
             <div class="label border-none">Address:</div>
@@ -38,9 +37,9 @@ export const AccountDetails: FC<{ item: Account }> = ({ item }) => {
             <div class="label">Phone:</div>
             <div class="value">{item.phone}</div>
             <div class="label">ISR Code:</div>
-            <div class="value">{item.isrCode}</div>
+            <div class="value">{item.isrCode || "-"}</div>
             <div class="label">SAP Code:</div>
-            <div class="value">{item.sapCode}</div>
+            <div class="value">{item.sapCode || "-"}</div>
             <div class="label">Date Start:</div>
             <div class="value">{formatDate(item.createdAt)}</div>
             <div class="label">Updated At:</div>
@@ -48,7 +47,7 @@ export const AccountDetails: FC<{ item: Account }> = ({ item }) => {
           </div>
         </div>
         {/* actions */}
-        <div class="border-t border-gray-200 h-10 content-end">
+        <div class="border-t border-gray-200 py-3 flex gap-3 justify-end *:min-w-[44px] *:min-h-[44px] *:flex *:items-center *:justify-center">
           {item.type === "dealer" && (
             <label for="drawer-add-hapistore-form" class="tooltip" data-tip="Add Hapistore">
               <Icon icon="ph:plus" />
