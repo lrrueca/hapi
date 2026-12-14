@@ -1,6 +1,4 @@
-import { Icon } from "@components/Icon";
 import { type FC } from "hono/jsx";
-import _ from "lodash";
 import { AccountDetails } from "./AccountDetails";
 import { AccountEditItem } from "./AccountEditItem";
 import { FreezerList } from "./FreezerList";
