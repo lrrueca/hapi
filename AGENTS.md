@@ -98,6 +98,27 @@ Distributor (top)
 
 **UI vs. logic**: The UI across tiers shares similar patterns (accounts, freezers, products, orders), but the **code logic and database queries differ per tier** — a component that looks identical for a distributor vs. a dealer may resolve to different queries, permissions, or data sets.
 
+### Data scoping: `distributorId` vs. `parentId`
+
+The `account` table carries two relationship columns that serve distinct purposes, and choosing the wrong one is a common source of data-leak bugs:
+
+- **`distributorId`** — the **organizational root**. Every account in a distributor's branch (dealers, their hapistores, and direct stores) records the top-level distributor it belongs to, regardless of how deep in the tree it sits.
+- **`parentId`** — the **direct parent**. Each account points to the single account it hangs under (a hapistore's parent is its dealer; a dealer's parent is the distributor).
+
+Because a hapistore's `parentId` is its *dealer* while its `distributorId` is the *distributor*, the two columns answer different questions. The correct filter depends on **who is viewing**, not on the entity being listed:
+
+| Viewer | Sees | Scope filter | Rationale |
+|--------|------|--------------|-----------|
+| **Distributor** | Its entire branch — dealers, hapistores, and direct stores | `distributorId = <session account>` | The distributor is the organizational root; everything beneath it belongs to it. |
+| **Dealer** | Only the hapistores it directly manages | `parentId = <session account>` | The dealer is a *parent*; its hapistores are its *children*. It must not see sibling dealers' hapistores or other branches. |
+
+**Implications for developers:**
+
+- **Scope by viewer, not by entity.** A list query that is correct for a distributor (branch-wide, via `distributorId`) is wrong for a dealer (children-only, via `parentId`), and vice versa. Never reuse one tier's scope clause in another.
+- **Each slice owns its own scope.** Per the vertical-slice rule below, the distributor and dealer `accounts/` slices are separate modules with tier-specific queries. The distributor slice filters on `distributorId`; the dealer slice filters on `parentId`. Duplication here is expected and correct — do not abstract the scope clause into a shared module prematurely.
+- **Always exclude the viewer's own tier and soft-deleted rows.** Scope queries must additionally filter out accounts of the viewer's own type (e.g. a distributor should not list distributors) and rows where `deletedAt IS NOT NULL` (see Data Integrity).
+- **A parent reference must be validated on write.** When creating a child account, verify that the submitted `parentId` belongs to the viewer's branch (the viewer itself, or an account within it) before inserting, so a forged or out-of-scope parent cannot be referenced.
+
 The application manages the following entities across the account tiers:
 
 - **Accounts** — the nodes in the hierarchy (distributor, dealer, direct store, hapistore)
