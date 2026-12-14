@@ -1,5 +1,5 @@
-import type { FC } from "hono/jsx";
-import { AccountItem } from "./AccountItem";
+import type { FC } from 'hono/jsx';
+import { AccountItem } from './AccountItem';
 
 /**
  * Account list.
@@ -11,20 +11,20 @@ import { AccountItem } from "./AccountItem";
  * each item so mutation requests (edit / delete) preserve the applied view.
  */
 export const AccountList: FC<{ items: Account[]; query?: string }> = ({
-  items,
-  query = "",
+    items,
+    query = '',
 }) => {
-  return (
-    <ul id="account-list" class="account-list">
-      {items.length === 0 ? (
-        <li class="account-item px-4 py-6 text-center text-gray-400">
-          No accounts found.
-        </li>
-      ) : (
-        items.map((item) => (
-          <AccountItem key={item.id} item={item} query={query} />
-        ))
-      )}
-    </ul>
-  );
+    return (
+        <ul id="account-list" class="account-list">
+            {items.length === 0 ? (
+                <li class="account-item px-4 py-6 text-center text-gray-400">
+                    No accounts found.
+                </li>
+            ) : (
+                items.map((item) => (
+                    <AccountItem key={item.id} item={item} query={query} />
+                ))
+            )}
+        </ul>
+    );
 };
