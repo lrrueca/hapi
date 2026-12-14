@@ -27,7 +27,7 @@ export const AccountAddForm: FC = () => {
           aria-label="close sidebar"
           class="drawer-overlay"
         />
-        <div class="menu bg-base-200 min-h-full w-80 p-4 relative">
+        <div class="menu bg-base-200 min-h-full w-full sm:w-80 p-4 relative">
           <div class="w-min absolute right-0">
             <label
               for="drawer-add-account-form"
