@@ -1,19 +1,19 @@
-import { and, count, eq, isNull } from "drizzle-orm";
+import { and, count, eq, isNull } from 'drizzle-orm';
 
-import db from "@lib/db";
-import ulid from "@lib/ulid";
-import { account, access, user, freezer } from "@lib/db/schema";
+import db from '@lib/db';
+import ulid from '@lib/ulid';
+import { account, access, user, freezer } from '@lib/db/schema';
 import {
     buildFilterConditions,
     buildOrderBy,
     buildScopeConditions,
     type AccountListQuery,
-} from "./_helpers/scope";
+} from './_helpers/scope';
 
 // Re-export the list-query types / constants so consumers can import them
 // from the handler without caring where they live.
-export type { AccountListQuery, SortDirection } from "./_helpers/scope";
-export { FILTERABLE_ACCOUNT_TYPES } from "./_helpers/scope";
+export type { AccountListQuery, SortDirection } from './_helpers/scope';
+export { FILTERABLE_ACCOUNT_TYPES } from './_helpers/scope';
 
 type AccountDetail = { account: Account; users: User[]; freezers: Freezer[] };
 
@@ -143,7 +143,7 @@ export const createAccount = async (
 export const createHapistore = async (
     distributorAccountId: string,
     dealerAccountId: string,
-    data: Omit<NewAccount, "type">,
+    data: Omit<NewAccount, 'type'>,
 ): Promise<Account> => {
     // Verify the dealer is a valid parent: it must be in the distributor's branch.
     const dealer = await db
@@ -152,21 +152,23 @@ export const createHapistore = async (
         .where(
             and(
                 eq(account.id, dealerAccountId),
-                eq(account.type, "dealer"),
+                eq(account.type, 'dealer'),
                 isNull(account.deletedAt),
             ),
         )
         .limit(1);
 
     if (dealer.length === 0) {
-        throw new Error(`Dealer not found or not in branch: ${dealerAccountId}`);
+        throw new Error(
+            `Dealer not found or not in branch: ${dealerAccountId}`,
+        );
     }
 
     const rows = await db
         .insert(account)
         .values({
             id: ulid.generate(),
-            type: "hapistore",
+            type: 'hapistore',
             parentId: dealerAccountId,
             distributorId: distributorAccountId,
             name: data.name,
@@ -257,16 +259,15 @@ export const getAccountData = async (id: string): Promise<AccountDetail> => {
     // Resolve the owning distributor: a distributor owns its own freezers;
     // sub-tiers (dealer / hapistore / direct-store) point to their distributor.
     const ownerId =
-        accountRow.type === "distributor" ? accountRow.id : accountRow.distributorId!;
+        accountRow.type === 'distributor'
+            ? accountRow.id
+            : accountRow.distributorId!;
 
     const freezerRows = await db
         .select()
         .from(freezer)
         .where(
-            and(
-                eq(freezer.distributorId, ownerId),
-                isNull(freezer.deletedAt),
-            ),
+            and(eq(freezer.distributorId, ownerId), isNull(freezer.deletedAt)),
         );
 
     const freezers = freezerRows as unknown as Freezer[];
