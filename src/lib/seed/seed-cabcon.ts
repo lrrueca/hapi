@@ -61,7 +61,8 @@ async function seed() {
 
     console.log(`Found ${itemsData.length} cabcon_item records.`)
 
-    // Truncate both tables in a single statement (required due to FK between them)
+    // Truncate referencing tables first, then cabcon tables.
+    // cabcon_item has FKs to cabcon, account, and freezer.
     await db.execute(sql`TRUNCATE TABLE "cabcon_item", "cabcon"`)
     console.log('Truncated cabcon_item and cabcon tables.')
 

@@ -57,7 +57,8 @@ async function seed() {
     const totalItems = data.reduce((sum, d) => sum + d.deploymentItems.length, 0)
     console.log(`Found ${totalItems} deployment items in seed data.`)
 
-    // Truncate both tables in a single statement (required due to FK between them)
+    // Truncate referencing tables first, then deployment tables.
+    // deployment_item has FKs to deployment, account, and freezer.
     await db.execute(sql`TRUNCATE TABLE "deployment_item", "deployment"`)
     console.log('Truncated deployment_item and deployment tables.')
 
