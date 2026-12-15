@@ -42,7 +42,9 @@ export const AccountAddForm: FC = () => {
                         hx-post="/distributor/accounts"
                         hx-target="#account-list"
                         hx-swap="outerHTML"
-                        hx-on:after-request="if (event.detail.successful) document.getElementById('drawer-add-account-form').checked = false;"
+                        {...{
+                            'hx-on::after:request': `if (event?.detail?.ctx?.response?.status < 400) document.getElementById('drawer-add-account-form').checked = false;`,
+                        }}
                     >
                         <fieldset class="fieldset bg-base-200 border-base-300 rounded-box mt-10 w-full border p-4">
                             <legend class="fieldset-legend">Add Account</legend>
