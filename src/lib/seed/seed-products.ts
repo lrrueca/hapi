@@ -65,8 +65,9 @@ async function seed() {
 
     console.log(`Found ${variationData.length} product variations.`)
 
-    // Truncate both tables in a single statement (required due to FK between them)
-    await db.execute(sql`TRUNCATE TABLE "product_variation", "product"`)
+    // Truncate referencing tables first, then product tables.
+    // order_item and bad_order_item have FKs to product/product_variation.
+    await db.execute(sql`TRUNCATE TABLE "order_item", "bad_order_item", "product_variation", "product"`)
     console.log('Truncated product_variation and product tables.')
 
     // Map product records
