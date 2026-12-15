@@ -155,7 +155,9 @@ Once an account is selected, all downstream operations — routes, database quer
 - **No cascading deletes**: `CASCADE` on foreign keys or `DROP TABLE ... CASCADE` is **prohibited** across the application. The multi-tier account hierarchy (Distributor → Dealer → Hapistore/Direct Store) means a single cascading operation could silently destroy an entire branch of dependent data (users, freezers, deployments, orders). All destructive operations must be explicit and deliberate.
 - **Soft deletes**: Records are never hard-deleted. Every table includes a `deleted_at` timestamp column (via `timestampMixin()`). Queries must filter on `deleted_at IS NULL` to exclude soft-deleted records. The application layer is responsible for enforcing this consistently.
 
-## Responsive Design
+## UI
+
+### Responsive Design
 
 Hapi is a **mobile-first** application, primarily used in the field by account staff on handheld devices. The **smallest supported viewport is 320px** (iPhone SE, 320×568), and all layout decisions must hold up at that width before scaling upward.
 
@@ -167,6 +169,18 @@ Hapi is a **mobile-first** application, primarily used in the field by account s
 - **Touch targets are 44×44px minimum.** Interactive elements (buttons, icon actions, list rows) must be at least 44×44px to meet mobile tap guidelines. Icon-only actions need explicit `min-w-[44px] min-h-[44px]` sizing, not just the icon's intrinsic size.
 - **Avoid desktop-only interaction hints.** Instructions like "Hold Ctrl/Cmd to select multiple" are meaningless on touch devices. Prefer checkboxes, chips, or toggles that work with a single tap.
 - **Beware horizontal overflow.** Fixed-width elements, long unbroken strings (IDs, addresses), and side-by-side controls are the usual culprits at 320px. Verify that no component forces a horizontal scroll on the narrowest target.
+
+### Drawer Behavior
+
+Drawers are a primary interaction surface across every tier (add/edit forms, detail panels, filter panels). They must **close gracefully** — the drawer should slide out with its daisyUI transition, never snap shut or vanish abruptly. An abrupt close reads as a bug or a crash, even when the underlying operation succeeded.
+
+**Implications for developers:**
+
+- **Never destroy an open drawer with a content swap.** daisyUI's drawer close is a CSS transition (`translate .3s ease-out`). If the drawer's DOM node is removed mid-transition — for example by an HTMX `outerHTML` / `innerHTML` swap that replaces an ancestor containing the drawer — the transition is cut short and the drawer snaps shut. This is the single most common cause of an ungraceful close.
+- **Prefer morph swaps when a drawer lives inside the swap target.** If the drawer is rendered within the region being refreshed (e.g. an edit drawer inside a list that re-renders after a PUT), use htmx 4's `outerMorph` / `innerMorph` swap instead of `outerHTML` / `innerHTML`. Morphing merges the new content into the existing DOM and **preserves the drawer element**, allowing its slide-out transition to complete. Reserve `outerHTML` / `innerHTML` for cases where the drawer is a sibling of the swap target and will survive the swap untouched.
+- **Close on success, not on every request.** Uncheck the drawer toggle only when the response indicates success (htmx 4: `event.detail.ctx.response.status < 400` via an `hx-on::after:request` handler). A failed submit should leave the drawer open so the user can correct their input.
+- **Mind the event timing.** htmx fires `htmx:after:request` *before* the swap runs. Unchecking the toggle in that handler starts the slide-out, and a morph swap then preserves the element so the animation finishes. With a destructive swap the element is gone before the transition can play.
+- **htmx 4 event spelling.** This app runs htmx 4.0.2, which renamed its events (`htmx:afterRequest` → `htmx:after:request`) and detail shape (`{ xhr, successful }` → `{ ctx }`). Bind drawer close handlers with the `hx-on::after:request` shorthand and read success from `event.detail.ctx.response.status`. The older `hx-on:after-request` / `event.detail.successful` spellings are dead and will silently never fire.
 
 ## Notes
 
