@@ -32,10 +32,10 @@ export const AccountItem: FC<{ item: Account; query?: string }> = ({
                     </div>
                     <div>
                         <div class="label">Address:</div>
-                        <div>{item.addressLine1}</div>
-                        <div>{item.addressLine2}</div>
+                        <div>{item.addressLine1 || '-'}</div>
+                        <div>{item.addressLine2 || '-'}</div>
                         <div class="label">Phone:</div>
-                        <div>{item.phone}</div>
+                        <div>{item.phone || '-'}</div>
                     </div>
                 </div>
                 <div class="actions flex gap-3 *:flex *:min-h-11 *:min-w-11 *:items-center *:justify-center">
