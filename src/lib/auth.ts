@@ -11,8 +11,8 @@ const JWT_ALG = 'HS256' as const;
 /**
  * Verify a user's credentials against the database.
  *
- * In strict mode (`AUTH_STRICT=true`), the password is compared using bcrypt.
- * In dev mode, passwords are compared as plain text.
+ * Passwords are always compared using bcrypt, regardless of AUTH_STRICT.
+ * AUTH_STRICT controls JWT expiry and cookie security, not password handling.
  */
 export const login = async (
     username: string,
@@ -27,13 +27,9 @@ export const login = async (
     const found = result[0] as unknown as User | undefined;
     if (!found) return null;
 
-    if (AUTH_STRICT) {
-        const bcrypt = await import('bcrypt');
-        const valid = await bcrypt.compare(password, found.password);
-        return valid ? found : null;
-    }
-
-    return password === found.password ? found : null;
+    const bcrypt = await import('bcrypt');
+    const valid = await bcrypt.compare(password, found.password);
+    return valid ? found : null;
 };
 
 /**
