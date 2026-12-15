@@ -64,8 +64,10 @@ async function seed() {
     console.log(`Found ${orders.length} orders in seed data.`)
     console.log(`Found ${orderItems.length} order items in seed data.`)
 
-    // Truncate both tables in a single statement (required due to FK between them)
-    await db.execute(sql`TRUNCATE TABLE "order_item", "order"`)
+    // Truncate all referencing tables first, then order tables.
+    // bad_order refs order; bad_order_item refs bad_order + product;
+    // order_item refs order + product. All must be in the same TRUNCATE.
+    await db.execute(sql`TRUNCATE TABLE "bad_order_item", "bad_order", "order_item", "order"`)
     console.log('Truncated order_item and order tables.')
 
     // Map order records
