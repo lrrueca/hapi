@@ -136,27 +136,7 @@ document.addEventListener('alpine:init', () => {
         },
 
         async getImage(filename) {
-            // const container = document.querySelector('#camera-view');
-            // const capturedCanvas = await html2canvas(container);
-            // const dataURL = capturedCanvas.toDataURL('image/png');
-
-            // if (!dataURL || dataURL === 'data:,') {
-            //     throw new Error('Failed to capture image with overlay.');
-            // }
-
-            // const blob = await (await fetch(dataURL)).blob();
-            // const url = URL.createObjectURL(blob);
-
-            // const link = document.createElement('a');
-            // link.href = url;
-            // link.download = filename;
-
-            // document.body.appendChild(link);
-            // link.click();
-            // document.body.removeChild(link);
-
             const video = document.querySelector('#camera-view video');
-
             const canvas = new Canvas(video);
 
             await canvas.draw(
