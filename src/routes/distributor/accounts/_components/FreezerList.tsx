@@ -8,17 +8,22 @@ const FreezerItem: FC<{ item: Freezer }> = ({ item }) => {
             <div class="flex flex-col gap-4 *:leading-8 *:text-balance md:flex-row [&_.label]:w-full [&_.label]:border-t [&_.label]:border-gray-200 [&_.label]:text-xs [&_.label]:text-gray-500 md:[&_.label]:text-sm [&_.value]:font-semibold [&_.value]:break-all [&_.value]:text-gray-400">
                 <div class="basis-1/2">
                     <div class="label border-none">Id:</div>
-                    <div class="value">{item.id}</div>
+                    <div class="value">{item.id || '-'}</div>
                     <div class="label">Model:</div>
-                    <div class="text-xl leading-8 font-semibold text-gray-500 lg:text-2xl">{`${_.startCase(item.brand)} - ${_.startCase(item.model)}`}</div>
+                    <div class="text-xl leading-8 font-semibold text-gray-500 lg:text-2xl">
+                        {`${_.startCase(item.brand)} - ${_.startCase(item.model)}` ||
+                            '-'}
+                    </div>
                 </div>
                 <div class="basis-1/2">
                     <div class="label md:border-none">Barcode:</div>
-                    <div class="value">{item.barcode}</div>
+                    <div class="value">{item.barcode || '-'}</div>
                     <div class="label">Capacity:</div>
-                    <div class="value">{`${item.capacity ?? ''}${item.unit ?? ''}`}</div>
+                    <div class="value">
+                        {`${item.capacity ?? ''}${item.unit ?? ''}` || '-'}
+                    </div>
                     <div class="label">Year Model:</div>
-                    <div class="value">{item.yearModel}</div>
+                    <div class="value">{item.yearModel || '-'}</div>
                 </div>
             </div>
             {/* action-row */}
