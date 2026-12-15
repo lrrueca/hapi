@@ -44,7 +44,9 @@ export const AccountAddHapistoreForm: FC<{ parentId: string }> = ({
                         hx-post={`/distributor/accounts/${parentId}/hapistore`}
                         hx-target="#account-list"
                         hx-swap="outerHTML"
-                        hx-on:after-request="if (event.detail.successful) document.getElementById('drawer-add-hapistore-form').checked = false;"
+                        {...{
+                            'hx-on::after:request': `if (event?.detail?.ctx?.response?.status < 400) document.getElementById('drawer-add-hapistore-form').checked = false;`,
+                        }}
                     >
                         <fieldset class="fieldset bg-base-200 border-base-300 rounded-box mt-10 w-full border p-4">
                             <legend class="fieldset-legend">
