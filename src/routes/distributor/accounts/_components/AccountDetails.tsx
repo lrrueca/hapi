@@ -30,7 +30,7 @@ export const AccountDetails: FC<{ item: Account }> = ({ item }) => {
                     <div class="basis-1/2">
                         {/* daisyUI's .label sets white-space:nowrap, which would
                             keep the 26-char id from ever wrapping at 320px. */}
-                        <div class="label flex-wrap border-none [&>*]:min-w-0 [&>*]:break-all">
+                        <div class="label flex-wrap border-none *:min-w-0 *:break-all">
                             <span>{`Id: ${item.id}`}</span>
                             <span
                                 class="tooltip tooltip-top tooltip-start ml-2 flex min-h-11 min-w-11 shrink-0 items-center justify-center"
@@ -59,7 +59,7 @@ export const AccountDetails: FC<{ item: Account }> = ({ item }) => {
                     </div>
                 </div>
                 {/* actions */}
-                <div class="flex justify-end gap-3 border-t border-gray-200 py-3 *:flex *:min-h-11 *:min-w-11 *:items-center *:justify-center">
+                <div class="flex gap-3 border-t border-gray-200 py-3 *:flex *:min-h-11 *:min-w-11 *:items-center *:justify-center">
                     {item.type === 'dealer' && (
                         <label
                             for="drawer-add-hapistore-form"
