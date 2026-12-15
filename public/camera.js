@@ -1,5 +1,4 @@
-const APP_NAME = 'Hapi';
-const CABCON_CODE = 'CABCONJAN2020';
+import Canvas from './canvas.js';
 
 document.addEventListener('alpine:init', () => {
     Alpine.store('camera', {
@@ -8,7 +7,6 @@ document.addEventListener('alpine:init', () => {
         context: null,
 
         store: '',
-        datetime: 'Test',
 
         lastTime: null,
         interval: 1000,
@@ -46,20 +44,6 @@ document.addEventListener('alpine:init', () => {
 
                 requestAnimationFrame(scan);
             }
-
-            let now = new Date();
-            let formattedTime = now.toLocaleTimeString();
-            let formattedDate = now.toLocaleDateString();
-
-            this.datetime = `${formattedDate} ${formattedTime}`;
-
-            setInterval(() => {
-                now = new Date();
-                formattedTime = now.toLocaleTimeString();
-                formattedDate = now.toLocaleDateString();
-
-                this.datetime = `${formattedDate} ${formattedTime}`;
-            }, 1000);
         },
 
         async scan(timestamp) {
@@ -152,24 +136,36 @@ document.addEventListener('alpine:init', () => {
         },
 
         async getImage(filename) {
-            const container = document.querySelector('#camera-view');
-            const capturedCanvas = await html2canvas(container);
-            const dataURL = capturedCanvas.toDataURL('image/png');
+            // const container = document.querySelector('#camera-view');
+            // const capturedCanvas = await html2canvas(container);
+            // const dataURL = capturedCanvas.toDataURL('image/png');
 
-            if (!dataURL || dataURL === 'data:,') {
-                throw new Error('Failed to capture image with overlay.');
-            }
+            // if (!dataURL || dataURL === 'data:,') {
+            //     throw new Error('Failed to capture image with overlay.');
+            // }
 
-            const blob = await (await fetch(dataURL)).blob();
-            const url = URL.createObjectURL(blob);
+            // const blob = await (await fetch(dataURL)).blob();
+            // const url = URL.createObjectURL(blob);
 
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = filename;
+            // const link = document.createElement('a');
+            // link.href = url;
+            // link.download = filename;
 
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            // document.body.appendChild(link);
+            // link.click();
+            // document.body.removeChild(link);
+
+            const video = document.querySelector('#camera-view video');
+
+            const canvas = new Canvas(video);
+
+            await canvas.draw(
+                this.scanResult,
+                this.store,
+                new Date(this.datetime),
+            );
+
+            await canvas.getImage(filename);
         },
     });
 });

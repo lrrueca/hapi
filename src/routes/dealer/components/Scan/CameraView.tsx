@@ -62,20 +62,14 @@ const BottomBar = () => {
         <div
             class={cx(
                 frosted,
-                'absolute bottom-0 flex w-full justify-between gap-2 px-4 py-2 text-xs text-white',
+                'absolute bottom-0 flex min-h-8.5 w-full flex-row-reverse items-end justify-between gap-2 px-4 py-2 text-xs text-white',
             )}
         >
-            <div class="flex flex-col">
-                <div
-                    x-text="$store.camera.scanResult"
-                    x-show="$store.camera.scanResult"
-                ></div>
-                <div
-                    x-text="$store.camera.store"
-                    x-show="$store.camera.store"
-                ></div>
-            </div>
-            <div x-text="$store.camera.datetime"></div>
+            <div x-text="$store.camera.store"></div>
+            <div
+                x-text="$store.camera.scanResult"
+                x-show="$store.camera.scanResult"
+            ></div>
         </div>
     );
 };
