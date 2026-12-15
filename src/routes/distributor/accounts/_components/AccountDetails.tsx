@@ -44,10 +44,10 @@ export const AccountDetails: FC<{ item: Account }> = ({ item }) => {
                     </div>
                     <div class="basis-1/2 border-t border-gray-200 md:border-none">
                         <div class="label border-none">Address:</div>
-                        <div class="value">{item.addressLine1}</div>
-                        <div class="value">{item.addressLine2}</div>
+                        <div class="value">{item.addressLine1 || '-'}</div>
+                        <div class="value">{item.addressLine2 || '-'}</div>
                         <div class="label">Phone:</div>
-                        <div class="value">{item.phone}</div>
+                        <div class="value">{item.phone || '-'}</div>
                         <div class="label">ISR Code:</div>
                         <div class="value break-all">{item.isrCode || '-'}</div>
                         <div class="label">SAP Code:</div>
