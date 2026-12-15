@@ -1,5 +1,5 @@
 import { Icon } from '@components/Icon';
-import type { Event, FC } from 'hono/jsx';
+import type { FC } from 'hono/jsx';
 import _ from 'lodash';
 
 /**
@@ -31,6 +31,8 @@ export const AccountEditItem: FC<{
     const formProps: Record<string, string | undefined> = {
         method: 'put',
         'hx-put': `/distributor/accounts/${item.id}${query}`,
+        // Close the drawer after a successful submit, in both variants.
+        'hx-on::after:request': `if (event?.detail?.ctx?.response?.status < 400) document.getElementById(${JSON.stringify(drawerId)}).checked = false;`,
     };
     if (isDetails) {
         // Detail-page variant. htmx falls back to the source element itself as the
@@ -38,12 +40,14 @@ export const AccountEditItem: FC<{
         // explicitly.
         formProps['hx-target'] = `#account-details-${item.id}`;
         formProps['hx-swap'] = 'outerHTML';
-        formProps['hx-on:htmx:after-request'] =
-            `if (event.detail.successful) document.getElementById(${JSON.stringify(drawerId)}).checked = false;`;
     } else {
-        // List variant: swap the refreshed list into #account-list.
+        // List variant: morph the refreshed list into #account-list rather than
+        // replacing it. The edit drawer lives inside the list, so an outerHTML
+        // swap would destroy the open drawer mid-close-transition and snap it
+        // shut. Morphing merges the new rows into the existing DOM, preserving
+        // the drawer element so its daisyUI slide-out transition can finish.
         formProps['hx-target'] = '#account-list';
-        formProps['hx-swap'] = 'outerHTML';
+        formProps['hx-swap'] = 'outerMorph';
     }
 
     return (
@@ -68,11 +72,6 @@ export const AccountEditItem: FC<{
                                 value="details"
                             />
                         )}
-                        <input
-                            type="hidden"
-                            name="isActive"
-                            value={item.isActive ? 'true' : 'false'}
-                        />
                         <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
                             <legend class="fieldset-legend text-gray-500">
                                 Edit Account Details
@@ -161,23 +160,16 @@ export const AccountEditItem: FC<{
                                 value={item.isrCode ?? ''}
                             />
 
+                            {/* isActive is submitted as a checkbox field: when checked the
+                                browser sends 'on', otherwise it is omitted entirely. The
+                                PUT handler treats both as the boolean flag. */}
                             <label class="label mt-2 cursor-pointer">
                                 <input
                                     type="checkbox"
+                                    name="isActive"
+                                    value="true"
                                     class="checkbox"
                                     checked={item.isActive}
-                                    onchange={(e: Event) => {
-                                        const target =
-                                            e.target as HTMLInputElement;
-                                        const form = target.closest('form');
-                                        const hidden = form?.querySelector(
-                                            'input[name="isActive"]',
-                                        ) as HTMLInputElement | null;
-                                        if (hidden)
-                                            hidden.value = target.checked
-                                                ? 'true'
-                                                : 'false';
-                                    }}
                                 />
                                 <span class="label-text text-sm text-gray-500">
                                     Is Active
