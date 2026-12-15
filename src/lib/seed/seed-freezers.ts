@@ -85,8 +85,10 @@ async function seed() {
 
     console.log(`Deduplicated to ${variationRows.length} unique variations.`)
 
-    // Truncate both tables in a single statement (required when FK constraints exist)
-    await db.execute(sql`TRUNCATE TABLE "freezer", "freezer_variation"`)
+    // Truncate referencing tables first, then freezer tables.
+    // cabcon_item and deployment_item have FKs to freezer, so they must be
+    // truncated in the same statement (or before) to satisfy FK constraints.
+    await db.execute(sql`TRUNCATE TABLE "cabcon_item", "deployment_item", "freezer", "freezer_variation"`)
     console.log('Truncated freezer and freezer_variation tables.')
 
     // Insert variations first (freezer has FK to freezer_variation)
