@@ -5,7 +5,7 @@ import _ from 'lodash';
 const FreezerItem: FC<{ item: Freezer }> = ({ item }) => {
     return (
         <li class="rounded border border-gray-400 p-4 pb-0">
-            <div class="*:text-balance* flex flex-col gap-4 *:leading-8 md:flex-row [&_.label]:w-full [&_.label]:border-t [&_.label]:border-gray-200 [&_.label]:text-xs [&_.label]:text-gray-500 md:[&_.label]:text-sm [&_.value]:font-semibold [&_.value]:text-gray-400">
+            <div class="*:text-balance flex flex-col gap-4 *:leading-8 md:flex-row [&_.label]:w-full [&_.label]:border-t [&_.label]:border-gray-200 [&_.label]:text-xs [&_.label]:text-gray-500 md:[&_.label]:text-sm [&_.value]:font-semibold [&_.value]:text-gray-400 [&_.value]:break-all">
                 <div class="basis-1/2">
                     <div class="label border-none">Id:</div>
                     <div class="value">{item.id}</div>
@@ -16,7 +16,7 @@ const FreezerItem: FC<{ item: Freezer }> = ({ item }) => {
                     <div class="label md:border-none">Barcode:</div>
                     <div class="value">{item.barcode}</div>
                     <div class="label">Capacity:</div>
-                    <div class="value">{`${item.capacity}${item.unit}`}</div>
+                    <div class="value">{`${item.capacity ?? ''}${item.unit ?? ''}`}</div>
                     <div class="label">Year Model:</div>
                     <div class="value">{item.yearModel}</div>
                 </div>
