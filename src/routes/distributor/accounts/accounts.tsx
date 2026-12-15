@@ -166,7 +166,9 @@ accountsRouter.put('/:id', async (c) => {
         phone: field('phone'),
         isrCode: field('isrCode') || null,
         sapCode: field('sapCode') || null,
-        isActive: field('isActive') === 'true',
+        // The edit form submits `isActive` as a checkbox: checked sends 'on',
+        // unchecked omits the field entirely.
+        isActive: field('isActive') === 'on' || field('isActive') === 'true',
     });
 
     // Editing from the manage page: swap the refreshed details panel in place.
