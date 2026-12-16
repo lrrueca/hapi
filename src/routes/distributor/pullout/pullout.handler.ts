@@ -1,4 +1,5 @@
 import seed from '@lib/seed/index.flat.json' with { type: 'json' };
+import freezerSeed from '@lib/seed/freezer.flat.json' with { type: 'json' };
 import deployments from '@lib/seed/deployments.json' with { type: 'json' };
 
 export type PulloutWithAccounts = {
@@ -8,14 +9,17 @@ export type PulloutWithAccounts = {
     freezers: Freezer[];
 };
 
+// SAFETY: JSON seed data shape matches Account type (validated by seed scripts)
 const seedAccounts = seed.accounts as unknown as Account[];
 const accountsById = new Map(
     seedAccounts.map((account) => [account.id, account]),
 );
-const seedFreezers = seed.freezers as unknown as Freezer[];
+// SAFETY: JSON seed data shape matches Freezer type (validated by seed scripts)
+const seedFreezers = freezerSeed.freezers as unknown as Freezer[];
 const freezersById = new Map(
     seedFreezers.map((freezer) => [freezer.id, freezer]),
 );
+// SAFETY: JSON seed data shape matches Deployment type (validated by seed scripts)
 const seedDeployments = deployments as unknown as Deployment[];
 
 /**
@@ -65,7 +69,7 @@ export const getAccountById = async (
 /**
  * Look up a single freezer by id from the flattened seed data.
  *
- * Freezers live under `seed.freezers`; any id that has no matching unit
+ * Freezers live under `freezerSeed.freezers`; any id that has no matching unit
  * yields `undefined`.
  */
 export const getFreezerById = async (
