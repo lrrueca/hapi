@@ -76,7 +76,22 @@ export const AccountDetails: FC<{ item: Account }> = ({ item }) => {
                     >
                         <Icon icon="ph:note-pencil" />
                     </label>
-                    <button class="tooltip" data-tip="Delete Account">
+                    {/* Deleting from the manage page: send `variant=details` so
+                        the handler redirects back to the list rather than
+                        swapping into a `#account-list` that this page does not
+                        render. The swap target is set to the delete button
+                        itself, which is harmless — the redirect replaces the
+                        document. */}
+                    <button
+                        type="button"
+                        hx-delete={`/distributor/accounts/${item.id}`}
+                        hx-confirm={`Delete account "${item.name}"?`}
+                        hx-vals={JSON.stringify({ variant: 'details' })}
+                        hx-target="closest li"
+                        hx-swap="outerHTML"
+                        class="tooltip"
+                        data-tip="Delete Account"
+                    >
                         <Icon icon="ph:eraser" />
                     </button>
                 </div>
