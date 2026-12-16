@@ -1,6 +1,18 @@
 import { Icon } from '@components/Icon';
-import { accountType } from '@lib/config/account.config';
 import type { FC } from 'hono/jsx';
+
+/**
+ * Account types a distributor may create from this form, as `[value, label]`.
+ *
+ * Kept in step with `CREATABLE_ACCOUNT_TYPES` in the handler: `distributor` is
+ * omitted (it would be a privilege escalation), and `hapistore` is omitted
+ * because a hapistore's parent is a dealer, so it is created from a dealer's
+ * manage page rather than here.
+ */
+const CREATABLE_TYPES: [string, string][] = [
+    ['dealer', 'Dealer'],
+    ['direct-store', 'Direct Store'],
+];
 
 /**
  * Add-account drawer.
@@ -49,11 +61,11 @@ export const AccountAddForm: FC = () => {
                         <fieldset class="fieldset bg-base-200 border-base-300 rounded-box mt-10 w-full border p-4">
                             <legend class="fieldset-legend">Add Account</legend>
 
-                            <label for="account-type" class="label">
+                            <label for="add-account-type" class="label">
                                 Account Type
                             </label>
                             <select
-                                id="account-type"
+                                id="add-account-type"
                                 name="type"
                                 class="select"
                                 required
@@ -61,86 +73,93 @@ export const AccountAddForm: FC = () => {
                                 <option disabled selected value="">
                                     Select Account Type
                                 </option>
-                                {accountType.map((at, idx) =>
-                                    Object.entries(at).map(([key, value]) => (
-                                        <option
-                                            key={`${idx}-${key}`}
-                                            value={key}
-                                        >
-                                            {value}
-                                        </option>
-                                    )),
-                                )}
+                                {/* Only the distributor's child tiers are
+                                    creatable here. `distributor` is omitted so
+                                    the form cannot offer it, and the handler
+                                    rejects it server-side regardless. `hapistore`
+                                    is excluded too: its parent is a dealer, so
+                                    it is created from a dealer's manage page. */}
+                                {CREATABLE_TYPES.map(([value, label]) => (
+                                    <option key={value} value={value}>
+                                        {label}
+                                    </option>
+                                ))}
                             </select>
 
-                            <label for="account-name" class="label">
+                            <label for="add-account-name" class="label">
                                 Account Name
                             </label>
                             <input
-                                id="account-name"
+                                id="add-account-name"
                                 name="name"
                                 type="text"
                                 class="input"
                                 placeholder="Name"
+                                maxlength={255}
                                 required
                             />
 
-                            <label for="address-line-1" class="label">
+                            <label for="add-addressLine1" class="label">
                                 Address Line 1
                             </label>
                             <input
-                                id="address-line-1"
+                                id="add-addressLine1"
                                 name="addressLine1"
                                 type="text"
                                 class="input"
                                 placeholder="Address Line 1"
+                                maxlength={255}
                                 required
                             />
 
-                            <label for="address-line-2" class="label">
+                            <label for="add-addressLine2" class="label">
                                 Address Line 2
                             </label>
                             <input
-                                id="address-line-2"
+                                id="add-addressLine2"
                                 name="addressLine2"
                                 type="text"
                                 class="input"
                                 placeholder="Town, City, Province, Region"
+                                maxlength={255}
                                 required
                             />
 
-                            <label for="phone-no" class="label">
+                            <label for="add-phone" class="label">
                                 Phone No.
                             </label>
                             <input
-                                id="phone-no"
+                                id="add-phone"
                                 name="phone"
                                 type="tel"
                                 class="input"
                                 placeholder="Phone no."
+                                maxlength={32}
                                 required
                             />
 
-                            <label for="sap-code" class="label">
+                            <label for="add-sapCode" class="label">
                                 SAP Code
                             </label>
                             <input
-                                id="sap-code"
+                                id="add-sapCode"
                                 name="sapCode"
                                 type="text"
                                 class="input"
                                 placeholder="SAP Code"
+                                maxlength={26}
                             />
 
-                            <label for="isr-code" class="label">
+                            <label for="add-isrCode" class="label">
                                 ISR Code
                             </label>
                             <input
-                                id="isr-code"
+                                id="add-isrCode"
                                 name="isrCode"
                                 type="text"
                                 class="input"
                                 placeholder="ISR Code"
+                                maxlength={26}
                             />
 
                             <button type="submit" class="btn btn-neutral mt-4">
