@@ -1,10 +1,14 @@
 import seed from '@lib/seed/index.flat.json' with { type: 'json' };
+import freezerSeed from '@lib/seed/freezer.flat.json' with { type: 'json' };
 
 type AccountDetail = { account: Account; users: User[]; freezers: Freezer[] };
 
+// SAFETY: JSON seed data shape matches Account type (validated by seed scripts)
 const accounts = seed.accounts as unknown as Account[];
+// SAFETY: JSON seed data shape matches User type with accountId (validated by seed scripts)
 const seedUsers = seed.users as unknown as (User & { accountId: string })[];
-const freezers = seed.freezers as unknown as Freezer[];
+// SAFETY: JSON seed data shape matches Freezer type (validated by seed scripts)
+const freezers = freezerSeed.freezers as unknown as Freezer[];
 
 /**
  * List all hapistore accounts under the dealer hierarchy.
