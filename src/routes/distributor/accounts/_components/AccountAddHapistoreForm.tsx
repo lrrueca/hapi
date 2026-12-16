@@ -62,6 +62,7 @@ export const AccountAddHapistoreForm: FC<{ parentId: string }> = ({
                                 type="text"
                                 class="input"
                                 placeholder="Name"
+                                maxlength={255}
                                 required
                             />
 
@@ -74,6 +75,7 @@ export const AccountAddHapistoreForm: FC<{ parentId: string }> = ({
                                 type="text"
                                 class="input"
                                 placeholder="Address Line 1"
+                                maxlength={255}
                                 required
                             />
 
@@ -86,6 +88,7 @@ export const AccountAddHapistoreForm: FC<{ parentId: string }> = ({
                                 type="text"
                                 class="input"
                                 placeholder="Town, City, Province, Region"
+                                maxlength={255}
                                 required
                             />
 
@@ -98,6 +101,7 @@ export const AccountAddHapistoreForm: FC<{ parentId: string }> = ({
                                 type="tel"
                                 class="input"
                                 placeholder="Phone no."
+                                maxlength={32}
                                 required
                             />
 
@@ -110,6 +114,7 @@ export const AccountAddHapistoreForm: FC<{ parentId: string }> = ({
                                 type="text"
                                 class="input"
                                 placeholder="SAP Code"
+                                maxlength={26}
                             />
 
                             <label for="hapistore-isr-code" class="label">
@@ -121,6 +126,7 @@ export const AccountAddHapistoreForm: FC<{ parentId: string }> = ({
                                 type="text"
                                 class="input"
                                 placeholder="ISR Code"
+                                maxlength={26}
                             />
 
                             <button type="submit" class="btn btn-neutral mt-4">
