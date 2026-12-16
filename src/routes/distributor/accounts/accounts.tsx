@@ -12,6 +12,8 @@ import {
 } from './_components/index';
 
 import {
+    NotFoundError,
+    ValidationError,
     createAccount,
     createHapistore,
     deleteAccount,
@@ -28,6 +30,26 @@ import {
 } from './_helpers';
 
 const accountsRouter = new Hono();
+
+/**
+ * Map a handler error onto an HTTP response.
+ *
+ * - `ValidationError` → **400** with the per-field messages, so the form can
+ *   show what to correct instead of the user staring at a generic failure.
+ * - `NotFoundError` → **404**, which also covers "exists, but not in your
+ *   branch" (we do not confirm another branch's accounts exist).
+ *
+ * Anything else is left to bubble up as a 500.
+ */
+const handleError = (c: Context, err: unknown): Response | undefined => {
+    if (err instanceof ValidationError) {
+        return c.json({ error: err.message, fields: err.fields }, 400);
+    }
+    if (err instanceof NotFoundError) {
+        return c.json({ error: err.message }, 404);
+    }
+    return undefined;
+};
 
 /**
  * Render the account list + pagination fragment for HTMX swaps.
@@ -94,15 +116,21 @@ accountsRouter.post('/', async (c) => {
     const filters = parseListQuery(c.req.query());
     const { field } = await parseFields(c);
 
-    await createAccount(distributorAccountId, {
-        type: field('type'),
-        name: field('name'),
-        addressLine1: field('addressLine1'),
-        addressLine2: field('addressLine2'),
-        phone: field('phone'),
-        isrCode: field('isrCode') || null,
-        sapCode: field('sapCode') || null,
-    });
+    try {
+        await createAccount(distributorAccountId, {
+            type: field('type'),
+            name: field('name'),
+            addressLine1: field('addressLine1'),
+            addressLine2: field('addressLine2'),
+            phone: field('phone'),
+            isrCode: field('isrCode') || null,
+            sapCode: field('sapCode') || null,
+        });
+    } catch (err) {
+        const response = handleError(c, err);
+        if (response) return response;
+        throw err;
+    }
 
     return renderAccountList(c, distributorAccountId, filters);
 });
@@ -120,14 +148,20 @@ accountsRouter.post('/:parentId/hapistore', async (c) => {
     const parentId = c.req.param('parentId');
     const { field } = await parseFields(c);
 
-    await createHapistore(distributorAccountId, parentId, {
-        name: field('name'),
-        addressLine1: field('addressLine1'),
-        addressLine2: field('addressLine2'),
-        phone: field('phone'),
-        isrCode: field('isrCode') || null,
-        sapCode: field('sapCode') || null,
-    });
+    try {
+        await createHapistore(distributorAccountId, parentId, {
+            name: field('name'),
+            addressLine1: field('addressLine1'),
+            addressLine2: field('addressLine2'),
+            phone: field('phone'),
+            isrCode: field('isrCode') || null,
+            sapCode: field('sapCode') || null,
+        });
+    } catch (err) {
+        const response = handleError(c, err);
+        if (response) return response;
+        throw err;
+    }
 
     // Redirect back to the manage page so the user sees the updated context.
     return c.redirect(`/distributor/accounts/${parentId}/manage`);
@@ -159,20 +193,34 @@ accountsRouter.put('/:id', async (c) => {
     const id = c.req.param('id');
     const { field } = await parseFields(c);
 
-    const updated = await updateAccount(id, {
-        name: field('name'),
-        addressLine1: field('addressLine1'),
-        addressLine2: field('addressLine2'),
-        phone: field('phone'),
-        isrCode: field('isrCode') || null,
-        sapCode: field('sapCode') || null,
-        // The edit form submits `isActive` as a checkbox: checked sends 'on',
-        // unchecked omits the field entirely.
-        isActive: field('isActive') === 'on' || field('isActive') === 'true',
-    });
+    let updated;
+    try {
+        updated = await updateAccount(distributorAccountId, id, {
+            name: field('name'),
+            addressLine1: field('addressLine1'),
+            addressLine2: field('addressLine2'),
+            phone: field('phone'),
+            isrCode: field('isrCode') || null,
+            sapCode: field('sapCode') || null,
+            // The edit form submits `isActive` as a checkbox: checked sends 'on',
+            // unchecked omits the field entirely.
+            isActive:
+                field('isActive') === 'on' || field('isActive') === 'true',
+        });
+    } catch (err) {
+        const response = handleError(c, err);
+        if (response) return response;
+        throw err;
+    }
+
+    // The target was not in this branch (or is already deleted). The handler
+    // matched no row, so there is nothing to swap back in.
+    if (!updated) {
+        return c.json({ error: `Account not found: ${id}` }, 404);
+    }
 
     // Editing from the manage page: swap the refreshed details panel in place.
-    if (field('variant') === 'details' && updated) {
+    if (field('variant') === 'details') {
         return renderAccountDetails(c, updated);
     }
 
@@ -184,20 +232,44 @@ accountsRouter.put('/:id', async (c) => {
  *
  * Invoked via HTMX (`hx-delete`) from the account item's delete action. The
  * response is the refreshed account list, so the removed item disappears.
+ *
+ * From the manage page the caller sends `variant=details`; there is no list on
+ * that page, so the response navigates back to the list instead of swapping an
+ * empty fragment into a `#account-list` that does not exist.
  */
 accountsRouter.delete('/:id', async (c) => {
     const distributorAccountId = c.get('accountId');
     const filters = parseListQuery(c.req.query());
     const id = c.req.param('id');
+    const { field } = await parseFields(c);
 
-    await deleteAccount(id);
+    const deleted = await deleteAccount(distributorAccountId, id);
+    if (!deleted) {
+        return c.json({ error: `Account not found: ${id}` }, 404);
+    }
+
+    // Coming from the manage page: there is no list to refresh, so leave the
+    // page and return to the list where the row is gone.
+    if (field('variant') === 'details') {
+        return c.redirect('/distributor/accounts');
+    }
 
     return renderAccountList(c, distributorAccountId, filters);
 });
 
 accountsRouter.get('/:id/manage', async (c) => {
+    const distributorAccountId = c.get('accountId');
     const id = c.req.param('id');
-    const data = await getAccountData(id);
+
+    let data;
+    try {
+        data = await getAccountData(distributorAccountId, id);
+    } catch (err) {
+        const response = handleError(c, err);
+        if (response) return response;
+        throw err;
+    }
+
     return c.render(
         <>
             <DashboardHeader

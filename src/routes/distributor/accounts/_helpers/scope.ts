@@ -68,6 +68,33 @@ export const buildScopeConditions = (
     )!;
 
 /**
+ * Build the WHERE clause that restricts a query to **one** account that must
+ * belong to the given distributor's branch.
+ *
+ * This is the single-row counterpart to `buildScopeConditions`, for the
+ * `:id` routes (`GET/PUT/DELETE /:id` and the manage page). It exists because
+ * filtering on `id` alone lets any authenticated distributor read, edit, or
+ * delete an account in *any* branch by guessing a ULID — an IDOR.
+ *
+ * Note the scope is `distributorId`, not `parentId`: a hapistore's parent is
+ * its dealer, so scoping on `parentId` would hide legitimate branch members.
+ * Unlike the list scope this does **not** exclude `type = 'distributor'`,
+ * because the target of a `:id` route may legitimately be the session account
+ * itself (a distributor managing its own record).
+ *
+ * Soft-deleted rows are excluded so a deleted account cannot be read or edited.
+ */
+export const buildScopedAccountCondition = (
+    distributorAccountId: string,
+    accountId: string,
+): SQL<unknown> =>
+    and(
+        eq(account.id, accountId),
+        eq(account.distributorId, distributorAccountId),
+        isNull(account.deletedAt),
+    )!;
+
+/**
  * Build the WHERE clause for the list filters: free-text search (name, address
  * lines, phone), account type (multi-select), and the active flag.
  *
@@ -114,13 +141,22 @@ export const buildFilterConditions = (
 /**
  * Resolve a sort column + direction into an `ORDER BY` fragment. Falls back to
  * `createdAt desc` when the column is missing or unrecognized.
+ *
+ * The direction applies to every sortable column, including `name`; it used to
+ * be applied only to the `createdAt` / `updatedAt` fallbacks, so choosing
+ * "Name" silently pinned the list to ascending.
  */
 export const buildOrderBy = (filters: AccountListQuery) => {
+    const SORT_COLUMNS = {
+        name: account.name,
+        updatedAt: account.updatedAt,
+        createdAt: account.createdAt,
+    } as const;
+
     const column =
-        filters.sort === 'name'
-            ? account.name
-            : filters.sort === 'updatedAt'
-              ? account.updatedAt
-              : account.createdAt;
+        filters.sort && filters.sort in SORT_COLUMNS
+            ? SORT_COLUMNS[filters.sort]
+            : SORT_COLUMNS.createdAt;
+
     return filters.direction === 'asc' ? asc(column) : desc(column);
 };

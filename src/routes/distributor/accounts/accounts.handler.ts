@@ -1,4 +1,4 @@
-import { and, count, eq, isNull } from 'drizzle-orm';
+import { and, count, eq, isNull, sql } from 'drizzle-orm';
 
 import db from '@lib/db';
 import ulid from '@lib/ulid';
@@ -7,6 +7,7 @@ import {
     buildFilterConditions,
     buildOrderBy,
     buildScopeConditions,
+    buildScopedAccountCondition,
     type AccountListQuery,
 } from './_helpers/scope';
 
@@ -16,6 +17,125 @@ export type { AccountListQuery, SortDirection } from './_helpers/scope';
 export { FILTERABLE_ACCOUNT_TYPES } from './_helpers/scope';
 
 type AccountDetail = { account: Account; users: User[]; freezers: Freezer[] };
+
+/**
+ * Account types a distributor may create through `POST /accounts`.
+ *
+ * `distributor` is deliberately excluded: the `type` column is a Postgres enum
+ * that *includes* it, so without this whitelist a distributor could mint a new
+ * distributor account stamped to itself — a privilege escalation. `hapistore` is
+ * excluded because a hapistore's parent is a dealer, which this path cannot
+ * supply; it has its own route that forces the type.
+ */
+export const CREATABLE_ACCOUNT_TYPES = ['dealer', 'direct-store'] as const;
+
+/** Maximum lengths, mirroring the varchar limits in the Drizzle schema. */
+const FIELD_LIMITS = {
+    name: 255,
+    addressLine1: 255,
+    addressLine2: 255,
+    phone: 32,
+    isrCode: 26,
+    sapCode: 26,
+} as const;
+
+/**
+ * Raised when user input fails validation.
+ *
+ * Distinct from a database error so the route can answer **400** with the field
+ * messages instead of leaking a raw Postgres failure as an unhandled 500.
+ */
+export class ValidationError extends Error {
+    readonly fields: Record<string, string>;
+
+    constructor(fields: Record<string, string>) {
+        super('Account form validation failed');
+        this.name = 'ValidationError';
+        this.fields = fields;
+    }
+}
+
+/** Raised when a `:id` target is missing or outside the caller's branch. */
+export class NotFoundError extends Error {
+    constructor(message: string) {
+        super(message);
+        this.name = 'NotFoundError';
+    }
+}
+
+/** Cleaned payload shape returned by `validateAccountPayload`. */
+type CleanAccountFields = {
+    name: string;
+    addressLine1: string;
+    addressLine2: string;
+    phone: string;
+    isrCode: string | null;
+    sapCode: string | null;
+};
+
+/**
+ * Validate and normalise an account create/update payload.
+ *
+ * Trims every field, rejects empty required values, enforces the schema's
+ * column widths, and coerces blank optional codes to `null`. Length and
+ * emptiness checks live here — not in the database — because `''` satisfies
+ * `NOT NULL`, so the DB would happily store a zero-length name.
+ *
+ * Returns the cleaned fields (plus `type` when one was required and validated);
+ * throws `ValidationError` listing every problem at once so the form can show
+ * all of them in a single round trip.
+ */
+const validateAccountPayload = (
+    raw: CleanAccountFields,
+    opts: { requireType?: boolean; type?: string } = {},
+): CleanAccountFields & { type?: string } => {
+    const errors: Record<string, string> = {};
+    const trimmed = {
+        name: raw.name.trim(),
+        addressLine1: raw.addressLine1.trim(),
+        addressLine2: raw.addressLine2.trim(),
+        phone: raw.phone.trim(),
+        isrCode: raw.isrCode?.trim() || null,
+        sapCode: raw.sapCode?.trim() || null,
+    };
+
+    // Required fields must be non-empty after trimming.
+    for (const key of [
+        'name',
+        'addressLine1',
+        'addressLine2',
+        'phone',
+    ] as const) {
+        if (!trimmed[key]) errors[key] = `${key} is required`;
+    }
+
+    // Length limits, matching the varchar widths in the schema.
+    for (const [key, max] of Object.entries(FIELD_LIMITS) as [
+        keyof typeof FIELD_LIMITS,
+        number,
+    ][]) {
+        const value = trimmed[key];
+        if (value && value.length > max) {
+            errors[key] = `${key} must be ${max} characters or fewer`;
+        }
+    }
+
+    // The type must be one a distributor is allowed to create.
+    if (opts.requireType) {
+        const type = (opts.type ?? '').trim();
+        if (!(CREATABLE_ACCOUNT_TYPES as readonly string[]).includes(type)) {
+            errors.type = `type must be one of: ${CREATABLE_ACCOUNT_TYPES.join(', ')}`;
+        }
+    }
+
+    if (Object.keys(errors).length > 0) throw new ValidationError(errors);
+
+    // `type` is only present when the caller required it, so it is narrowed
+    // above by the whitelist check before we get here.
+    return opts.requireType
+        ? { ...trimmed, type: (opts.type ?? '').trim() }
+        : { ...trimmed };
+};
 
 /** Result of a paginated account-list query. */
 export type AccountListResult = {
@@ -65,6 +185,8 @@ export const getAllAccounts = async (
     const total = totalResult[0]?.value ?? 0;
 
     return {
+        // SAFETY: Drizzle returns the full `account` row shape selected above,
+        // which structurally matches the global `Account` alias.
         items: rows as unknown as Account[],
         total,
         page,
@@ -109,27 +231,92 @@ export type AccountUpdate = {
  * `distributorId` and `parentId` are both set automatically: `distributorId`
  * is the logged-in distributor, and `parentId` is the distributor itself. The
  * id is generated with the app's ULID helper.
+ *
+ * The submitted `type` is validated against `CREATABLE_ACCOUNT_TYPES` before
+ * insert, so a distributor cannot create a distributor (or anything else the
+ * enum allows but this route should not).
  */
+/**
+ * Raise `ValidationError` if the name is already taken.
+ *
+ * `account.name` carries a DB-level unique constraint, so a duplicate used to
+ * surface as an unhandled Postgres `23505` — a raw 500 with a stack trace. Checking
+ * up front turns that into a field-level 400 the form can display.
+ *
+ * Scope: duplicates are rejected **globally**, matching the unique constraint on
+ * `account.name`, which is not scoped to a branch. Soft-deleted rows still occupy
+ * the name at the DB level, so they count too — otherwise the insert would fail
+ * anyway with the same 500.
+ */
+const assertNameAvailable = async (name: string): Promise<void> => {
+    const clash = await db
+        .select({ id: account.id })
+        .from(account)
+        .where(eq(account.name, name))
+        .limit(1);
+
+    if (clash.length > 0) {
+        throw new ValidationError({
+            name: 'An account with this name already exists.',
+        });
+    }
+};
+
+/**
+ * Raise `ValidationError` if the name is already taken **by another account**.
+ *
+ * Unlike `assertNameAvailable`, this excludes `excludeId` so an update that keeps
+ * its own name does not collide with itself.
+ */
+const assertNameAvailableFor = async (
+    name: string,
+    excludeId: string,
+): Promise<void> => {
+    const clash = await db
+        .select({ id: account.id })
+        .from(account)
+        .where(and(eq(account.name, name), sql`${account.id} <> ${excludeId}`))
+        .limit(1);
+
+    if (clash.length > 0) {
+        throw new ValidationError({
+            name: 'An account with this name already exists.',
+        });
+    }
+};
+
 export const createAccount = async (
     distributorAccountId: string,
     data: NewAccount,
 ): Promise<Account> => {
+    const clean = validateAccountPayload(data, {
+        requireType: true,
+        type: data.type,
+    });
+
+    // `requireType` guarantees `type` is present and whitelist-checked, so the
+    // enum column below receives a defined value.
+    const type = clean.type as (typeof CREATABLE_ACCOUNT_TYPES)[number];
+
+    await assertNameAvailable(clean.name);
+
     const rows = await db
         .insert(account)
         .values({
             id: ulid.generate(),
-            type: data.type,
+            type,
             parentId: distributorAccountId,
             distributorId: distributorAccountId,
-            name: data.name,
-            addressLine1: data.addressLine1,
-            addressLine2: data.addressLine2,
-            phone: data.phone,
-            isrCode: data.isrCode,
-            sapCode: data.sapCode,
+            name: clean.name,
+            addressLine1: clean.addressLine1,
+            addressLine2: clean.addressLine2,
+            phone: clean.phone,
+            isrCode: clean.isrCode,
+            sapCode: clean.sapCode,
         })
         .returning();
 
+    // SAFETY: `.returning()` yields the full inserted `account` row.
     return rows[0] as unknown as Account;
 };
 
@@ -145,7 +332,12 @@ export const createHapistore = async (
     dealerAccountId: string,
     data: Omit<NewAccount, 'type'>,
 ): Promise<Account> => {
-    // Verify the dealer is a valid parent: it must be in the distributor's branch.
+    const clean = validateAccountPayload(data);
+
+    // Verify the dealer is a valid parent: it must be a real dealer inside the
+    // distributor's own branch. Scoping on `distributorId` (not `parentId`) is
+    // what stops a forged parent id from grafting an account into another
+    // branch — see AGENTS.md, "A parent reference must be validated on write".
     const dealer = await db
         .select({ id: account.id })
         .from(account)
@@ -153,16 +345,19 @@ export const createHapistore = async (
             and(
                 eq(account.id, dealerAccountId),
                 eq(account.type, 'dealer'),
+                eq(account.distributorId, distributorAccountId),
                 isNull(account.deletedAt),
             ),
         )
         .limit(1);
 
     if (dealer.length === 0) {
-        throw new Error(
+        throw new NotFoundError(
             `Dealer not found or not in branch: ${dealerAccountId}`,
         );
     }
+
+    await assertNameAvailable(clean.name);
 
     const rows = await db
         .insert(account)
@@ -171,15 +366,16 @@ export const createHapistore = async (
             type: 'hapistore',
             parentId: dealerAccountId,
             distributorId: distributorAccountId,
-            name: data.name,
-            addressLine1: data.addressLine1,
-            addressLine2: data.addressLine2,
-            phone: data.phone,
-            isrCode: data.isrCode,
-            sapCode: data.sapCode,
+            name: clean.name,
+            addressLine1: clean.addressLine1,
+            addressLine2: clean.addressLine2,
+            phone: clean.phone,
+            isrCode: clean.isrCode,
+            sapCode: clean.sapCode,
         })
         .returning();
 
+    // SAFETY: `.returning()` yields the full inserted `account` row.
     return rows[0] as unknown as Account;
 };
 
@@ -188,26 +384,39 @@ export const createHapistore = async (
  *
  * Updates only editable fields; `type`, `parentId`, and `distributorId` are
  * immutable through this handler. Stamps `updatedAt`.
+ *
+ * The target must belong to the caller's branch: `distributorAccountId` scopes
+ * the UPDATE, so an account in another branch simply matches no row and the
+ * edit is refused rather than silently applied across branches.
  */
 export const updateAccount = async (
+    distributorAccountId: string,
     id: string,
     data: AccountUpdate,
 ): Promise<Account | undefined> => {
+    const clean = validateAccountPayload(data);
+
+    // Reject a rename onto a name another account already holds. Excluding `id`
+    // means keeping the current name is a no-op rather than a self-collision.
+    // Without this, the DB's unique constraint fires as an unhandled 500.
+    await assertNameAvailableFor(clean.name, id);
+
     const rows = await db
         .update(account)
         .set({
-            name: data.name,
-            addressLine1: data.addressLine1,
-            addressLine2: data.addressLine2,
-            phone: data.phone,
-            isrCode: data.isrCode,
-            sapCode: data.sapCode,
+            name: clean.name,
+            addressLine1: clean.addressLine1,
+            addressLine2: clean.addressLine2,
+            phone: clean.phone,
+            isrCode: clean.isrCode,
+            sapCode: clean.sapCode,
             isActive: data.isActive,
             updatedAt: new Date(),
         })
-        .where(and(eq(account.id, id), isNull(account.deletedAt)))
+        .where(buildScopedAccountCondition(distributorAccountId, id))
         .returning();
 
+    // SAFETY: `.returning()` yields the full updated `account` row.
     return rows[0] ? (rows[0] as unknown as Account) : undefined;
 };
 
@@ -217,12 +426,19 @@ export const updateAccount = async (
  * Records are never hard-deleted (see AGENTS.md): this stamps `deletedAt`
  * instead of removing the row. The account disappears from list queries that
  * filter on `deletedAt IS NULL`.
+ *
+ * Scoped to the caller's branch, so a forged id cannot delete an account that
+ * belongs to another distributor. Returns `false` when nothing matched —
+ * either the account is already deleted or it is not yours.
  */
-export const deleteAccount = async (id: string): Promise<boolean> => {
+export const deleteAccount = async (
+    distributorAccountId: string,
+    id: string,
+): Promise<boolean> => {
     const rows = await db
         .update(account)
         .set({ deletedAt: new Date(), updatedAt: new Date() })
-        .where(and(eq(account.id, id), isNull(account.deletedAt)))
+        .where(buildScopedAccountCondition(distributorAccountId, id))
         .returning({ id: account.id });
 
     return rows.length > 0;
@@ -236,15 +452,22 @@ export const deleteAccount = async (id: string): Promise<boolean> => {
  * direct-store) we resolve the owning distributor via the account's
  * `distributorId`; a distributor owns its own freezers.
  */
-export const getAccountData = async (id: string): Promise<AccountDetail> => {
-    // Fetch the account.
+export const getAccountData = async (
+    distributorAccountId: string,
+    id: string,
+): Promise<AccountDetail> => {
+    // Fetch the account, scoped to the caller's branch. An id outside the
+    // branch matches nothing and raises NotFoundError, so the manage page
+    // cannot be used to read another distributor's accounts.
     const accountRows = await db
         .select()
         .from(account)
-        .where(and(eq(account.id, id), isNull(account.deletedAt)))
+        .where(buildScopedAccountCondition(distributorAccountId, id))
         .limit(1);
 
-    if (accountRows.length === 0) throw new Error(`Account not found: ${id}`);
+    if (accountRows.length === 0)
+        throw new NotFoundError(`Account not found: ${id}`);
+    // SAFETY: full `account` row selected above; structurally an `Account`.
     const accountRow = accountRows[0] as unknown as Account;
 
     // Fetch users linked to this account via the access join table.
@@ -254,6 +477,8 @@ export const getAccountData = async (id: string): Promise<AccountDetail> => {
         .innerJoin(user, eq(access.userId, user.id))
         .where(and(eq(access.accountId, id), isNull(user.deletedAt)));
 
+    // SAFETY: each row is the full `user` entity projected by the select above,
+    // so it structurally satisfies the global `User` alias.
     const users = userRows.map((r) => r.user as unknown as User);
 
     // Resolve the owning distributor: a distributor owns its own freezers;
@@ -270,6 +495,8 @@ export const getAccountData = async (id: string): Promise<AccountDetail> => {
             and(eq(freezer.distributorId, ownerId), isNull(freezer.deletedAt)),
         );
 
+    // SAFETY: `select()` with no projection returns every `freezer` column,
+    // which is exactly the shape of the global `Freezer` alias.
     const freezers = freezerRows as unknown as Freezer[];
 
     return { account: accountRow, users, freezers };
