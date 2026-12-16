@@ -1,9 +1,9 @@
-import productsSeed from '@lib/seed/products.json' with { type: 'json' };
-import variationsSeed from '@lib/seed/product-variations.json' with { type: 'json' };
+import productsSeed from '@lib/seed/product.flat.json' with { type: 'json' };
 
 /**
- * Shared mock-product accessors. The catalog is split across two seed files —
- * base products and their sellable variations — mirroring the `product` /
+ * Shared mock-product accessors. The catalog lives in `product.flat.json`
+ * with two top-level keys — `products` (base products) and
+ * `productVariations` (sellable variations) — mirroring the `product` /
  * `product_variation` schema split. These helpers join the two into the
  * `Product` shape declared in `src/global.d.ts`.
  *
@@ -11,8 +11,11 @@ import variationsSeed from '@lib/seed/product-variations.json' with { type: 'jso
  * only provides the shared base+variation join.
  */
 
-const products = productsSeed as unknown as Product[];
-const variations = variationsSeed as unknown as ProductVariation[];
+// SAFETY: JSON seed data shape matches Product type (validated by seed scripts)
+const products = productsSeed.products as unknown as Product[];
+// SAFETY: JSON seed data shape matches ProductVariation type (validated by seed scripts)
+const variations =
+    productsSeed.productVariations as unknown as ProductVariation[];
 
 /** Attach a product's variations, producing the `Product` interface shape. */
 const withVariations = (product: Product): Product => ({
