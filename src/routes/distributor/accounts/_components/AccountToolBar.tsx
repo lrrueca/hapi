@@ -103,31 +103,59 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
                                     )}
                                 </div>
 
-                                {/* active flag (tri-state checkbox) */}
-                                <label class="label cursor-pointer gap-2">
-                                    <input
-                                        type="checkbox"
-                                        name="isActive"
-                                        value="true"
-                                        class="checkbox"
-                                        checked={isActive === true}
-                                    />
-                                    <span class="label-text text-sm text-gray-800">
-                                        Active only
-                                    </span>
-                                </label>
-                                <label class="label -mt-3 cursor-pointer gap-2">
-                                    <input
-                                        type="checkbox"
-                                        name="isActive"
-                                        value="false"
-                                        class="checkbox"
-                                        checked={isActive === false}
-                                    />
-                                    <span class="label-text text-sm text-gray-800">
-                                        Idle only
-                                    </span>
-                                </label>
+                                {/* active flag (mutually exclusive radios).
+
+                                    Both inputs share `name="isActive"` and send
+                                    `value="true"` / `value="false"`. Radios were
+                                    previously two checkboxes, which let both be
+                                    checked at once: the browser then submits
+                                    `isActive=true&isActive=false`, Hono parses
+                                    that as an array, and the handler's
+                                    tri-state read collapsed it to a wrong
+                                    answer. Radios cannot both be checked, and a
+                                    third "reset" radio clears the filter. */}
+                                <fieldset class="fieldset border-none p-0">
+                                    <legend class="label">Status</legend>
+                                    <label class="label cursor-pointer gap-2">
+                                        <input
+                                            type="radio"
+                                            name="isActive"
+                                            value="true"
+                                            class="radio radio-sm"
+                                            checked={isActive === true}
+                                            onchange="this.form.submit()"
+                                        />
+                                        <span class="label-text text-sm text-gray-800">
+                                            Active only
+                                        </span>
+                                    </label>
+                                    <label class="label cursor-pointer gap-2">
+                                        <input
+                                            type="radio"
+                                            name="isActive"
+                                            value="false"
+                                            class="radio radio-sm"
+                                            checked={isActive === false}
+                                            onchange="this.form.submit()"
+                                        />
+                                        <span class="label-text text-sm text-gray-800">
+                                            Idle only
+                                        </span>
+                                    </label>
+                                    <label class="label cursor-pointer gap-2">
+                                        <input
+                                            type="radio"
+                                            name="isActive"
+                                            value=""
+                                            class="radio radio-sm"
+                                            checked={isActive === undefined}
+                                            onchange="this.form.submit()"
+                                        />
+                                        <span class="label-text text-sm text-gray-800">
+                                            All
+                                        </span>
+                                    </label>
+                                </fieldset>
                             </fieldset>
 
                             {/* sort */}
