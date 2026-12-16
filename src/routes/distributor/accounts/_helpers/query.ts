@@ -19,6 +19,21 @@ export const parseFields = async (c: Context) => {
 };
 
 /**
+ * Parse the `isActive` query value into a boolean filter.
+ *
+ * The toolbar submits a radio group (`true` = active only, `false` = idle only,
+ * `''` = all). Returns `undefined` for "all", meaning no filter. A repeated
+ * value is tolerated: the first explicit `true`/`false` wins.
+ */
+const parseIsActive = (
+    raw: string | string[] | undefined,
+): boolean | undefined => {
+    const values = Array.isArray(raw) ? raw : [raw];
+    const value = values.find((v) => v === 'true' || v === 'false');
+    return value === undefined ? undefined : value === 'true';
+};
+
+/**
  * Parse the list query params (`q`, `type`, `isActive`, `sort`, `dir`, `page`)
  * into handler filters.
  *
@@ -46,13 +61,13 @@ export const parseListQuery = (
         .filter(Boolean);
     if (types.length > 0) filters.types = types;
 
-    // Active flag (tri-state checkbox).
-    const rawActive = query.isActive;
-    if (rawActive !== undefined) {
-        filters.isActive = Array.isArray(rawActive)
-            ? rawActive.includes('true')
-            : rawActive === 'true';
-    }
+    // Active flag. The toolbar sends a radio group: `true` = active only,
+    // `false` = idle only, `''` (the "All" option) or absent = both.
+    //
+    // The empty value must be ignored explicitly — otherwise the "All" radio
+    // would be read as a filter on the falsy string and hide active accounts.
+    const isActive = parseIsActive(query.isActive);
+    if (isActive !== undefined) filters.isActive = isActive;
 
     // Sort column + direction.
     const sort = String(query.sort ?? '').trim();
