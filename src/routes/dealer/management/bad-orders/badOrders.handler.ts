@@ -1,8 +1,13 @@
+import {
+    getAllBadOrders,
+    findBadOrder,
+    getOrderSubtotal,
+    type BadOrderView,
+} from '@lib/db/mock-orders';
 import seed from '@lib/seed/index.flat.json' with { type: 'json' };
-import orders from '@lib/seed/orders.json' with { type: 'json' };
 
 export type BadOrderWithAccount = {
-    order: Order;
+    order: BadOrderView;
     account: Account | undefined;
 };
 
@@ -13,17 +18,26 @@ export type BadOrderFilters = {
     status?: Order['orderStatus'];
 };
 
+// SAFETY: JSON seed data shape matches Account type (validated by seed scripts)
 const seedAccounts = seed.accounts as unknown as Account[];
-const accountsById = new Map(
-    seedAccounts.map((account) => [account.id, account]),
-);
-const seedBadOrders = orders as unknown as Order[];
+const accountsById = new Map(seedAccounts.map((a) => [a.id, a]));
 
 /**
- * Account types whose bad orders are received by the distributor. A
- * distributor only receives bad orders from its dealers and direct stores
- * (hapistores report bad orders to their dealer, not directly to the
- * distributor).
+ * Sum of `variation.price * quantity` across the bad order's line items.
+ *
+ * Re-exported from the shared module so the detail view keeps importing the
+ * subtotal from the slice rather than reaching into `@lib/db` directly.
+ */
+export const getBadOrderSubtotal = getOrderSubtotal;
+
+/**
+ * Account types whose bad orders are received by the dealer.
+ *
+ * NOTE: this matches the distributor slice's set verbatim, which looks like a
+ * copy-paste carried over when the slice was created — a dealer's claimants
+ * would ordinarily be its hapistores, not other dealers. Left unchanged here
+ * to keep this migration import-only; tightening it is a separate scoping
+ * decision for the dealer tier.
  */
 const SENDER_ACCOUNT_TYPES = new Set(['dealer', 'direct-store']);
 
@@ -38,7 +52,7 @@ const SENDER_ACCOUNT_TYPES = new Set(['dealer', 'direct-store']);
 export const getAllAsync = async (
     filters: BadOrderFilters = {},
 ): Promise<BadOrderWithAccount[]> => {
-    let results = seedBadOrders
+    let results = getAllBadOrders()
         .map((order) => ({
             order,
             account: accountsById.get(order.orderBy.accountId),
@@ -77,7 +91,7 @@ export const getAllAsync = async (
 export const getBadOrderById = async (
     id: string,
 ): Promise<BadOrderWithAccount | undefined> => {
-    const order = seedBadOrders.find((candidate) => candidate.id === id);
+    const order = findBadOrder(id);
     if (!order) {
         return undefined;
     }
@@ -89,12 +103,3 @@ export const getBadOrderById = async (
 
     return { order, account };
 };
-
-/**
- * Sum of `variation.price * quantity` across all bad order items.
- */
-export const getBadOrderSubtotal = (order: Order): number =>
-    order.orderItems.reduce(
-        (subtotal, item) => subtotal + item.variation.price * item.quantity,
-        0,
-    );
