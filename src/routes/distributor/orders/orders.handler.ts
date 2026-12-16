@@ -1,5 +1,5 @@
+import { getAllOrders, findOrder, getOrderSubtotal } from '@lib/db/mock-orders';
 import seed from '@lib/seed/index.flat.json' with { type: 'json' };
-import orders from '@lib/seed/orders.json' with { type: 'json' };
 
 export type OrderWithAccount = {
     order: Order;
@@ -13,11 +13,13 @@ export type OrderFilters = {
     status?: Order['orderStatus'];
 };
 
+// SAFETY: JSON seed data shape matches Account type (validated by seed scripts)
 const seedAccounts = seed.accounts as unknown as Account[];
-const accountsById = new Map(
-    seedAccounts.map((account) => [account.id, account]),
-);
-const seedOrders = orders as unknown as Order[];
+const accountsById = new Map(seedAccounts.map((a) => [a.id, a]));
+
+// Re-exported so the detail view keeps importing the subtotal from the slice
+// rather than reaching into the shared module directly.
+export { getOrderSubtotal };
 
 /**
  * Account types that may place orders received by the distributor. A
@@ -37,7 +39,7 @@ const SENDER_ACCOUNT_TYPES = new Set(['dealer', 'direct-store']);
 export const getAllAsync = async (
     filters: OrderFilters = {},
 ): Promise<OrderWithAccount[]> => {
-    let results = seedOrders
+    let results = getAllOrders()
         .map((order) => ({
             order,
             account: accountsById.get(order.orderBy.accountId),
@@ -76,7 +78,7 @@ export const getAllAsync = async (
 export const getOrderById = async (
     id: string,
 ): Promise<OrderWithAccount | undefined> => {
-    const order = seedOrders.find((candidate) => candidate.id === id);
+    const order = findOrder(id);
     if (!order) {
         return undefined;
     }
@@ -88,12 +90,3 @@ export const getOrderById = async (
 
     return { order, account };
 };
-
-/**
- * Sum of `variation.price * quantity` across all order items.
- */
-export const getOrderSubtotal = (order: Order): number =>
-    order.orderItems.reduce(
-        (subtotal, item) => subtotal + item.variation.price * item.quantity,
-        0,
-    );
