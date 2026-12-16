@@ -1,0 +1,1573 @@
+{
+    "products": [
+        {
+            "id": "01M89H9EAEX84CYT6C5ZTRNW2R",
+            "name": "Selecta Supreme Cookies",
+            "description": "Creamy vanilla ice cream blended with chunks of cream-filled chocolate cookies",
+            "tags": [
+                "bestseller",
+                "premium",
+                "cookies",
+                "vanilla"
+            ],
+            "brand": "Supreme",
+            "currency": "php",
+            "createdAt": "2021-06-03T19:21:16.365Z",
+            "updatedAt": "2021-07-18T19:21:16.365Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAFWJ4EN06ZRQPC223M",
+            "name": "Selecta Supreme Coffee Crumble Ice Cream",
+            "description": "Creamy coffee ice cream made with Monk's Blend Coffee folded with chocolate chips and cashew nuts",
+            "tags": [
+                "coffee",
+                "nuts",
+                "premium"
+            ],
+            "brand": "Supreme",
+            "currency": "php",
+            "createdAt": "2021-06-09T07:12:06.887Z",
+            "updatedAt": "2021-07-24T07:12:06.887Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAFD3B6B28NQEMSGTZB",
+            "name": "Selecta Supreme Double Dutch Ice Cream",
+            "description": "French Vanilla ice cream generously loaded with cashews, chocolate chips, and marshmallows",
+            "tags": [
+                "marshmallow",
+                "cashew",
+                "french-vanilla"
+            ],
+            "brand": "Supreme",
+            "currency": "php",
+            "createdAt": "2021-06-16T15:46:20.209Z",
+            "updatedAt": "2021-07-31T15:46:20.209Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAFG1YP8606D3E5WFRT",
+            "name": "Selecta Classic Vanilla Ice Cream",
+            "description": "Timeless vanilla flavor with a smooth, creamy texture. A household staple.",
+            "tags": [
+                "classic",
+                "vanilla",
+                "family"
+            ],
+            "brand": "Supreme",
+            "currency": "php",
+            "createdAt": "2021-06-22T05:36:30.241Z",
+            "updatedAt": "2021-08-06T05:36:30.241Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAF6Z7NZ8MEYHYQ5NXS",
+            "name": "Selecta Classic Chocolate Ice Cream",
+            "description": "Rich cocoa blend delivering deep chocolate notes in every scoop.",
+            "tags": [
+                "classic",
+                "chocolate",
+                "affordable"
+            ],
+            "brand": "Supreme",
+            "currency": "php",
+            "createdAt": "2021-06-29T16:35:46.044Z",
+            "updatedAt": "2021-08-13T16:35:46.044Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAFDXGSCHMZDQED015A",
+            "name": "Selecta Classic Ube Ice Cream",
+            "description": "Authentic purple yam flavor made with locally sourced Kinampay ube.",
+            "tags": [
+                "classic",
+                "ube",
+                "local-flavor"
+            ],
+            "brand": "Supreme",
+            "currency": "php",
+            "createdAt": "2021-07-07T16:16:11.763Z",
+            "updatedAt": "2021-08-21T16:16:11.763Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAK3X3ADQMR99HYK6RG",
+            "name": "Selecta Birthday Cake Ice Cream",
+            "description": "Light buttercream swirl infused with sponge cake bits and sprinkles.",
+            "tags": [
+                "party",
+                "birthday",
+                "celebration"
+            ],
+            "brand": "Supreme",
+            "currency": "php",
+            "createdAt": "2021-07-14T12:42:51.875Z",
+            "updatedAt": "2021-08-28T12:42:51.875Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAKVZVB561MAA42XZ6N",
+            "name": "Selecta Cupcake Vanilla",
+            "description": "Vanilla base topped with mini cupcake pieces and sweet frosting flakes.",
+            "tags": [
+                "party",
+                "cupcake",
+                "sweet"
+            ],
+            "brand": "Supreme",
+            "currency": "php",
+            "createdAt": "2021-07-25T14:00:15.250Z",
+            "updatedAt": "2021-09-08T14:00:15.250Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAKX13S2PZ0NDSWA47Q",
+            "name": "Hershey's Double Fudge Brownie",
+            "description": "Rich chocolate ice cream swirled with brownie pieces and Hershey's syrup.",
+            "tags": [
+                "collaboration",
+                "brownie",
+                "fudge"
+            ],
+            "brand": "Hershey's",
+            "currency": "php",
+            "createdAt": "2021-08-02T05:57:29.612Z",
+            "updatedAt": "2021-09-16T05:57:29.612Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAKP16E1ZR6ABYY94FK",
+            "name": "Hershey's Cookies & Cream",
+            "description": "Creamy base loaded with crushed chocolate cookie chunks.",
+            "tags": [
+                "collaboration",
+                "cookies",
+                "creamy"
+            ],
+            "brand": "Hershey's",
+            "currency": "php",
+            "createdAt": "2021-08-09T10:50:49.673Z",
+            "updatedAt": "2021-09-23T10:50:49.673Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAKEQV9NE95MTAYHKZM",
+            "name": "Selecta Treats Mango Stick",
+            "description": "Smooth mango ice cream on a wooden stick. Refreshing tropical bite.",
+            "tags": [
+                "stick",
+                "mango",
+                "on-the-go"
+            ],
+            "brand": "Supreme",
+            "currency": "php",
+            "createdAt": "2021-08-16T11:31:45.567Z",
+            "updatedAt": "2021-09-30T11:31:45.567Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAK7QYGYQVWEPAWHMGF",
+            "name": "Selecta Treats Chocolate Stick",
+            "description": "Classic chocolate flavor ice cream bar for quick cooling relief.",
+            "tags": [
+                "stick",
+                "chocolate",
+                "budget"
+            ],
+            "brand": "Supreme",
+            "currency": "php",
+            "createdAt": "2021-08-23T22:59:45.968Z",
+            "updatedAt": "2021-10-07T22:59:45.968Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAK414C1BZB4PCKSGFQ",
+            "name": "Boom Boom Pinipig",
+            "description": "Coconut milk ice cream dipped in crushed pili nuts and pinipig rice crisps.",
+            "tags": [
+                "coconut",
+                "pinipig",
+                "crunchy",
+                "localized"
+            ],
+            "brand": "Boom-Boom",
+            "currency": "php",
+            "createdAt": "2021-08-26T21:59:45.564Z",
+            "updatedAt": "2021-10-10T21:59:45.564Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAKR0HQMNV08EYNRGYT",
+            "name": "Cornetto Chocolate Swirl",
+            "description": "Waffle cone filled with creamy ice cream and rich chocolate swirl.",
+            "tags": [
+                "cone",
+                "waffle",
+                "chocolate",
+                "premium"
+            ],
+            "brand": "Cornetto",
+            "currency": "php",
+            "createdAt": "2021-09-04T21:18:50.587Z",
+            "updatedAt": "2021-10-19T21:18:50.587Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAKGDPWA65XY6QRBQJX",
+            "name": "Cornetto Vanilla Caramel",
+            "description": "Smooth vanilla ice cream paired with caramel drizzle inside a waffle cone.",
+            "tags": [
+                "cone",
+                "waffle",
+                "caramel",
+                "vanilla"
+            ],
+            "brand": "Cornetto",
+            "currency": "php",
+            "createdAt": "2021-09-13T23:32:46.773Z",
+            "updatedAt": "2021-10-28T23:32:46.773Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAKE9GJW8EXY9024T84",
+            "name": "Magnum Dark Chocolate Cup",
+            "description": "Thick Belgian dark chocolate coating over premium creamy ice cream.",
+            "tags": [
+                "luxury",
+                "dark-chocolate",
+                "belgian",
+                "premium"
+            ],
+            "brand": "Magnum",
+            "currency": "php",
+            "createdAt": "2021-09-21T08:54:28.251Z",
+            "updatedAt": "2021-11-05T08:54:28.251Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAKX91PRTDA7EX02057",
+            "name": "Magnum Almond Cone",
+            "description": "Crispy almond bark shell covering velvety vanilla ice cream.",
+            "tags": [
+                "luxury",
+                "almond",
+                "crunch",
+                "premium"
+            ],
+            "brand": "Magnum",
+            "currency": "php",
+            "createdAt": "2021-09-26T15:56:07.947Z",
+            "updatedAt": "2021-11-10T15:56:07.947Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAKSHESDJKN7RCB2SXM",
+            "name": "Selecta Watermelon Slice - Ice Cream Stick",
+            "description": "Dive into summer with Selecta Watermelon Slice Ice Cream Sticks and Popsicles! These frozen delights capture the essence of watermelons, delivering a burst of juicy, refreshing flavor in every bite. With choco chips for added crunch, these treats are perfect for beating the heat and enjoying the taste of summer on a stick. Whether you're by the pool or having a picnic, Selecta Watermelon Slice is the ultimate cool and fruity companion. Don't miss out on the perfect summer treat that'll keep you coming back for more. Indulge in Selecta Watermelon Slice - the irresistible watermelon ice cream!",
+            "tags": [
+                "stick",
+                "watermelon",
+                "fruity",
+                "on-the-go"
+            ],
+            "brand": "Selecta Treats",
+            "currency": "php",
+            "createdAt": "2021-10-04T09:20:34.347Z",
+            "updatedAt": "2021-11-18T09:20:34.347Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAMCK5N7KMKBV6VG51Q",
+            "name": "Selecta Mango Slush - Ice Cream Stick",
+            "description": "Discover the essence of tropical paradise with every bite of the Selecta Mango Slice Ice Cream Stick. This frozen treat is not just any mango ice cream stick; it’s a handpicked heaven of ripe, juicy mango slices, perfectly frozen into a delightful stick of pure joy. Each lick unveils the lush sweetness of the finest mangoes, bringing you the authentic flavor of the tropics in a convenient, grab-and-go form. Whether you're lounging by the pool or taking a break from the day, our mango popsicles are the ideal escape to a refreshing, fruity wonderland.",
+            "tags": [
+                "stick",
+                "mango",
+                "fruity",
+                "tropical"
+            ],
+            "brand": "Selecta Treats",
+            "currency": "php",
+            "createdAt": "2021-10-12T12:16:18.855Z",
+            "updatedAt": "2021-11-26T12:16:18.855Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAM3TATTHJZR7XSCFG2",
+            "name": "Selecta Boom Boom Pinipig Chocolate Ice Cream Stick",
+            "description": "Delight in the irresistible fusion of flavors with the Selecta Boom Boom Pinipig Chocolate Ice Cream Stick. This frozen treat combines creamy chocolate ice cream with a delightful outer shell studded with toasted pinipig rice crisps, creating a perfect symphony of smooth and crunchy textures. Each ice cream stick is a testament to Selecta's dedication to quality, offering a delectable escape in every bite. Perfect for on-the-go enjoyment or a quick sweet treat, this is the chocolate ice cream stick that caters to all your cravings.",
+            "tags": [
+                "selecta",
+                "boom-boom-pinipig"
+            ],
+            "brand": "Boom-Boom",
+            "currency": "php",
+            "createdAt": "2021-10-19T17:12:51.662Z",
+            "updatedAt": "2021-12-03T17:12:51.662Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAMP31WF0VWFMDHJ23D",
+            "name": "Selecta Boom Boom Cookies",
+            "description": "Dive into the delightful fusion of flavors with Selecta Boom Boom Cookies & Cream Ice Cream Stick. Every bite offers a unique combination – the smooth allure of cookies and cream ice cream seamlessly blending with the distinct crunch of toasted pinipig. Enveloped in a creamy layer of white chocolate, this ice cream stick is an exciting journey of textures and tastes. Whether it's a midday snack or a dessert to end the day, this treat ensures every moment is a little more special.",
+            "tags": [
+                "selecta",
+                "boom-boom-pinipig"
+            ],
+            "brand": "Boom-Boom",
+            "currency": "php",
+            "createdAt": "2021-10-30T05:54:08.126Z",
+            "updatedAt": "2021-12-14T05:54:08.126Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAM8DJZ07TFQ6GYBNYC",
+            "name": "Selecta Super Thick Vanilla Ice Cream",
+            "description": "Classic Vanilla oozing with creaminess in a 1.5L tub",
+            "tags": [
+                "selecta",
+                "selecta-classic"
+            ],
+            "brand": "super-thick",
+            "currency": "php",
+            "createdAt": "2021-11-07T00:21:30.472Z",
+            "updatedAt": "2021-12-22T00:21:30.472Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAMZEHPTMPF0PWEG9KF",
+            "name": "Selecta Super Thick Ube Royale Ice Cream",
+            "description": "Enjoy the smooth taste of Selecta Super Thick Ube Royale Ice Cream. Made with authentic ube flavor from Kinampay Ube, this ice cream offers a rich and creamy flavor that's hard to resist. It's the perfect ube ice cream for a simple treat or to complement your favorite dessert.",
+            "tags": [
+                "selecta",
+                "selecta-classic"
+            ],
+            "brand": "super-thick",
+            "currency": "php",
+            "createdAt": "2021-11-10T23:19:58.437Z",
+            "updatedAt": "2021-12-25T23:19:58.437Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAMEP5ZF0B91XN5KQPM",
+            "name": "Selecta Super Thick Mango",
+            "description": "Savor the vibrant and authentic flavors of the Philippines with Selecta Super Thick Mango Ice Cream. Celebrated for its creamy richness, Selecta's super thick variety is a fan favorite, and the mango flavor is no exception. We take pride in blending the juiciest carabao mangoes into our ice cream, ensuring a burst of tropical delight in every spoonful. Perfect for the discerning palate that appreciates a fuller, more robust ice cream experience. Enjoy the premium quality of selecta mango ice cream, where every scoop is a promise of excellence.",
+            "tags": [
+                "selecta",
+                "selecta-classic"
+            ],
+            "brand": "super-thick",
+            "currency": "php",
+            "createdAt": "2021-11-20T12:33:26.901Z",
+            "updatedAt": "2022-01-04T12:33:26.901Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAMMXRMNAMSKB6RJ039",
+            "name": "Selecta Super Thick Strawberry Ice Cream",
+            "description": "Delight in every bite with the profound richness of Selecta Super Thick Ice Cream Strawberry. This strawberry ice cream masterpiece boasts a creamy texture that's intensified with layers of real strawberry swirls. The epitome of indulgence, it captures the authentic essence of strawberries in a super thick ice cream creation.",
+            "tags": [
+                "selecta",
+                "selecta-classic"
+            ],
+            "brand": "super-thick",
+            "currency": "php",
+            "createdAt": "2021-11-26T14:39:37.315Z",
+            "updatedAt": "2022-01-10T14:39:37.315Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAM0Q524AEBN6W40V0N",
+            "name": "Selecta Super Thick Super Chocolate Ice Cream",
+            "description": "Experience chocolate like never before with Selecta Super Thick Super Chocolate Ice Cream. Every bite is a symphony of rich chocolate notes, harmoniously blended to offer a super thick and creamy texture that lingers. Crafted for true chocolate lovers, this ice cream captures the essence of selecta chocolate ice cream's promise: pure indulgence. Whether served as a decadent scoop after dinner or paired with your favorite desserts, it's a chocolatey adventure that you wouldn’t want to miss. Explore the pinnacle of chocolate perfection.",
+            "tags": [
+                "selecta",
+                "selecta-classic"
+            ],
+            "brand": "super-thick",
+            "currency": "php",
+            "createdAt": "2021-12-06T09:59:07.460Z",
+            "updatedAt": "2022-01-20T09:59:07.460Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAMXYXN79SBXZN66NQW",
+            "name": "Cornetto Ube Caramel",
+            "description": "Creamy Ube-Flavored and Vanilla Ice Cream topped with caramel sauce and candied peanuts, wrapped in a golden wafer cone and ending in a crunchy choco tip!",
+            "tags": [
+                "selecta",
+                "cornetto"
+            ],
+            "brand": "Cornetto",
+            "currency": "php",
+            "createdAt": "2021-12-13T04:10:10.999Z",
+            "updatedAt": "2022-01-27T04:10:10.999Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAMP6AFYPZF251XQYF7",
+            "name": "Cornetto White Rose",
+            "description": "Creamy Malt Milkshake Ice Cream with Butter Cookie Bits and Chocolate Sauce, blooming in a crunchy wafer cone.",
+            "tags": [
+                "selecta",
+                "cornetto"
+            ],
+            "brand": "Cornetto",
+            "currency": "php",
+            "createdAt": "2021-12-20T15:17:08.846Z",
+            "updatedAt": "2022-02-03T15:17:08.846Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAMQQ97Q9F1CETXH68M",
+            "name": "Cornetto Disc Black Choco Cookie",
+            "description": "Creamy Chocolate Ice Cream topped with a fudgy Black Choco Disc and Choco Cookie Bits",
+            "tags": [
+                "selecta",
+                "cornetto"
+            ],
+            "brand": "Cornetto",
+            "currency": "php",
+            "createdAt": "2021-12-27T22:00:38.675Z",
+            "updatedAt": "2022-02-10T22:00:38.675Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAMRZ4KFQRP888TJH88",
+            "name": "Cornetto Disc Matcha Crumble",
+            "description": "Creamy Matcha Cookies and Vanilla Ice Cream topped with a fudgy Matcha Choco Disc and Butter Cookies!",
+            "tags": [
+                "selecta",
+                "cornetto"
+            ],
+            "brand": "Cornetto",
+            "currency": "php",
+            "createdAt": "2022-01-01T08:13:05.803Z",
+            "updatedAt": "2022-02-15T08:13:05.803Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAM4G38089M9ZC3XXC1",
+            "name": "Cornetto Berry Crazy For Yoh",
+            "description": "Creamy strawberry and yogurt flavored ice cream with cookie butter sauce and graham crumble bits",
+            "tags": [
+                "selecta",
+                "cornetto"
+            ],
+            "brand": "Cornetto",
+            "currency": "php",
+            "createdAt": "2022-01-11T05:37:16.308Z",
+            "updatedAt": "2022-02-25T05:37:16.308Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAMKRQ0RTC9BJRKQHNK",
+            "name": "Cornetto Chocolate",
+            "description": "Creamy chocolate ice cream topped with chocolate sauce and choco chips, wrapped in a golden wafer cone and ending in a crunchy choco tip!",
+            "tags": [
+                "selecta",
+                "cornetto"
+            ],
+            "brand": "Cornetto",
+            "currency": "php",
+            "createdAt": "2022-01-18T05:22:08.273Z",
+            "updatedAt": "2022-03-04T05:22:08.273Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAM2YAM07V1B0CD830B",
+            "name": "Cornetto Vanilla",
+            "description": "Creamy vanilla ice cream topped with chocolate sauce and crunchy nuts, wrapped in a golden wafer cone and ending in a crunchy choco tip!",
+            "tags": [
+                "selecta",
+                "cornetto"
+            ],
+            "brand": "Cornetto",
+            "currency": "php",
+            "createdAt": "2022-01-22T06:49:06.297Z",
+            "updatedAt": "2022-03-08T06:49:06.297Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAMJNNVBDMZK64DRHPE",
+            "name": "Cornetto Cookies",
+            "description": "Creamy cookies & cream ice cream topped with chocolate sauce and chunky cookies bits, wrapped in a golden wafer cone and ending in a crunchy choco tip!",
+            "tags": [
+                "selecta",
+                "cornetto"
+            ],
+            "brand": "Cornetto",
+            "currency": "php",
+            "createdAt": "2022-01-29T22:52:29.349Z",
+            "updatedAt": "2022-03-15T22:52:29.349Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAMB5TS4ENPSQH3NEXP",
+            "name": "Magnum Ice Cream Pint White",
+            "description": "Velvety vanilla ice cream and thick white chocolate shards with almond pieces encased in a cracking Belgian white chocolate shell.",
+            "tags": [
+                "selecta",
+                "magnum"
+            ],
+            "brand": "Magnum",
+            "currency": "php",
+            "createdAt": "2022-02-07T07:37:59.459Z",
+            "updatedAt": "2022-03-24T07:37:59.459Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAM08N3JHJ9S42QWMY8",
+            "name": "Magnum Almond Bar",
+            "description": "Velvety smooth vanilla ice cream covered in cracking Belgian milk chocolate and almond pieces. A signature flavor.",
+            "tags": [
+                "selecta",
+                "magnum"
+            ],
+            "brand": "Magnum",
+            "currency": "php",
+            "createdAt": "2022-02-16T15:59:01.521Z",
+            "updatedAt": "2022-04-02T15:59:01.521Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAMVNBYSY03Z715QJF8",
+            "name": "Magnum Classic Bar",
+            "description": "Velvety vanilla ice cream covered in cracking Belgian milk chocolate. A signature flavor.",
+            "tags": [
+                "selecta",
+                "magnum"
+            ],
+            "brand": "Magnum",
+            "currency": "php",
+            "createdAt": "2022-02-22T21:06:04.339Z",
+            "updatedAt": "2022-04-08T21:06:04.339Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAMHSZZBNBNC2J0ZTWE",
+            "name": "Magnum Minis Ice Cream Stick Almond (6X45Ml)",
+            "description": "Six miniature versions of our signature Magnum Ice Cream Stick Almond. Velvety smooth vanilla ice cream covered in cracking Belgian milk chocolate and almond pieces.",
+            "tags": [
+                "selecta",
+                "magnum"
+            ],
+            "brand": "Magnum",
+            "currency": "php",
+            "createdAt": "2022-03-05T18:16:16.563Z",
+            "updatedAt": "2022-04-19T18:16:16.563Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAM97VFSANDJFGS7VDZ",
+            "name": "Magnum Minis Almond",
+            "description": "Six miniature versions of our signature Magnum Almond Bar. Velvety smooth vanilla ice cream covered in cracking Belgian milk chocolate and almond pieces.",
+            "tags": [
+                "selecta",
+                "magnum"
+            ],
+            "brand": "Magnum",
+            "currency": "php",
+            "createdAt": "2022-03-08T15:45:12.731Z",
+            "updatedAt": "2022-04-22T15:45:12.731Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAMYSGXPYG3Z1HPKDWX",
+            "name": "Magnum Ice Cream Stick White Almond",
+            "description": "Velvety smooth vanilla ice cream covered in cracking Belgian white chocolate and almond pieces. A signature flavor",
+            "tags": [
+                "selecta",
+                "magnum"
+            ],
+            "brand": "Magnum",
+            "currency": "php",
+            "createdAt": "2022-03-18T20:26:21.180Z",
+            "updatedAt": "2022-05-02T20:26:21.180Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAMNR6KGXT1CBEN5N79",
+            "name": "Magnum Mango Yoghurt Parfait",
+            "description": "Velvety yoghurt flavored ice cream with rich mango swirls coated in thick cracking white Belgian chocolate",
+            "tags": [
+                "selecta",
+                "magnum"
+            ],
+            "brand": "Magnum",
+            "currency": "php",
+            "createdAt": "2022-03-22T16:20:09.152Z",
+            "updatedAt": "2022-05-06T16:20:09.152Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAMRT6DXDYXV6CSPB59",
+            "name": "Selecta Birthday 3In1 Choco - Keso - Ube",
+            "description": "3 flavors in a 750mL tub featuring Chocolate, Keso, and Ube",
+            "tags": [
+                "selecta",
+                "selecta-birthday"
+            ],
+            "brand": "Birthday",
+            "currency": "php",
+            "createdAt": "2022-03-30T02:05:28.315Z",
+            "updatedAt": "2022-05-14T02:05:28.315Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAM505X68QA3HF3TVVJ",
+            "name": "Selecta Ube Hapi Pack",
+            "description": "Celebrate life's special moments with Selecta Birthday Ube Baso, a delightful treat that brings the joy of birthdays to any day of the year. This delectable ube ice cream is a creamy, dreamy indulgence, crafted from the finest ingredients to create an authentic Filipino flavor experience. Perfectly portioned in a convenient cup, it's an ideal way to satisfy your ube cravings. Each spoonful of this rich, purple-hued delight is a burst of velvety ube goodness, making it a perfect addition to any celebration or as a sweet escape in your daily routine. With Selecta Birthday Ube Baso, every day can be as special and festive as a birthday.",
+            "tags": [
+                "selecta",
+                "selecta-birthday"
+            ],
+            "brand": "Birthday",
+            "currency": "php",
+            "createdAt": "2022-04-12T00:21:30.047Z",
+            "updatedAt": "2022-05-27T00:21:30.047Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAMDK5G0TJC1HWKEN5E",
+            "name": "Selecta Choco Hapi Pack",
+            "description": "Treat your kids to this yummy Chocolate flavored ice cream in a fun pack!",
+            "tags": [
+                "selecta",
+                "selecta-birthday"
+            ],
+            "brand": "Birthday",
+            "currency": "php",
+            "createdAt": "2022-04-14T15:43:36.988Z",
+            "updatedAt": "2022-05-29T15:43:36.988Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAM7J265QZ1DFED2F4N",
+            "name": "Selecta Keso Hapi Pack",
+            "description": "Treat your kids to this delightful cheese flavored ice cream in a fun pack!",
+            "tags": [
+                "selecta",
+                "selecta-birthday"
+            ],
+            "brand": "Birthday",
+            "currency": "php",
+            "createdAt": "2022-04-21T14:10:58.298Z",
+            "updatedAt": "2022-06-05T14:10:58.298Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAM5YPFC17FV45S2PVD",
+            "name": "Selecta Birthday 3In1+1 Choco-Keso-Ube-Mango",
+            "description": "Birthdays made special with Birthday 3in1+1! 4 delicious in 1 tub for just PHP139 - Choco, Keso, Ube at Mango!",
+            "tags": [
+                "selecta",
+                "selecta-birthday"
+            ],
+            "brand": "Birthday",
+            "currency": "php",
+            "createdAt": "2022-04-28T22:28:03.444Z",
+            "updatedAt": "2022-06-12T22:28:03.444Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAMXT3PGQMATHT9B8A1",
+            "name": "Selecta Hershey'S Milk Chocolate With Almonds Ice Cream",
+            "description": "Milk chocolate ice cream with almond chunks and chocolate sauce.",
+            "tags": [
+                "selecta",
+                "selecta-hersheys"
+            ],
+            "brand": "Hershey's",
+            "currency": "php",
+            "createdAt": "2022-05-06T12:18:31.182Z",
+            "updatedAt": "2022-06-20T12:18:31.182Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EANMVGHDRTR358XK4BT",
+            "name": "Selecta Hershey'S Cookies N' Creme Ice Cream",
+            "description": "Vanilla ice cream with chocolate bits and HERSHEY'S white vanilla chips. \\nJust one way to sweeten up your day with Selecta HERSHEY'S: great flavors inspired by the fusion of your favorite chocolates and Selecta ice cream.",
+            "tags": [
+                "selecta",
+                "selecta-hersheys"
+            ],
+            "brand": "Hershey's",
+            "currency": "php",
+            "createdAt": "2022-05-16T02:26:30.076Z",
+            "updatedAt": "2022-06-30T02:26:30.076Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EAN71QWMZM7TRJEGJEB",
+            "name": "Selecta Hershey'S Cookies N' Chocolate Ice Cream",
+            "description": "HERSHEY'S chocolate ice cream with chocolate cookie bits. \\nJust one way to sweeten up your day with Selecta HERSHEY'S: great flavors inspired by the fusion of your favorite chocolates and Selecta ice cream.",
+            "tags": [
+                "selecta",
+                "selecta-hersheys"
+            ],
+            "brand": "Hershey's",
+            "currency": "php",
+            "createdAt": "2022-05-22T05:13:58.381Z",
+            "updatedAt": "2022-07-06T05:13:58.381Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EANNFNN90BEHABRGMYM",
+            "name": "Selecta Supreme Quezo Real Ice Cream",
+            "description": "Cheese ice cream blended with real cheese bits",
+            "tags": [
+                "selecta",
+                "selecta-supreme"
+            ],
+            "brand": "Supreme",
+            "currency": "php",
+            "createdAt": "2022-06-01T12:45:34.941Z",
+            "updatedAt": "2022-07-16T12:45:34.941Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EANTAS16BB6KVWWT8W5",
+            "name": "Selecta Supreme Rocky Road Ice Cream",
+            "description": "Rich chocolate ice cream blended with chocolate chips, marshmallows & peanuts",
+            "tags": [
+                "selecta",
+                "selecta-supreme"
+            ],
+            "brand": "Supreme",
+            "currency": "php",
+            "createdAt": "2022-06-05T10:31:48.798Z",
+            "updatedAt": "2022-07-20T10:31:48.798Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EANV9R250XCF1DC0GAH",
+            "name": "Selecta 2-In-1 Double Dutch + Rocky Road",
+            "description": "Two delicious ice cream flavors in one! Vanilla ice cream with cashews, chocolate chips and marshmallows. Chocolate ice cream with chocolate chips marshmallow & peanuts",
+            "tags": [
+                "selecta",
+                "selecta-supreme"
+            ],
+            "brand": "Supreme",
+            "currency": "php",
+            "createdAt": "2022-06-13T15:17:22.385Z",
+            "updatedAt": "2022-07-28T15:17:22.385Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EANWZ9MANM9EDPGB51A",
+            "name": "Selecta 2-In-1 Double Dutch And Rocky Road",
+            "description": "Two delicious ice cream flavors in one! Vanilla ice cream with cashews, chocolate chips and marshmallows. Chocolate ice cream with chocolate chips marshmallow & peanuts",
+            "tags": [
+                "selecta",
+                "selecta-supreme"
+            ],
+            "brand": "Supreme",
+            "currency": "php",
+            "createdAt": "2022-06-23T09:05:28.535Z",
+            "updatedAt": "2022-08-07T09:05:28.535Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M89H9EANZW6QMXKPJNDJ1DAV",
+            "name": "Selecta 2-In-1 Quezo Real + Buco Salad",
+            "description": "Discover the perfect blend of traditional Filipino flavors with Selecta 2-In-1 Quezo Real + Buco Salad. Every scoop offers a harmonious medley of creamy quezo real, studded with delightful bits of real cheese, paired seamlessly with the refreshing taste of buco salad ice cream, brimming with tender buco strings, succulent kaong, and juicy pineapple pieces. This innovative combination celebrates the Philippines' love for complex flavors, offering a delightful contrast that's both bold and refreshing. The Selecta 2 in 1 range promises to double the delight in every bowl, making it the perfect dessert to satisfy all your sweet and savory cravings.",
+            "tags": [
+                "selecta",
+                "selecta-supreme"
+            ],
+            "brand": "Supreme",
+            "currency": "php",
+            "createdAt": "2022-06-30T00:00:00.000Z",
+            "updatedAt": "2022-08-14T00:00:00.000Z",
+            "deletedAt": null
+        }
+    ],
+    "productVariations": [
+        {
+            "id": "01M9NG0XECWFEHGHCXJQ1QHSFV",
+            "productId": "01M89H9EAEX84CYT6C5ZTRNW2R",
+            "weight": 1.4,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 495,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/124823333.png",
+            "createdAt": "2021-09-01T00:00:00.000Z",
+            "updatedAt": "2021-10-16T00:00:00.000Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977QZV",
+            "productId": "01M89H9EAFWJ4EN06ZRQPC223M",
+            "weight": 1.4,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 520,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/124823357.png",
+            "createdAt": "2021-09-06T12:16:22.918Z",
+            "updatedAt": "2021-10-21T12:16:22.918Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977QZW",
+            "productId": "01M89H9EAFD3B6B28NQEMSGTZB",
+            "weight": 3,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 550,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/124823375.png",
+            "createdAt": "2021-09-15T14:01:20.424Z",
+            "updatedAt": "2021-10-30T14:01:20.424Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977QZX",
+            "productId": "01M89H9EAFG1YP8606D3E5WFRT",
+            "weight": 3,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 380,
+            "isAvailable": false,
+            "imageUrl": "https://placeholder.selecta.ph/products/classic-vanilla.jpg",
+            "createdAt": "2021-09-27T20:09:57.012Z",
+            "updatedAt": "2021-11-11T20:09:57.012Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977QZY",
+            "productId": "01M89H9EAF6Z7NZ8MEYHYQ5NXS",
+            "weight": 3,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 380,
+            "isAvailable": false,
+            "imageUrl": "https://placeholder.selecta.ph/products/classic-chocolate.jpg",
+            "createdAt": "2021-10-08T14:59:11.634Z",
+            "updatedAt": "2021-11-22T14:59:11.634Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977QZZ",
+            "productId": "01M89H9EAFDXGSCHMZDQED015A",
+            "weight": 3,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 410,
+            "isAvailable": false,
+            "imageUrl": "https://placeholder.selecta.ph/products/classic-ube.jpg",
+            "createdAt": "2021-10-13T19:55:18.602Z",
+            "updatedAt": "2021-11-27T19:55:18.602Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R00",
+            "productId": "01M89H9EAK3X3ADQMR99HYK6RG",
+            "weight": 3,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 450,
+            "isAvailable": false,
+            "imageUrl": "https://placeholder.selecta.ph/products/birthday-cake.jpg",
+            "createdAt": "2021-10-23T05:30:38.770Z",
+            "updatedAt": "2021-12-07T05:30:38.770Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R01",
+            "productId": "01M89H9EAKVZVB561MAA42XZ6N",
+            "weight": 3,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 460,
+            "isAvailable": false,
+            "imageUrl": "https://placeholder.selecta.ph/products/birthday-cupcake.jpg",
+            "createdAt": "2021-11-02T06:17:19.912Z",
+            "updatedAt": "2021-12-17T06:17:19.912Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R02",
+            "productId": "01M89H9EAKX13S2PZ0NDSWA47Q",
+            "weight": 3,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 530,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/124823114.png",
+            "createdAt": "2021-11-12T20:14:37.837Z",
+            "updatedAt": "2021-12-27T20:14:37.837Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R03",
+            "productId": "01M89H9EAKP16E1ZR6ABYY94FK",
+            "weight": 3,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 520,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/1386652.png",
+            "createdAt": "2021-11-22T16:31:05.093Z",
+            "updatedAt": "2022-01-06T16:31:05.093Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R04",
+            "productId": "01M89H9EAKEQV9NE95MTAYHKZM",
+            "weight": 0,
+            "weightUnit": "STICK",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 35,
+            "isAvailable": false,
+            "imageUrl": "https://placeholder.selecta.ph/products/treats-mango.jpg",
+            "createdAt": "2021-11-30T08:52:48.429Z",
+            "updatedAt": "2022-01-14T08:52:48.429Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R05",
+            "productId": "01M89H9EAK7QYGYQVWEPAWHMGF",
+            "weight": 0,
+            "weightUnit": "STICK",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 35,
+            "isAvailable": false,
+            "imageUrl": "https://placeholder.selecta.ph/products/treats-chocolate.jpg",
+            "createdAt": "2021-12-08T11:34:14.383Z",
+            "updatedAt": "2022-01-22T11:34:14.383Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R06",
+            "productId": "01M89H9EAK414C1BZB4PCKSGFQ",
+            "weight": 0,
+            "weightUnit": "STICK",
+            "packaging": "stick",
+            "badge": "regular",
+            "price": 45,
+            "isAvailable": false,
+            "imageUrl": "https://placeholder.selecta.ph/products/boomboom-pinipig.jpg",
+            "createdAt": "2021-12-17T05:01:08.777Z",
+            "updatedAt": "2022-01-31T05:01:08.777Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R07",
+            "productId": "01M89H9EAKR0HQMNV08EYNRGYT",
+            "weight": 0,
+            "weightUnit": "CONE",
+            "packaging": "cone",
+            "badge": "regular",
+            "price": 65,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/124182518.png",
+            "createdAt": "2021-12-25T15:19:18.985Z",
+            "updatedAt": "2022-02-08T15:19:18.985Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R08",
+            "productId": "01M89H9EAKGDPWA65XY6QRBQJX",
+            "weight": 0,
+            "weightUnit": "CONE",
+            "packaging": "cone",
+            "badge": "regular",
+            "price": 65,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/124182519.png",
+            "createdAt": "2022-01-01T10:17:49.607Z",
+            "updatedAt": "2022-02-15T10:17:49.607Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R09",
+            "productId": "01M89H9EAKE9GJW8EXY9024T84",
+            "weight": 0,
+            "weightUnit": "CUP",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 120,
+            "isAvailable": false,
+            "imageUrl": "https://placeholder.selecta.ph/products/magnum-dark.jpg",
+            "createdAt": "2022-01-13T23:43:42.796Z",
+            "updatedAt": "2022-02-27T23:43:42.796Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R0A",
+            "productId": "01M89H9EAKX91PRTDA7EX02057",
+            "weight": 0,
+            "weightUnit": "CONE",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 120,
+            "isAvailable": false,
+            "imageUrl": "https://placeholder.selecta.ph/products/magnum-almond.jpg",
+            "createdAt": "2022-01-22T18:47:04.460Z",
+            "updatedAt": "2022-03-08T18:47:04.460Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R0B",
+            "productId": "01M89H9EAKSHESDJKN7RCB2SXM",
+            "weight": 60,
+            "weightUnit": "L",
+            "packaging": "stick",
+            "badge": "regular",
+            "price": 10,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/126314774.png",
+            "createdAt": "2022-01-31T02:56:41.557Z",
+            "updatedAt": "2022-03-17T02:56:41.557Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R0C",
+            "productId": "01M89H9EAMCK5N7KMKBV6VG51Q",
+            "weight": 60,
+            "weightUnit": "L",
+            "packaging": "stick",
+            "badge": "regular",
+            "price": 10,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/31948648.png",
+            "createdAt": "2022-02-04T09:09:39.246Z",
+            "updatedAt": "2022-03-21T09:09:39.246Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R0D",
+            "productId": "01M89H9EAM3TATTHJZR7XSCFG2",
+            "weight": 60,
+            "weightUnit": "L",
+            "packaging": "stick",
+            "badge": "regular",
+            "price": 45,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/31950161.png",
+            "createdAt": "2022-02-12T14:03:52.504Z",
+            "updatedAt": "2022-03-29T14:03:52.504Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R0E",
+            "productId": "01M89H9EAMP31WF0VWFMDHJ23D",
+            "weight": 60,
+            "weightUnit": "L",
+            "packaging": "stick",
+            "badge": "regular",
+            "price": 45,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/40184785.png",
+            "createdAt": "2022-02-22T07:41:28.285Z",
+            "updatedAt": "2022-04-08T07:41:28.285Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R0F",
+            "productId": "01M89H9EAM8DJZ07TFQ6GYBNYC",
+            "weight": 1.5,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 73.93,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/124823067.png",
+            "createdAt": "2022-03-04T11:28:00.103Z",
+            "updatedAt": "2022-04-18T11:28:00.103Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R0G",
+            "productId": "01M89H9EAM8DJZ07TFQ6GYBNYC",
+            "weight": 3,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 60.89,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/124823086.png",
+            "createdAt": "2022-03-12T16:33:50.867Z",
+            "updatedAt": "2022-04-26T16:33:50.867Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R0H",
+            "productId": "01M89H9EAMZEHPTMPF0PWEG9KF",
+            "weight": 1.5,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 55.75,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/124823068.png",
+            "createdAt": "2022-03-26T15:20:38.086Z",
+            "updatedAt": "2022-05-10T15:20:38.086Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R0J",
+            "productId": "01M89H9EAMEP5ZF0B91XN5KQPM",
+            "weight": 1.5,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 59.75,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/124823084.png",
+            "createdAt": "2022-03-31T00:12:14.603Z",
+            "updatedAt": "2022-05-15T00:12:14.603Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R0K",
+            "productId": "01M89H9EAMMXRMNAMSKB6RJ039",
+            "weight": 1.5,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 60.03,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/124823066.png",
+            "createdAt": "2022-04-07T03:34:25.721Z",
+            "updatedAt": "2022-05-22T03:34:25.721Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R0M",
+            "productId": "01M89H9EAM0Q524AEBN6W40V0N",
+            "weight": 1.5,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 73.06,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/124823085.png",
+            "createdAt": "2022-04-19T22:27:40.341Z",
+            "updatedAt": "2022-06-03T22:27:40.341Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R0N",
+            "productId": "01M89H9EAMXYXN79SBXZN66NQW",
+            "weight": 110,
+            "weightUnit": "L",
+            "packaging": "cone",
+            "badge": "regular",
+            "price": 33.1,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/130550931.png",
+            "createdAt": "2022-05-01T02:29:53.435Z",
+            "updatedAt": "2022-06-15T02:29:53.435Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R0P",
+            "productId": "01M89H9EAMP6AFYPZF251XQYF7",
+            "weight": 134,
+            "weightUnit": "L",
+            "packaging": "cone",
+            "badge": "regular",
+            "price": 26.78,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/125788592.png",
+            "createdAt": "2022-05-03T23:14:48.024Z",
+            "updatedAt": "2022-06-17T23:14:48.024Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R0Q",
+            "productId": "01M89H9EAMQQ97Q9F1CETXH68M",
+            "weight": 115,
+            "weightUnit": "L",
+            "packaging": "cone",
+            "badge": "regular",
+            "price": 54.88,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/126930027.png",
+            "createdAt": "2022-05-17T10:16:37.741Z",
+            "updatedAt": "2022-07-01T10:16:37.741Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R0R",
+            "productId": "01M89H9EAMRZ4KFQRP888TJH88",
+            "weight": 115,
+            "weightUnit": "L",
+            "packaging": "cone",
+            "badge": "regular",
+            "price": 36.16,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/126930026.png",
+            "createdAt": "2022-05-24T23:11:32.165Z",
+            "updatedAt": "2022-07-08T23:11:32.165Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R0S",
+            "productId": "01M89H9EAM4G38089M9ZC3XXC1",
+            "weight": 110,
+            "weightUnit": "L",
+            "packaging": "cone",
+            "badge": "regular",
+            "price": 28.92,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/125788602.png",
+            "createdAt": "2022-05-31T20:41:27.065Z",
+            "updatedAt": "2022-07-15T20:41:27.065Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R0T",
+            "productId": "01M89H9EAMKRQ0RTC9BJRKQHNK",
+            "weight": 110,
+            "weightUnit": "L",
+            "packaging": "cone",
+            "badge": "regular",
+            "price": 27.73,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/124182518.png",
+            "createdAt": "2022-06-08T02:03:41.879Z",
+            "updatedAt": "2022-07-23T02:03:41.879Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R0V",
+            "productId": "01M89H9EAM2YAM07V1B0CD830B",
+            "weight": 110,
+            "weightUnit": "L",
+            "packaging": "cone",
+            "badge": "regular",
+            "price": 32.26,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/124182519.png",
+            "createdAt": "2022-06-16T04:19:56.630Z",
+            "updatedAt": "2022-07-31T04:19:56.630Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R0W",
+            "productId": "01M89H9EAMJNNVBDMZK64DRHPE",
+            "weight": 110,
+            "weightUnit": "L",
+            "packaging": "cone",
+            "badge": "regular",
+            "price": 83.96,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/124182520.png",
+            "createdAt": "2022-06-29T21:03:48.578Z",
+            "updatedAt": "2022-08-13T21:03:48.578Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R0X",
+            "productId": "01M89H9EAMB5TS4ENPSQH3NEXP",
+            "weight": 440,
+            "weightUnit": "PINT",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 50.22,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/32073631.png",
+            "createdAt": "2022-07-08T10:48:21.157Z",
+            "updatedAt": "2022-08-22T10:48:21.157Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R0Y",
+            "productId": "01M89H9EAM08N3JHJ9S42QWMY8",
+            "weight": 80,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 63.45,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/60354209.png",
+            "createdAt": "2022-07-16T06:33:44.690Z",
+            "updatedAt": "2022-08-30T06:33:44.690Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R0Z",
+            "productId": "01M89H9EAMVNBYSY03Z715QJF8",
+            "weight": 80,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 72.66,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/107305734.png",
+            "createdAt": "2022-07-24T08:09:28.790Z",
+            "updatedAt": "2022-09-07T08:09:28.790Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R10",
+            "productId": "01M89H9EAMHSZZBNBNC2J0ZTWE",
+            "weight": 6,
+            "weightUnit": "",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 41.57,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/114268969.png",
+            "createdAt": "2022-08-01T21:12:14.343Z",
+            "updatedAt": "2022-09-15T21:12:14.343Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R11",
+            "productId": "01M89H9EAM97VFSANDJFGS7VDZ",
+            "weight": 6,
+            "weightUnit": "",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 38.3,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/62874615.png",
+            "createdAt": "2022-08-11T04:14:04.815Z",
+            "updatedAt": "2022-09-25T04:14:04.815Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R12",
+            "productId": "01M89H9EAMYSGXPYG3Z1HPKDWX",
+            "weight": 80,
+            "weightUnit": "STICK",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 59.62,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/1386715.png",
+            "createdAt": "2022-08-23T01:40:00.166Z",
+            "updatedAt": "2022-10-07T01:40:00.166Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R13",
+            "productId": "01M89H9EAMNR6KGXT1CBEN5N79",
+            "weight": 80,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 68.75,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/126090084.png",
+            "createdAt": "2022-08-29T23:25:12.441Z",
+            "updatedAt": "2022-10-13T23:25:12.441Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R14",
+            "productId": "01M89H9EAMRT6DXDYXV6CSPB59",
+            "weight": 1,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 55.5,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/123183914.png",
+            "createdAt": "2022-09-10T12:50:12.387Z",
+            "updatedAt": "2022-10-25T12:50:12.387Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R15",
+            "productId": "01M89H9EAM505X68QA3HF3TVVJ",
+            "weight": 400,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 86.94,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/122128437.png",
+            "createdAt": "2022-09-18T06:31:19.555Z",
+            "updatedAt": "2022-11-02T06:31:19.555Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R16",
+            "productId": "01M89H9EAMDK5G0TJC1HWKEN5E",
+            "weight": 400,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 93.01,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/122128452.png",
+            "createdAt": "2022-09-26T05:24:46.411Z",
+            "updatedAt": "2022-11-10T05:24:46.411Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R17",
+            "productId": "01M89H9EAM7J265QZ1DFED2F4N",
+            "weight": 400,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 66.96,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/122128425.png",
+            "createdAt": "2022-10-02T05:31:09.218Z",
+            "updatedAt": "2022-11-16T05:31:09.218Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R18",
+            "productId": "01M89H9EAM5YPFC17FV45S2PVD",
+            "weight": 1.5,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 33.77,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/123184111.png",
+            "createdAt": "2022-10-14T13:14:06.874Z",
+            "updatedAt": "2022-11-28T13:14:06.874Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R19",
+            "productId": "01M89H9EAMXT3PGQMATHT9B8A1",
+            "weight": 1.3,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 87.86,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/124823114.png",
+            "createdAt": "2022-10-19T18:00:40.209Z",
+            "updatedAt": "2022-12-03T18:00:40.209Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R1A",
+            "productId": "01M89H9EAMXT3PGQMATHT9B8A1",
+            "weight": 475,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 75.25,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/1386652.png",
+            "createdAt": "2022-10-27T18:54:14.689Z",
+            "updatedAt": "2022-12-11T18:54:14.689Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R1B",
+            "productId": "01M89H9EANMVGHDRTR358XK4BT",
+            "weight": 475,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 43.78,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/124823116.png",
+            "createdAt": "2022-11-11T04:09:43.489Z",
+            "updatedAt": "2022-12-26T04:09:43.489Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R1C",
+            "productId": "01M89H9EAN71QWMZM7TRJEGJEB",
+            "weight": 475,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 47.33,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/124823115.png",
+            "createdAt": "2022-11-15T18:19:09.076Z",
+            "updatedAt": "2022-12-30T18:19:09.076Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R1D",
+            "productId": "01M89H9EANNFNN90BEHABRGMYM",
+            "weight": 1.4,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 20.74,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/124823317.png",
+            "createdAt": "2022-11-23T12:52:27.736Z",
+            "updatedAt": "2023-01-07T12:52:27.736Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R1E",
+            "productId": "01M89H9EANTAS16BB6KVWWT8W5",
+            "weight": 1.4,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 57.11,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/124823334.png",
+            "createdAt": "2022-12-01T09:30:19.948Z",
+            "updatedAt": "2023-01-15T09:30:19.948Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R1F",
+            "productId": "01M89H9EANV9R250XCF1DC0GAH",
+            "weight": 1.5,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 79.88,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/124823335.png",
+            "createdAt": "2022-12-15T15:59:29.286Z",
+            "updatedAt": "2023-01-29T15:59:29.286Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R1G",
+            "productId": "01M89H9EANWZ9MANM9EDPGB51A",
+            "weight": 750,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 34.53,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/124824338.png",
+            "createdAt": "2022-12-19T13:20:37.804Z",
+            "updatedAt": "2023-02-02T13:20:37.804Z",
+            "deletedAt": null
+        },
+        {
+            "id": "01M9NG0XEJA8FP6DNZTD977R1H",
+            "productId": "01M89H9EANZW6QMXKPJNDJ1DAV",
+            "weight": 750,
+            "weightUnit": "L",
+            "packaging": "tub",
+            "badge": "regular",
+            "price": 19.89,
+            "isAvailable": false,
+            "imageUrl": "https://assets.unileversolutions.com/v1/1383340.png",
+            "createdAt": "2022-12-28T03:33:43.004Z",
+            "updatedAt": "2023-02-11T03:33:43.004Z",
+            "deletedAt": null
+        }
+    ]
+}
