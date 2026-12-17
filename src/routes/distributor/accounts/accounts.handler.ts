@@ -4,11 +4,11 @@ import db from '@lib/db';
 import ulid from '@lib/ulid';
 import { account, access, user, freezer } from '@lib/db/schema';
 import {
-    buildFilterConditions,
-    buildOrderBy,
-    buildScopeConditions,
-    buildScopedAccountCondition,
-    type AccountListQuery,
+  buildFilterConditions,
+  buildOrderBy,
+  buildScopeConditions,
+  buildScopedAccountCondition,
+  type AccountListQuery,
 } from './_helpers/scope';
 
 // Re-export the list-query types / constants so consumers can import them
@@ -31,13 +31,129 @@ export const CREATABLE_ACCOUNT_TYPES = ['dealer', 'direct-store'] as const;
 
 /** Maximum lengths, mirroring the varchar limits in the Drizzle schema. */
 const FIELD_LIMITS = {
-    name: 255,
-    addressLine1: 255,
-    addressLine2: 255,
-    phone: 32,
-    isrCode: 26,
-    sapCode: 26,
+  name: 255,
+  addressLine1: 255,
+  addressLine2: 255,
+  phone: 32,
+  isrCode: 26,
+  sapCode: 26,
 } as const;
+
+/**
+ * Minimum lengths for address fields, mirroring the DB CHECK constraints in
+ * `schema/account.ts` and the client-side `minlength` in the form. Kept in sync
+ * across all three so a short address is rejected at the handler, not just the
+ * browser (which a non-browser client bypasses) or the database (a 500).
+ *
+ * Phone is intentionally absent here: `normalizePhone` below is the phone
+ * validator (a valid Philippine number is inherently long enough), so a separate
+ * min-length check would be redundant and would clobber the more helpful format
+ * error. The DB still enforces a floor via `account_phone_min_length` as
+ * defense in depth.
+ */
+const FIELD_MIN_LENGTHS = {
+  addressLine1: 5,
+  addressLine2: 5,
+} as const;
+
+/**
+ * Normalize a Philippine phone number to the standard format: `+63 9XX-XXX-XXXX`.
+ *
+ * Accepts a wide range of input formats and converts them to a canonical
+ * representation. The national prefix (`0`), country code (`+63`/`63`), and any
+ * separators (spaces, dashes, dots) are all optional — a bare subscriber number
+ * is enough:
+ * - Mobile: `9178338989`, `917-833-8989`, `917 833 8989`, `09178338989`,
+ *   `+639178338989`, `639178338989` → `+63 917-833-8989`
+ * - Landline: `212345678`, `0212345678`, `+63212345678` → `+63 2 1234-5678`
+ *
+ * Returns `null` if the input cannot be normalized to a valid PH phone number.
+ */
+const normalizePhone = (input: string): string | null => {
+  // Strip all non-digit characters except leading +
+  const cleaned = input.replace(/[^+\d]/g, '');
+
+  // Extract country code and number. A bare number (no +63/63/0 prefix) is
+  // treated as already-national, so `9178338989` works without a prefix.
+  let countryCode = '';
+  let number = cleaned;
+
+  if (cleaned.startsWith('+63')) {
+    countryCode = '+63';
+    number = cleaned.slice(3);
+  } else if (cleaned.startsWith('63')) {
+    countryCode = '+63';
+    number = cleaned.slice(2);
+  } else if (cleaned.startsWith('0')) {
+    countryCode = '+63';
+    number = cleaned.slice(1);
+  } else {
+    // No prefix: assume the digits are already the national number.
+    countryCode = '+63';
+    number = cleaned;
+  }
+
+  // A bare number must still look like a PH number: mobile starts with 9,
+  // landline with 2-8. Reject anything else (e.g. leading 1, or empty).
+  if (!/^[2-9]/.test(number)) return null;
+
+  // Validate and format based on number type
+  // Mobile: starts with 9, followed by 9 digits (total 10 after country code)
+  if (number.startsWith('9') && number.length === 10) {
+    // Format: +63 9XX-XXX-XXXX
+    const area = number.slice(0, 3);
+    const first = number.slice(3, 6);
+    const second = number.slice(6, 10);
+    return `${countryCode} ${area}-${first}-${second}`;
+  }
+
+  // Landline: starts with 2-8 (area code), followed by 7-9 digits
+  // Common area codes: 2 (Manila), 32 (Central Luzon), 381 (Baguio), etc.
+  if (/^[2-8]/.test(number) && number.length >= 8 && number.length <= 11) {
+    // Determine area code length based on total length and starting digit
+    let areaCode: string;
+    let subscriber: string;
+
+    if (number.startsWith('2') && number.length === 9) {
+      // Manila: 2 + 8 digits (e.g., 212345678 → 2 1234-5678)
+      areaCode = '2';
+      subscriber = number.slice(1);
+    } else if (number.length === 9) {
+      // 1-digit area code + 7-digit subscriber (e.g., 31234567 → 3 123-4567)
+      areaCode = number.slice(0, 1);
+      subscriber = number.slice(1);
+    } else if (number.length === 10) {
+      // Could be: 1-digit area + 8-digit subscriber (Manila: 212345678 → 2 1234-5678)
+      //       or: 2-digit area + 7-digit subscriber (e.g., 321234567 → 32 123-4567)
+      // Manila always uses 1-digit area code
+      if (number.startsWith('2')) {
+        areaCode = '2';
+        subscriber = number.slice(1);
+      } else {
+        areaCode = number.slice(0, 2);
+        subscriber = number.slice(2);
+      }
+    } else if (number.length === 11) {
+      // 2-digit area code + 8-digit subscriber (e.g., 3212345678 → 32 1234-5678)
+      areaCode = number.slice(0, 2);
+      subscriber = number.slice(2);
+    } else {
+      // Fallback: use first 2 digits as area code
+      areaCode = number.slice(0, 2);
+      subscriber = number.slice(2);
+    }
+
+    // Format subscriber number based on length
+    if (subscriber.length === 8) {
+      return `${countryCode} ${areaCode} ${subscriber.slice(0, 4)}-${subscriber.slice(4)}`;
+    } else if (subscriber.length === 7) {
+      return `${countryCode} ${areaCode} ${subscriber.slice(0, 3)}-${subscriber.slice(3)}`;
+    }
+  }
+
+  // Cannot normalize
+  return null;
+};
 
 /**
  * Raised when user input fails validation.
@@ -46,32 +162,51 @@ const FIELD_LIMITS = {
  * messages instead of leaking a raw Postgres failure as an unhandled 500.
  */
 export class ValidationError extends Error {
-    readonly fields: Record<string, string>;
+  readonly fields: Record<string, string>;
 
-    constructor(fields: Record<string, string>) {
-        super('Account form validation failed');
-        this.name = 'ValidationError';
-        this.fields = fields;
-    }
+  constructor(fields: Record<string, string>) {
+    super('Account form validation failed');
+    this.name = 'ValidationError';
+    this.fields = fields;
+  }
 }
 
 /** Raised when a `:id` target is missing or outside the caller's branch. */
 export class NotFoundError extends Error {
-    constructor(message: string) {
-        super(message);
-        this.name = 'NotFoundError';
-    }
+  constructor(message: string) {
+    super(message);
+    this.name = 'NotFoundError';
+  }
 }
 
 /** Cleaned payload shape returned by `validateAccountPayload`. */
 type CleanAccountFields = {
-    name: string;
-    addressLine1: string;
-    addressLine2: string;
-    phone: string;
-    isrCode: string | null;
-    sapCode: string | null;
+  name: string;
+  addressLine1: string;
+  addressLine2: string;
+  phone: string;
+  isrCode: string | null;
+  sapCode: string | null;
 };
+
+/**
+ * Human-friendly labels for each form field, keyed by the field name used in
+ * validation errors. The UI shows these messages verbatim under each input, so
+ * the wording here is user-facing copy, not a log line — prefer plain language
+ * over the raw field key.
+ */
+const FIELD_LABELS: Record<string, string> = {
+  type: 'Account Type',
+  name: 'Account Name',
+  addressLine1: 'Address Line 1',
+  addressLine2: 'Address Line 2',
+  phone: 'Phone No.',
+  sapCode: 'SAP Code',
+  isrCode: 'ISR Code',
+};
+
+/** Look up a field's display label, falling back to the raw key. */
+const fieldLabel = (key: string): string => FIELD_LABELS[key] ?? key;
 
 /**
  * Validate and normalise an account create/update payload.
@@ -86,64 +221,88 @@ type CleanAccountFields = {
  * all of them in a single round trip.
  */
 const validateAccountPayload = (
-    raw: CleanAccountFields,
-    opts: { requireType?: boolean; type?: string } = {},
+  raw: CleanAccountFields,
+  opts: { requireType?: boolean; type?: string } = {},
 ): CleanAccountFields & { type?: string } => {
-    const errors: Record<string, string> = {};
-    const trimmed = {
-        name: raw.name.trim(),
-        addressLine1: raw.addressLine1.trim(),
-        addressLine2: raw.addressLine2.trim(),
-        phone: raw.phone.trim(),
-        isrCode: raw.isrCode?.trim() || null,
-        sapCode: raw.sapCode?.trim() || null,
-    };
+  const errors: Record<string, string> = {};
+  const trimmed = {
+    name: raw.name.trim(),
+    addressLine1: raw.addressLine1.trim(),
+    addressLine2: raw.addressLine2.trim(),
+    phone: raw.phone.trim(),
+    isrCode: raw.isrCode?.trim() || null,
+    sapCode: raw.sapCode?.trim() || null,
+  };
 
-    // Required fields must be non-empty after trimming.
-    for (const key of [
-        'name',
-        'addressLine1',
-        'addressLine2',
-        'phone',
-    ] as const) {
-        if (!trimmed[key]) errors[key] = `${key} is required`;
+  // Required fields must be non-empty after trimming.
+  for (const key of [
+    'name',
+    'addressLine1',
+    'addressLine2',
+    'phone',
+  ] as const) {
+    if (!trimmed[key]) errors[key] = `${fieldLabel(key)} is required.`;
+  }
+
+  // Minimum lengths for address fields, mirroring the DB CHECK constraints
+  // and the client-side minlength. Only checked when the field is present
+  // (a missing field is already flagged as required above).
+  for (const [key, min] of Object.entries(FIELD_MIN_LENGTHS) as [
+    keyof typeof FIELD_MIN_LENGTHS,
+    number,
+  ][]) {
+    const value = trimmed[key];
+    if (value && value.length < min) {
+      errors[key] = `${fieldLabel(key)} must be at least ${min} characters.`;
     }
+  }
 
-    // Length limits, matching the varchar widths in the schema.
-    for (const [key, max] of Object.entries(FIELD_LIMITS) as [
-        keyof typeof FIELD_LIMITS,
-        number,
-    ][]) {
-        const value = trimmed[key];
-        if (value && value.length > max) {
-            errors[key] = `${key} must be ${max} characters or fewer`;
-        }
+  // Normalize phone number to standard format: +63 9XX-XXX-XXXX
+  if (trimmed.phone) {
+    const normalized = normalizePhone(trimmed.phone);
+    if (normalized) {
+      trimmed.phone = normalized;
+    } else {
+      errors.phone =
+        'Enter a valid Philippine number, e.g. 917-833-8989 or 0917-833-8989.';
     }
+  }
 
-    // The type must be one a distributor is allowed to create.
-    if (opts.requireType) {
-        const type = (opts.type ?? '').trim();
-        if (!(CREATABLE_ACCOUNT_TYPES as readonly string[]).includes(type)) {
-            errors.type = `type must be one of: ${CREATABLE_ACCOUNT_TYPES.join(', ')}`;
-        }
+  // Length limits, matching the varchar widths in the schema.
+  for (const [key, max] of Object.entries(FIELD_LIMITS) as [
+    keyof typeof FIELD_LIMITS,
+    number,
+  ][]) {
+    const value = trimmed[key];
+    if (value && value.length > max) {
+      errors[key] = `${fieldLabel(key)} must be ${max} characters or fewer.`;
     }
+  }
 
-    if (Object.keys(errors).length > 0) throw new ValidationError(errors);
+  // The type must be one a distributor is allowed to create.
+  if (opts.requireType) {
+    const type = (opts.type ?? '').trim();
+    if (!(CREATABLE_ACCOUNT_TYPES as readonly string[]).includes(type)) {
+      errors.type = `Choose a valid account type (${CREATABLE_ACCOUNT_TYPES.join(', ')}).`;
+    }
+  }
 
-    // `type` is only present when the caller required it, so it is narrowed
-    // above by the whitelist check before we get here.
-    return opts.requireType
-        ? { ...trimmed, type: (opts.type ?? '').trim() }
-        : { ...trimmed };
+  if (Object.keys(errors).length > 0) throw new ValidationError(errors);
+
+  // `type` is only present when the caller required it, so it is narrowed
+  // above by the whitelist check before we get here.
+  return opts.requireType
+    ? { ...trimmed, type: (opts.type ?? '').trim() }
+    : { ...trimmed };
 };
 
 /** Result of a paginated account-list query. */
 export type AccountListResult = {
-    items: Account[];
-    total: number;
-    page: number;
-    limit: number;
-    totalPages: number;
+  items: Account[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
 };
 
 /**
@@ -155,44 +314,44 @@ export type AccountListResult = {
  * count so the caller can render pagination.
  */
 export const getAllAccounts = async (
-    distributorAccountId: string,
-    filters: AccountListQuery = {},
+  distributorAccountId: string,
+  filters: AccountListQuery = {},
 ): Promise<AccountListResult> => {
-    const page = Math.max(1, filters.page ?? 1);
-    const limit = Math.max(1, filters.limit ?? 10);
+  const page = Math.max(1, filters.page ?? 1);
+  const limit = Math.max(1, filters.limit ?? 10);
 
-    // 1. Scope: which accounts belong to this distributor's branch.
-    const scope = buildScopeConditions(distributorAccountId);
-    // 2. Filters: search / type / active.
-    const filter = buildFilterConditions(filters);
-    // 3. Ordering: the requested sort column + direction.
-    const orderBy = buildOrderBy(filters);
+  // 1. Scope: which accounts belong to this distributor's branch.
+  const scope = buildScopeConditions(distributorAccountId);
+  // 2. Filters: search / type / active.
+  const filter = buildFilterConditions(filters);
+  // 3. Ordering: the requested sort column + direction.
+  const orderBy = buildOrderBy(filters);
 
-    // Combine scope + filters into the single WHERE clause both queries share.
-    const where = filter ? and(scope, filter) : scope;
+  // Combine scope + filters into the single WHERE clause both queries share.
+  const where = filter ? and(scope, filter) : scope;
 
-    const [rows, totalResult] = await Promise.all([
-        db
-            .select()
-            .from(account)
-            .where(where)
-            .orderBy(orderBy)
-            .limit(limit)
-            .offset((page - 1) * limit),
-        db.select({ value: count() }).from(account).where(where),
-    ]);
+  const [rows, totalResult] = await Promise.all([
+    db
+      .select()
+      .from(account)
+      .where(where)
+      .orderBy(orderBy)
+      .limit(limit)
+      .offset((page - 1) * limit),
+    db.select({ value: count() }).from(account).where(where),
+  ]);
 
-    const total = totalResult[0]?.value ?? 0;
+  const total = totalResult[0]?.value ?? 0;
 
-    return {
-        // SAFETY: Drizzle returns the full `account` row shape selected above,
-        // which structurally matches the global `Account` alias.
-        items: rows as unknown as Account[],
-        total,
-        page,
-        limit,
-        totalPages: Math.max(1, Math.ceil(total / limit)),
-    };
+  return {
+    // SAFETY: Drizzle returns the full `account` row shape selected above,
+    // which structurally matches the global `Account` alias.
+    items: rows as unknown as Account[],
+    total,
+    page,
+    limit,
+    totalPages: Math.max(1, Math.ceil(total / limit)),
+  };
 };
 
 /**
@@ -203,26 +362,26 @@ export const getAllAccounts = async (
  * distributor itself (all accounts in the branch hang under the distributor).
  */
 export type NewAccount = {
-    type: string;
-    name: string;
-    addressLine1: string;
-    addressLine2: string;
-    phone: string;
-    isrCode: string | null;
-    sapCode: string | null;
+  type: string;
+  name: string;
+  addressLine1: string;
+  addressLine2: string;
+  phone: string;
+  isrCode: string | null;
+  sapCode: string | null;
 };
 
 /**
  * Payload accepted when updating an existing account.
  */
 export type AccountUpdate = {
-    name: string;
-    addressLine1: string;
-    addressLine2: string;
-    phone: string;
-    isrCode: string | null;
-    sapCode: string | null;
-    isActive: boolean;
+  name: string;
+  addressLine1: string;
+  addressLine2: string;
+  phone: string;
+  isrCode: string | null;
+  sapCode: string | null;
+  isActive: boolean;
 };
 
 /**
@@ -249,17 +408,17 @@ export type AccountUpdate = {
  * anyway with the same 500.
  */
 const assertNameAvailable = async (name: string): Promise<void> => {
-    const clash = await db
-        .select({ id: account.id })
-        .from(account)
-        .where(eq(account.name, name))
-        .limit(1);
+  const clash = await db
+    .select({ id: account.id })
+    .from(account)
+    .where(eq(account.name, name))
+    .limit(1);
 
-    if (clash.length > 0) {
-        throw new ValidationError({
-            name: 'An account with this name already exists.',
-        });
-    }
+  if (clash.length > 0) {
+    throw new ValidationError({
+      name: 'An account with this name already exists.',
+    });
+  }
 };
 
 /**
@@ -269,55 +428,55 @@ const assertNameAvailable = async (name: string): Promise<void> => {
  * its own name does not collide with itself.
  */
 const assertNameAvailableFor = async (
-    name: string,
-    excludeId: string,
+  name: string,
+  excludeId: string,
 ): Promise<void> => {
-    const clash = await db
-        .select({ id: account.id })
-        .from(account)
-        .where(and(eq(account.name, name), sql`${account.id} <> ${excludeId}`))
-        .limit(1);
+  const clash = await db
+    .select({ id: account.id })
+    .from(account)
+    .where(and(eq(account.name, name), sql`${account.id} <> ${excludeId}`))
+    .limit(1);
 
-    if (clash.length > 0) {
-        throw new ValidationError({
-            name: 'An account with this name already exists.',
-        });
-    }
+  if (clash.length > 0) {
+    throw new ValidationError({
+      name: 'An account with this name already exists.',
+    });
+  }
 };
 
 export const createAccount = async (
-    distributorAccountId: string,
-    data: NewAccount,
+  distributorAccountId: string,
+  data: NewAccount,
 ): Promise<Account> => {
-    const clean = validateAccountPayload(data, {
-        requireType: true,
-        type: data.type,
-    });
+  const clean = validateAccountPayload(data, {
+    requireType: true,
+    type: data.type,
+  });
 
-    // `requireType` guarantees `type` is present and whitelist-checked, so the
-    // enum column below receives a defined value.
-    const type = clean.type as (typeof CREATABLE_ACCOUNT_TYPES)[number];
+  // `requireType` guarantees `type` is present and whitelist-checked, so the
+  // enum column below receives a defined value.
+  const type = clean.type as (typeof CREATABLE_ACCOUNT_TYPES)[number];
 
-    await assertNameAvailable(clean.name);
+  await assertNameAvailable(clean.name);
 
-    const rows = await db
-        .insert(account)
-        .values({
-            id: ulid.generate(),
-            type,
-            parentId: distributorAccountId,
-            distributorId: distributorAccountId,
-            name: clean.name,
-            addressLine1: clean.addressLine1,
-            addressLine2: clean.addressLine2,
-            phone: clean.phone,
-            isrCode: clean.isrCode,
-            sapCode: clean.sapCode,
-        })
-        .returning();
+  const rows = await db
+    .insert(account)
+    .values({
+      id: ulid.generate(),
+      type,
+      parentId: distributorAccountId,
+      distributorId: distributorAccountId,
+      name: clean.name,
+      addressLine1: clean.addressLine1,
+      addressLine2: clean.addressLine2,
+      phone: clean.phone,
+      isrCode: clean.isrCode,
+      sapCode: clean.sapCode,
+    })
+    .returning();
 
-    // SAFETY: `.returning()` yields the full inserted `account` row.
-    return rows[0] as unknown as Account;
+  // SAFETY: `.returning()` yields the full inserted `account` row.
+  return rows[0] as unknown as Account;
 };
 
 /**
@@ -328,55 +487,55 @@ export const createAccount = async (
  * The dealer is verified to belong to the distributor's branch before insert.
  */
 export const createHapistore = async (
-    distributorAccountId: string,
-    dealerAccountId: string,
-    data: Omit<NewAccount, 'type'>,
+  distributorAccountId: string,
+  dealerAccountId: string,
+  data: Omit<NewAccount, 'type'>,
 ): Promise<Account> => {
-    const clean = validateAccountPayload(data);
+  const clean = validateAccountPayload(data);
 
-    // Verify the dealer is a valid parent: it must be a real dealer inside the
-    // distributor's own branch. Scoping on `distributorId` (not `parentId`) is
-    // what stops a forged parent id from grafting an account into another
-    // branch — see AGENTS.md, "A parent reference must be validated on write".
-    const dealer = await db
-        .select({ id: account.id })
-        .from(account)
-        .where(
-            and(
-                eq(account.id, dealerAccountId),
-                eq(account.type, 'dealer'),
-                eq(account.distributorId, distributorAccountId),
-                isNull(account.deletedAt),
-            ),
-        )
-        .limit(1);
+  // Verify the dealer is a valid parent: it must be a real dealer inside the
+  // distributor's own branch. Scoping on `distributorId` (not `parentId`) is
+  // what stops a forged parent id from grafting an account into another
+  // branch — see AGENTS.md, "A parent reference must be validated on write".
+  const dealer = await db
+    .select({ id: account.id })
+    .from(account)
+    .where(
+      and(
+        eq(account.id, dealerAccountId),
+        eq(account.type, 'dealer'),
+        eq(account.distributorId, distributorAccountId),
+        isNull(account.deletedAt),
+      ),
+    )
+    .limit(1);
 
-    if (dealer.length === 0) {
-        throw new NotFoundError(
-            `Dealer not found or not in branch: ${dealerAccountId}`,
-        );
-    }
+  if (dealer.length === 0) {
+    throw new NotFoundError(
+      `Dealer not found or not in branch: ${dealerAccountId}`,
+    );
+  }
 
-    await assertNameAvailable(clean.name);
+  await assertNameAvailable(clean.name);
 
-    const rows = await db
-        .insert(account)
-        .values({
-            id: ulid.generate(),
-            type: 'hapistore',
-            parentId: dealerAccountId,
-            distributorId: distributorAccountId,
-            name: clean.name,
-            addressLine1: clean.addressLine1,
-            addressLine2: clean.addressLine2,
-            phone: clean.phone,
-            isrCode: clean.isrCode,
-            sapCode: clean.sapCode,
-        })
-        .returning();
+  const rows = await db
+    .insert(account)
+    .values({
+      id: ulid.generate(),
+      type: 'hapistore',
+      parentId: dealerAccountId,
+      distributorId: distributorAccountId,
+      name: clean.name,
+      addressLine1: clean.addressLine1,
+      addressLine2: clean.addressLine2,
+      phone: clean.phone,
+      isrCode: clean.isrCode,
+      sapCode: clean.sapCode,
+    })
+    .returning();
 
-    // SAFETY: `.returning()` yields the full inserted `account` row.
-    return rows[0] as unknown as Account;
+  // SAFETY: `.returning()` yields the full inserted `account` row.
+  return rows[0] as unknown as Account;
 };
 
 /**
@@ -390,34 +549,34 @@ export const createHapistore = async (
  * edit is refused rather than silently applied across branches.
  */
 export const updateAccount = async (
-    distributorAccountId: string,
-    id: string,
-    data: AccountUpdate,
+  distributorAccountId: string,
+  id: string,
+  data: AccountUpdate,
 ): Promise<Account | undefined> => {
-    const clean = validateAccountPayload(data);
+  const clean = validateAccountPayload(data);
 
-    // Reject a rename onto a name another account already holds. Excluding `id`
-    // means keeping the current name is a no-op rather than a self-collision.
-    // Without this, the DB's unique constraint fires as an unhandled 500.
-    await assertNameAvailableFor(clean.name, id);
+  // Reject a rename onto a name another account already holds. Excluding `id`
+  // means keeping the current name is a no-op rather than a self-collision.
+  // Without this, the DB's unique constraint fires as an unhandled 500.
+  await assertNameAvailableFor(clean.name, id);
 
-    const rows = await db
-        .update(account)
-        .set({
-            name: clean.name,
-            addressLine1: clean.addressLine1,
-            addressLine2: clean.addressLine2,
-            phone: clean.phone,
-            isrCode: clean.isrCode,
-            sapCode: clean.sapCode,
-            isActive: data.isActive,
-            updatedAt: new Date(),
-        })
-        .where(buildScopedAccountCondition(distributorAccountId, id))
-        .returning();
+  const rows = await db
+    .update(account)
+    .set({
+      name: clean.name,
+      addressLine1: clean.addressLine1,
+      addressLine2: clean.addressLine2,
+      phone: clean.phone,
+      isrCode: clean.isrCode,
+      sapCode: clean.sapCode,
+      isActive: data.isActive,
+      updatedAt: new Date(),
+    })
+    .where(buildScopedAccountCondition(distributorAccountId, id))
+    .returning();
 
-    // SAFETY: `.returning()` yields the full updated `account` row.
-    return rows[0] ? (rows[0] as unknown as Account) : undefined;
+  // SAFETY: `.returning()` yields the full updated `account` row.
+  return rows[0] ? (rows[0] as unknown as Account) : undefined;
 };
 
 /**
@@ -432,16 +591,16 @@ export const updateAccount = async (
  * either the account is already deleted or it is not yours.
  */
 export const deleteAccount = async (
-    distributorAccountId: string,
-    id: string,
+  distributorAccountId: string,
+  id: string,
 ): Promise<boolean> => {
-    const rows = await db
-        .update(account)
-        .set({ deletedAt: new Date(), updatedAt: new Date() })
-        .where(buildScopedAccountCondition(distributorAccountId, id))
-        .returning({ id: account.id });
+  const rows = await db
+    .update(account)
+    .set({ deletedAt: new Date(), updatedAt: new Date() })
+    .where(buildScopedAccountCondition(distributorAccountId, id))
+    .returning({ id: account.id });
 
-    return rows.length > 0;
+  return rows.length > 0;
 };
 
 /**
@@ -453,51 +612,49 @@ export const deleteAccount = async (
  * `distributorId`; a distributor owns its own freezers.
  */
 export const getAccountData = async (
-    distributorAccountId: string,
-    id: string,
+  distributorAccountId: string,
+  id: string,
 ): Promise<AccountDetail> => {
-    // Fetch the account, scoped to the caller's branch. An id outside the
-    // branch matches nothing and raises NotFoundError, so the manage page
-    // cannot be used to read another distributor's accounts.
-    const accountRows = await db
-        .select()
-        .from(account)
-        .where(buildScopedAccountCondition(distributorAccountId, id))
-        .limit(1);
+  // Fetch the account, scoped to the caller's branch. An id outside the
+  // branch matches nothing and raises NotFoundError, so the manage page
+  // cannot be used to read another distributor's accounts.
+  const accountRows = await db
+    .select()
+    .from(account)
+    .where(buildScopedAccountCondition(distributorAccountId, id))
+    .limit(1);
 
-    if (accountRows.length === 0)
-        throw new NotFoundError(`Account not found: ${id}`);
-    // SAFETY: full `account` row selected above; structurally an `Account`.
-    const accountRow = accountRows[0] as unknown as Account;
+  if (accountRows.length === 0)
+    throw new NotFoundError(`Account not found: ${id}`);
+  // SAFETY: full `account` row selected above; structurally an `Account`.
+  const accountRow = accountRows[0] as unknown as Account;
 
-    // Fetch users linked to this account via the access join table.
-    const userRows = await db
-        .select({ user })
-        .from(access)
-        .innerJoin(user, eq(access.userId, user.id))
-        .where(and(eq(access.accountId, id), isNull(user.deletedAt)));
+  // Fetch users linked to this account via the access join table.
+  const userRows = await db
+    .select({ user })
+    .from(access)
+    .innerJoin(user, eq(access.userId, user.id))
+    .where(and(eq(access.accountId, id), isNull(user.deletedAt)));
 
-    // SAFETY: each row is the full `user` entity projected by the select above,
-    // so it structurally satisfies the global `User` alias.
-    const users = userRows.map((r) => r.user as unknown as User);
+  // SAFETY: each row is the full `user` entity projected by the select above,
+  // so it structurally satisfies the global `User` alias.
+  const users = userRows.map((r) => r.user as unknown as User);
 
-    // Resolve the owning distributor: a distributor owns its own freezers;
-    // sub-tiers (dealer / hapistore / direct-store) point to their distributor.
-    const ownerId =
-        accountRow.type === 'distributor'
-            ? accountRow.id
-            : accountRow.distributorId!;
+  // Resolve the owning distributor: a distributor owns its own freezers;
+  // sub-tiers (dealer / hapistore / direct-store) point to their distributor.
+  const ownerId =
+    accountRow.type === 'distributor'
+      ? accountRow.id
+      : accountRow.distributorId!;
 
-    const freezerRows = await db
-        .select()
-        .from(freezer)
-        .where(
-            and(eq(freezer.distributorId, ownerId), isNull(freezer.deletedAt)),
-        );
+  const freezerRows = await db
+    .select()
+    .from(freezer)
+    .where(and(eq(freezer.distributorId, ownerId), isNull(freezer.deletedAt)));
 
-    // SAFETY: `select()` with no projection returns every `freezer` column,
-    // which is exactly the shape of the global `Freezer` alias.
-    const freezers = freezerRows as unknown as Freezer[];
+  // SAFETY: `select()` with no projection returns every `freezer` column,
+  // which is exactly the shape of the global `Freezer` alias.
+  const freezers = freezerRows as unknown as Freezer[];
 
-    return { account: accountRow, users, freezers };
+  return { account: accountRow, users, freezers };
 };
