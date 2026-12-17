@@ -17,32 +17,25 @@ document.addEventListener('alpine:init', () => {
         guide: true,
 
         async on(videoElem) {
-            this.video = videoElem;
-            this.canvas = document.createElement('canvas');
-            this.context = this.canvas.getContext('2d');
+            try {
+                this.video = videoElem;
 
-            const canvasWidth = this.video.clientWidth;
-            const canvasHeight = this.video.clientHeight;
+                this.stream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        facingMode: 'environment',
+                        audio: false,
+                    },
+                });
 
-            if (canvasWidth === 0 || canvasHeight === 0) {
-                throw new Error('Video not rendered yet. Please wait.');
-            }
+                if (this.video && this.stream) {
+                    this.video.srcObject = this.stream;
+                    const scan = this.scan.bind(this);
 
-            this.canvas.width = canvasWidth;
-            this.canvas.height = canvasHeight;
-
-            this.stream = await navigator.mediaDevices.getUserMedia({
-                video: {
-                    facingMode: 'environment',
-                    audio: false,
-                },
-            });
-
-            if (this.video && this.stream) {
-                this.video.srcObject = this.stream;
-                const scan = this.scan.bind(this);
-
-                requestAnimationFrame(scan);
+                    requestAnimationFrame(scan);
+                }
+            } catch (err) {
+                this.message = 'Error loading the camera.';
+                console.error(`Error loading camera: ${err.message}`);
             }
         },
 

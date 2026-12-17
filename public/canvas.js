@@ -144,8 +144,8 @@ export default class Canvas {
         ctx.font = `400 ${fontSize}px 'Geist', sans-serif`;
         ctx.textBaseline = 'middle';
         ctx.fillStyle = '#f3f4f6';
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';
-        ctx.shadowBlur = 4;
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
+        ctx.shadowBlur = 2;
 
         ctx.fillText(APP_NAME, paddingX + LOGO_WIDTH + 12, headerCenterY + 12);
         ctx.shadowBlur = 0;
@@ -163,6 +163,8 @@ export default class Canvas {
         ctx.font = `400 ${codeFontSize}px 'Geist', sans-serif`;
         ctx.textAlign = 'right';
         ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
+        ctx.shadowBlur = 2;
 
         ctx.fillText(CABCON_CODE, canvas.width - paddingX, headerCenterY + 12);
     }
@@ -194,6 +196,8 @@ export default class Canvas {
         ctx.font = `400 ${fontSize}px 'Geist', sans-serif`;
         ctx.textAlign = 'left';
         ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
+        ctx.shadowBlur = 2;
 
         ctx.fillText(scanResult, paddingX, canvas.height - 20);
     }
@@ -236,7 +240,7 @@ export default class Canvas {
         ctx.filter = 'none';
 
         // Draw translucent white overlay
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
         ctx.fillRect(x, y, width, height);
 
         ctx.restore();
