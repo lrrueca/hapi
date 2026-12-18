@@ -31,7 +31,7 @@ const CREATABLE_TYPES: [string, string][] = [
  *  - a delegated `input` listener clears a field's error the moment the user
  *    starts editing it, so a red error never lingers over a corrected input.
  */
-const ON_BEFORE_SWAP = `{
+export const ON_BEFORE_SWAP = `{
   const ctx = event.detail.ctx;
   if (ctx.response.status < 400) return;
   event.preventDefault();
@@ -102,7 +102,7 @@ const ON_AFTER_REQUEST = `{
  * never sits under an input that is already being corrected. Bound once via
  * event delegation on the form.
  */
-const ON_INPUT = `{
+export const ON_INPUT = `{
   const form = event.currentTarget;
   const name = event.target?.name;
   if (!name) return;
@@ -131,6 +131,8 @@ interface FieldProps {
   label: string;
   type?: string;
   placeholder: string;
+  /** Prefilled value. Omit (or pass undefined) for an empty field. */
+  value?: string;
   required?: boolean;
   minlength?: number;
   maxlength?: number;
@@ -139,12 +141,13 @@ interface FieldProps {
   children?: unknown;
 }
 
-const Field: FC<FieldProps> = ({
+export const Field: FC<FieldProps> = ({
   id,
   name,
   label,
   type = 'text',
   placeholder,
+  value,
   required,
   minlength,
   maxlength,
@@ -157,7 +160,13 @@ const Field: FC<FieldProps> = ({
       <span class="label-text">{label}</span>
     </label>
     {type === 'select' ? (
-      <select id={id} name={name} class="select w-full" required={required}>
+      <select
+        id={id}
+        name={name}
+        class="select w-full"
+        value={value}
+        required={required}
+      >
         {children}
       </select>
     ) : (
@@ -167,6 +176,7 @@ const Field: FC<FieldProps> = ({
         type={type}
         class="input w-full"
         placeholder={placeholder}
+        value={value}
         required={required}
         minlength={minlength}
         maxlength={maxlength}
