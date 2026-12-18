@@ -1,19 +1,95 @@
 .wrap {
-    @apply relative mx-auto max-w-7xl px-4;
+  @apply relative mx-auto max-w-7xl px-4;
 }
 
 .btn {
-    @apply font-normal text-gray-500;
+  @apply font-normal text-gray-500;
 }
 
 .btn-link {
-    @apply no-underline;
+  @apply no-underline;
 }
 
 .badge {
-    @apply text-gray-500;
+  @apply text-gray-500;
 }
 
 .input {
-    @apply ring-0 outline-0 focus:ring-0 focus:outline-0;
+  @apply ring-0 outline-0 focus:ring-0 focus:outline-0;
+}
+
+/* daisyUI gives each button variant its own foreground via `--btn-fg`, but
+   the blanket `.btn { @apply text-gray-500 }` rule above is unlayered and so
+   outranks every utility class — it beats `@layer utilities` regardless of
+   specificity. That silently drops colored variants onto their own
+   background: `.btn-neutral` renders gray-500 on near-black at 2.25:1, well
+   under the 4.5:1 WCAG AA minimum for body text.
+
+   Re-declaring the variant here restores its intended content color (15.73:1)
+   without touching the other button styles. Keep this next to `.btn` so the
+   two rules are read together. */
+.btn-neutral {
+  @apply text-neutral-content;
+}
+
+/* --------------------------------------------------------------------------
+   Selection controls
+
+   daisyUI renders `.checkbox` and `.radio` as different shapes: the checkbox
+   is a rounded square (`--radius-selector`, 8px) with a checkmark clip-path,
+   while the radio is a circle (`border-radius: 3.4e7px`) with a filled dot.
+   That reads as two unrelated control families sitting side by side in the
+   same filter form.
+
+   Both are normalised here onto one shape — a rounded square with a checkmark
+   — and onto `--color-base-content` so the mark matches the surrounding text.
+   Selecting a radio still only ever selects one option, so no behaviour is
+   given up by making them look alike.
+
+   The rules are unlayered for the same reason as `.btn-neutral` above: they
+   must outrank daisyUI's component layer, which `@layer utilities` cannot.
+   -------------------------------------------------------------------------- */
+
+/* One shape and one border color for both controls. */
+.checkbox,
+.radio {
+  border-radius: var(--radius-selector);
+  border-color: color-mix(in oklab, var(--color-base-content) 60%, #0000);
+}
+
+/* The mark itself is `currentColor`, so pinning `color` sets its ink.
+   `.radio` normally derives `color` from `--input-color` (unset here), which
+   is why the radio mark drifted to a washed-out gray. */
+.checkbox:checked,
+.radio:checked {
+  color: var(--color-base-content);
+}
+
+/* daisyUI's radio `:checked` fills the marker with a dot. Swap that for the
+   same checkmark the checkbox uses. Two details have to match or the glyph
+   comes out wrong:
+
+   - `border-radius: 0` — daisyUI gives the radio marker a full circle
+     (`3.4e7px`) to suit its dot, and that radius rounds the tick's corners
+     into a "J" rather than a checkmark.
+   - `rotate: 45deg` — daisyUI draws the checkbox tick by rotating a square
+     45deg and clipping it; the rotation is part of the glyph, not decoration.
+     Leaving it at 0 produced a straight "J" instead of a "✓".
+
+   `rotate` is the standalone property daisyUI uses here, so overriding it
+   directly (rather than `transform`) keeps the two markers identical. */
+.radio::before {
+  background-color: var(--color-base-content);
+  border-radius: 0;
+  rotate: 45deg;
+  clip-path: polygon(20% 100%, 20% 80%, 50% 80%, 50% 0%, 70% 0%, 70% 100%);
+}
+
+/* daisyUI hides an unchecked marker with `opacity: 0` on `.checkbox::before`,
+   but its radio `::before` has no such rule — the radio marker is always
+   painted. Give the radio the same opacity gate so an unselected option reads
+   as an empty box instead of a pre-checked one. Scoped to `:not(:checked)` so
+   it cannot clobber the daisyUI `:checked` transition. */
+.radio:not(:checked)::before {
+  opacity: 0;
 }
