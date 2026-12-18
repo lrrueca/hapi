@@ -221,7 +221,7 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
               <div class="mt-6 flex justify-end gap-3">
                 <a
                   href="/distributor/accounts"
-                  class="btn btn-ghost [color:var(--color-base-content)]"
+                  class="btn btn-ghost text-(--color-base-content)"
                   onclick="accounts_filter.close()"
                 >
                   Clear
