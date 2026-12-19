@@ -65,7 +65,7 @@ export default async (c: Context) => {
         SELECT 1
         FROM jsonb_array_elements_text(${t.product.tags}) AS tag
         WHERE LOWER(tag) IN (${chunks})
-        )`,
+      )`,
     );
   }
 
