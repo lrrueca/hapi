@@ -1,74 +1,78 @@
 document.addEventListener('alpine:init', () => {
-    const formatter = new Intl.NumberFormat('en-PH', {
-        style: 'currency',
-        currency: 'PHP',
-    });
+  const formatter = new Intl.NumberFormat('en-PH', {
+    style: 'currency',
+    currency: 'PHP',
+  });
 
-    Alpine.store('cart', {
-        items: Alpine.$persist([]),
+  Alpine.store('cart', {
+    items: Alpine.$persist([]),
 
-        loading: false,
+    loading: false,
 
-        addItem(productId, quantity) {
-            const i = this.items.findIndex((item) => item.id === productId);
+    addItem(productId, quantity) {
+      const i = this.items.findIndex((item) => item.id === productId);
 
-            if (i > -1) {
-                this.items[i].quantity += quantity;
-            } else {
-                this.items.push({ id: productId, quantity });
-            }
-        },
+      if (i > -1) {
+        this.items[i].quantity += quantity;
+      } else {
+        this.items.push({ id: productId, quantity });
+      }
+    },
 
-        removeItem(itemId) {
-            this.items = this.items.filter((item) => item.id !== itemId);
-        },
+    removeItem(itemId) {
+      this.items = this.items.filter((item) => item.id !== itemId);
+    },
 
-        clear() {
-            this.items = [];
-        },
+    clear() {
+      this.items = [];
+    },
 
-        countItems() {
-            return this.items.length;
-        },
+    countItems() {
+      return this.items.length;
+    },
 
-        async fetchItems() {
-            this.loading = true;
+    async fetchItems() {
+      this.loading = true;
 
-            setTimeout(async () => {
-                try {
-                    const resp = await axios.post(
-                        '/dealer/api/fetch-cart-items',
-                        {
-                            items: this.items,
-                        },
-                    );
+      setTimeout(async () => {
+        try {
+          const resp = await axios.post('/dealer/api/fetch-cart-items', {
+            items: this.items,
+          });
 
-                    const { data } = resp.data;
+          const { data } = resp.data;
 
-                    this.items = data.items;
-                } catch (err) {
-                    alert('Oops! Something went wrong.');
-                    console.error(err);
-                }
+          this.items = data.items;
+        } catch (err) {
+          alert('Oops! Something went wrong.');
+          console.error(err);
+        }
 
-                this.loading = false;
-            }, 2000);
-        },
+        this.loading = false;
+      }, 2000);
+    },
 
-        getItemTotal(itemId) {
-            const item = this.items.find((item) => item.id === itemId);
-            const total = item ? item.quantity * item.price : 0;
+    getItemTotal(itemId) {
+      const item = this.items.find((item) => item.id === itemId);
+      const total = item ? item.quantity * item.price : 0;
 
-            return formatter.format(total);
-        },
+      return formatter.format(total);
+    },
 
-        getCartTotal() {
-            const total = this.items.reduce(
-                (acc, item) => acc + item.quantity * item.price,
-                0,
-            );
+    getCartTotal() {
+      const total = this.items.reduce(
+        (acc, item) => acc + item.quantity * item.price,
+        0,
+      );
 
-            return formatter.format(total);
-        },
-    });
+      return formatter.format(total);
+    },
+
+    formatPrice(itemId) {
+      const item = this.items.find((item) => item.id === itemId);
+      const price = item ? item.quantity * item.price : 0;
+
+      return formatter.format(price);
+    },
+  });
 });
