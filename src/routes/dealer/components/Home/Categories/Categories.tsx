@@ -2,36 +2,35 @@ import type { FC } from 'hono/jsx';
 import { cx } from 'hono/css';
 import styles from './Categories.styles';
 
-const brands = [
-    'Bestseller',
-    'Classic',
-    'Birthday',
-    "Hershey's",
-    'Selecta Treats',
-    'Boom Boom',
-    'Cornetto',
-    'Magnum',
-];
-
 const Categories: FC = () => {
-    return (
-        <div class={cx('scrollbar-hide overflow-x-auto', styles.scrollbarHide)}>
-            <div class="tabs tabs-sm flex-nowrap gap-2">
-                {brands.map((brand: string, index: number) => (
-                    <label
-                        key={index}
-                        class={cx(
-                            'tab text-nowrap',
-                            index === 0 ? styles.activeTab : null,
-                        )}
-                    >
-                        <input type="radio" name="listings" value={index + 1} />
-                        <span class="px-1 md:px-4">{brand}</span>
-                    </label>
-                ))}
+  return (
+    <div class={cx('scrollbar-hide overflow-x-auto', styles.scrollbarHide)}>
+      <div class="tabs tabs-sm flex-nowrap gap-2 lg:gap-4">
+        <template x-for="(item, index) in $store.catalog.brands">
+          <template x-if="index > 0">
+            <div>
+              <template x-if="$store.catalog.activeBrand === item.value">
+                <a
+                  role="tab"
+                  x-on:click="$store.catalog.setActiveBrand(item.value)"
+                  class={cx('tab px-2 text-nowrap', styles.activeTab)}
+                  x-text="item.label"
+                ></a>
+              </template>
+              <template x-if="$store.catalog.activeBrand !== item.value">
+                <a
+                  role="tab"
+                  x-on:click="$store.catalog.setActiveBrand(item.value)"
+                  class="tab cursor-pointer px-2 text-nowrap"
+                  x-text="item.label"
+                ></a>
+              </template>
             </div>
-        </div>
-    );
+          </template>
+        </template>
+      </div>
+    </div>
+  );
 };
 
 export default Categories;

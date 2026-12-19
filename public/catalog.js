@@ -1,36 +1,118 @@
+import { brands, badges, tags } from './options.js';
+
 document.addEventListener('alpine:init', () => {
-    Alpine.store('catalog', {
-        products: [],
+  Alpine.store('catalog', {
+    products: [],
+    nextCursor: null,
+    hasMore: false,
 
-        loading: false,
+    loading: false,
+    error: false,
 
-        searchParams: {
-            query: '',
-        },
+    query: '',
+    brands,
+    badges,
+    tags,
 
-        async searchProducts(limit) {
-            this.loading = true;
+    activeBrand: null,
 
-            setTimeout(async () => {
-                try {
-                    const resp = await axios.post(
-                        '/dealer/api/search-products',
-                        {
-                            ...this.searchParams,
-                            limit,
-                        },
-                    );
+    async searchProducts(loadMore = false) {
+      if (this.loading) return;
 
-                    const { data } = resp.data;
+      this.loading = true;
+      this.error = false;
 
-                    this.products = data.products;
-                } catch (err) {
-                    alert('Oops! Something went wrong.');
-                    console.log(err);
-                }
+      try {
+        const params = {
+          query: this.query,
 
-                this.loading = false;
-            }, 2000);
-        },
-    });
+          brands: _.tail(this.brands)
+            .filter((x) => x.selected)
+            .map((x) => x.value),
+
+          badges: _.tail(this.badges)
+            .filter((x) => x.selected)
+            .map((x) => x.value),
+
+          tags: _.tail(this.tags)
+            .filter((x) => x.selected)
+            .map((x) => x.value),
+
+          nextCursor: loadMore ? this.nextCursor : null,
+        };
+
+        const resp = await axios.post('/dealer/api/search-products', params);
+        const { products, nextCursor, hasMore } = resp.data.data;
+
+        this.nextCursor = nextCursor;
+        this.hasMore = hasMore;
+
+        if (loadMore) {
+          this.products.push(...products);
+        } else {
+          this.products = products;
+        }
+      } catch (err) {
+        this.error = true;
+        console.log(err);
+      }
+
+      this.loading = false;
+    },
+
+    selectOption(param, index, selected) {
+      switch (param) {
+        case 'brands':
+        case 'badges':
+        case 'tags':
+          const options = this[param];
+
+          if (index === 0) {
+            _.map(options, (item) => {
+              item.selected = selected;
+            });
+
+            return;
+          }
+
+          const allSelected = _.every(options, (item, idx) => {
+            return idx === 0 || item.selected;
+          });
+
+          options[0].selected = allSelected;
+          break;
+
+        default:
+        // do nothing
+      }
+    },
+
+    setActiveBrand(brand) {
+      if (brand === this.activeBrand) return;
+
+      _.map(this.brands, (x) => {
+        x.selected = x.value === brand;
+      });
+
+      this.activeBrand = brand;
+
+      this.searchProducts();
+    },
+
+    clearSelection() {
+      this.query = '';
+
+      _.map(this.brands, (x) => {
+        x.selected = false;
+      });
+
+      _.map(this.badges, (x) => {
+        x.selected = false;
+      });
+
+      _.map(this.tags, (x) => {
+        x.selected = false;
+      });
+    },
+  });
 });
