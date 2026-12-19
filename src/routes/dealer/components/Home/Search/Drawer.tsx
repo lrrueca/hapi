@@ -39,7 +39,7 @@ const Footer = () => {
         <button
           type="button"
           class="btn flex-1 rounded"
-          x-on:click="$store.catalog.searchProducts()"
+          x-on:click="$store.catalog.searchProducts(); $store.catalog.activeBrand = null;"
         >
           Apply Filters
         </button>
