@@ -9,11 +9,11 @@ import z from 'zod';
 const LIMIT = 20;
 
 const schema = z.object({
-  query: z.string(),
-  brands: z.array(z.string()),
-  badges: z.array(z.string()),
-  tags: z.array(z.string()),
-  nextCursor: z.ulid().or(z.null()),
+  query: z.string().optional(),
+  brands: z.array(z.string()).optional(),
+  badges: z.array(z.string()).optional(),
+  tags: z.array(z.string()).optional(),
+  nextCursor: z.ulid().or(z.null()).optional(),
   limit: z.number().optional(),
 });
 
@@ -36,7 +36,7 @@ export default async (c: Context) => {
     conditions.push(gt(t.product.id, nextCursor));
   }
 
-  if (!_.isEmpty(brands)) {
+  if (brands && !_.isEmpty(brands)) {
     conditions.push(
       sql`LOWER(${t.product.brand}) IN (${sql.join(
         brands.map((brand: string) => sql`LOWER(${brand})`),
@@ -45,7 +45,7 @@ export default async (c: Context) => {
     );
   }
 
-  if (!_.isEmpty(badges)) {
+  if (badges && !_.isEmpty(badges)) {
     conditions.push(
       sql`LOWER(${variation.badge}) IN (${sql.join(
         badges.map((badge: string) => sql`LOWER(${badge})`),
@@ -54,7 +54,7 @@ export default async (c: Context) => {
     );
   }
 
-  if (!_.isEmpty(tags)) {
+  if (tags && !_.isEmpty(tags)) {
     const chunks = sql.join(
       tags.map((tag: string) => sql`LOWER(${tag})`),
       sql`, `,
