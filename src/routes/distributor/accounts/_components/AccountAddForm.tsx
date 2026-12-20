@@ -15,115 +15,13 @@ const CREATABLE_TYPES: [string, string][] = [
 ];
 
 /**
- * Client-side behavior for the add-account drawer, injected via `hx-on`
- * attributes so the JSX stays declarative.
+ * A single labeled form field.
  *
- * The server returns validation errors as `{ error, fields: { <name>: <msg> } }`
- * with human-readable messages already composed (see `validateAccountPayload`
- * in the handler). This script's job is purely presentation:
- *
- *  - `before:swap` (4xx): cancel the swap so the JSON error never lands in the
- *    account list, then render each message under its own input, mark the input
- *    with daisyUI's `input-error`, show a summary alert, and focus the first
- *    invalid field so the user's eye goes straight to the problem.
- *  - `after:request` (2xx): reset the form, close the drawer, and clear every
- *    error state.
- *  - a delegated `input` listener clears a field's error the moment the user
- *    starts editing it, so a red error never lingers over a corrected input.
- */
-export const ON_BEFORE_SWAP = `{
-  const ctx = event.detail.ctx;
-  if (ctx.response.status < 400) return;
-  event.preventDefault();
-
-  const form = event.currentTarget;
-  let data;
-  try { data = JSON.parse(ctx.text); } catch { data = {}; }
-  const fields = data.fields || {};
-  const keys = Object.keys(fields);
-
-  // Clear any previous error state before rendering the new one.
-  form.querySelectorAll('.input-error, .select-error').forEach((el) => {
-    el.classList.remove('input-error');
-    el.classList.remove('select-error');
-  });
-  form.querySelectorAll('.field-error').forEach((el) => { el.textContent = ''; });
-  const summary = form.querySelector('#form-error-summary');
-  if (summary) summary.innerHTML = '';
-
-  if (keys.length === 0) {
-    // No per-field breakdown (e.g. a generic server error): show it once.
-    const msg = data.error || 'Something went wrong. Please try again.';
-    if (summary) summary.innerHTML = '<div class="alert alert-error"><p class="text-sm">' + msg + '</p></div>';
-    return;
-  }
-
-  // Summary: how many problems, pointing the user at the fields below.
-  if (summary) {
-    const noun = keys.length === 1 ? 'a problem' : keys.length + ' problems';
-    summary.innerHTML = '<div class="alert alert-error"><p class="text-sm">Please fix ' + noun + ' below.</p></div>';
-  }
-
-  // Per-field: the server message under its input + a red border on the input.
-  let firstBad = null;
-  for (const key of keys) {
-    const input = form.querySelector('[name="' + key + '"]');
-    const errBox = form.querySelector('.field-error[data-field="' + key + '"]');
-    if (errBox) errBox.textContent = fields[key];
-    if (input) {
-      // daisyUI styles inputs and selects with different error classes.
-      input.classList.add(input.tagName === 'SELECT' ? 'select-error' : 'input-error');
-      if (!firstBad) firstBad = input;
-    }
-  }
-  if (firstBad) firstBad.focus();
-}`;
-
-const ON_AFTER_REQUEST = `{
-  const status = event?.detail?.ctx?.response?.status;
-  if (status >= 400) return;
-
-  const form = event.currentTarget;
-  if (form && typeof form.reset === 'function') form.reset();
-  document.getElementById('drawer-add-account-form').checked = false;
-
-  // Clear all error state on success.
-  form.querySelectorAll('.input-error, .select-error').forEach((el) => {
-    el.classList.remove('input-error');
-    el.classList.remove('select-error');
-  });
-  form.querySelectorAll('.field-error').forEach((el) => { el.textContent = ''; });
-  const summary = form.querySelector('#form-error-summary');
-  if (summary) summary.innerHTML = '';
-}`;
-
-/**
- * Clear a single field's error as soon as the user edits it, so a red message
- * never sits under an input that is already being corrected. Bound once via
- * event delegation on the form.
- */
-export const ON_INPUT = `{
-  const form = event.currentTarget;
-  const name = event.target?.name;
-  if (!name) return;
-  const input = form.querySelector('[name="' + name + '"]');
-  if (input) {
-    input.classList.remove('input-error');
-    input.classList.remove('select-error');
-  }
-  const errBox = form.querySelector('.field-error[data-field="' + name + '"]');
-  if (errBox) errBox.textContent = '';
-  const summary = form.querySelector('#form-error-summary');
-  if (summary && !form.querySelector('.input-error, .select-error')) summary.innerHTML = '';
-}`;
-
-/**
- * A single labeled form field with a dedicated slot for its validation error.
- *
- * The error slot (`.field-error[data-field]`) is populated by the `before:swap`
- * handler from the server's per-field message; the input gains `input-error`
- * for a red border. Keeping the slot beside the input is what makes the error
- * read as belonging to that field instead of a detached list at the bottom.
+ * The validation-error slot is NOT rendered here: it is created on demand by
+ * `ensureErrorSlot` in the `before:swap` handler, because an always-present
+ * empty slot reserves a grid row in the fieldset and adds dead space between
+ * the legend and the inputs. Keeping the slot directly under its input is what
+ * makes an error read as belonging to that field rather than a detached list.
  */
 interface FieldProps {
   id: string;
@@ -138,6 +36,16 @@ interface FieldProps {
   maxlength?: number;
   pattern?: string;
   title?: string;
+  /**
+   * Hints the browser's autofill engine about the field's meaning.
+   *
+   * Without this Chrome warns that a required field it recognises by name
+   * (`name`, `tel`, street address) has no `autocomplete` token, and it may
+   * skip or mis-guess the fill. Custom business codes carry no standard token,
+   * so they use `off` to keep the browser from mistaking them for a personal
+   * detail such as a name or email.
+   */
+  autocomplete?: string;
   children?: unknown;
 }
 
@@ -153,6 +61,7 @@ export const Field: FC<FieldProps> = ({
   maxlength,
   pattern,
   title,
+  autocomplete,
   children,
 }) => (
   <div class="form-control w-full">
@@ -166,6 +75,7 @@ export const Field: FC<FieldProps> = ({
         class="select w-full"
         value={value}
         required={required}
+        autocomplete={autocomplete}
       >
         {children}
       </select>
@@ -182,15 +92,9 @@ export const Field: FC<FieldProps> = ({
         maxlength={maxlength}
         pattern={pattern}
         title={title}
+        autocomplete={autocomplete}
       />
     )}
-    {/* Error slot: filled per-field by the before:swap handler. Empty by
-        default so it takes no space until there is something to show. */}
-    <div
-      class="field-error text-error mt-1 text-sm"
-      data-field={name}
-      role="alert"
-    />
   </div>
 );
 
@@ -220,14 +124,9 @@ export const AccountAddForm: FC = () => {
           class="drawer-overlay"
         />
         <div class="menu bg-base-200 relative min-h-full w-full p-4 sm:w-80">
-          <div class="absolute right-0 w-min">
-            <label
-              for="drawer-add-account-form"
-              class="btn btn-ghost hover:[box-shadow:none] hover:[outline:none] hover:[background:none] hover:[border:none]"
-            >
-              <Icon icon="ph:x" />
-            </label>
-          </div>
+          <label for="drawer-add-account-form" class="ml-auto cursor-pointer">
+            <Icon icon="ph:x" />
+          </label>
 
           <form
             method="post"
@@ -235,22 +134,22 @@ export const AccountAddForm: FC = () => {
             hx-target="#account-list"
             hx-swap="outerHTML"
             {...{
-              'hx-on::before:swap': ON_BEFORE_SWAP,
-              'hx-on::after:request': ON_AFTER_REQUEST,
+              // Behavior lives in `public/account-form.js`; these attributes
+              // only name the entry point and pass the drawer's toggle id,
+              // since htmx compiles an `hx-on` body with `new Function()` and
+              // resolves identifiers against the global scope.
+              'hx-on::before:swap': 'accountForm.onBeforeSwap(event)',
+              'hx-on::after:request':
+                "accountForm.onAfterSubmitAdd(event, 'drawer-add-account-form')",
               // Single colon: binds to the native DOM `input` event directly
               // (double-colon `hx-on::input` would mean the htmx event
               // `htmx:input`, which does not exist). The event bubbles, so a
               // listener on the form catches edits to every child input.
-              'hx-on:input': ON_INPUT,
+              'hx-on:input': 'accountForm.onFieldInput(event)',
             }}
           >
-            <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
-              <legend class="fieldset-legend">Add Account</legend>
-
-              {/* Summary alert: rendered by the before:swap handler on error.
-                  Sits above the fields so the user sees "there are problems"
-                  before scanning for which ones. */}
-              <div id="form-error-summary" class="mb-2" />
+            <fieldset class="menu bg-base-200 flex min-h-full w-full flex-col gap-2 p-4 sm:w-80">
+              <legend class="fieldset-legend text-gray-500">Add Account</legend>
 
               <Field
                 id="add-account-type"
@@ -258,6 +157,7 @@ export const AccountAddForm: FC = () => {
                 label="Account Type"
                 type="select"
                 placeholder=""
+                autocomplete="off"
                 required
               >
                 {/* Only the distributor's child tiers are creatable here.
@@ -281,6 +181,7 @@ export const AccountAddForm: FC = () => {
                 label="Account Name"
                 placeholder="Name"
                 maxlength={255}
+                autocomplete="organization"
                 required
               />
 
@@ -291,6 +192,7 @@ export const AccountAddForm: FC = () => {
                 placeholder="Address Line 1"
                 minlength={5}
                 maxlength={255}
+                autocomplete="street-address"
                 required
               />
 
@@ -301,6 +203,7 @@ export const AccountAddForm: FC = () => {
                 placeholder="Town, City, Province, Region"
                 minlength={5}
                 maxlength={255}
+                autocomplete="address-line2"
                 required
               />
 
@@ -310,6 +213,7 @@ export const AccountAddForm: FC = () => {
                 label="Phone No."
                 type="tel"
                 placeholder="Phone no."
+                autocomplete="tel"
                 pattern="(?:(?:\+?63|0)?[\s.-]*)?(?:9(?:[\s.-]?\d){9}|[2-8](?:[\s.-]?\d){7,10})"
                 title="Philippine mobile (9XX XXX XXXX, 09XX XXX XXXX, or +63 9XX XXX XXXX) or landline (2XXXXXXX, 02 XXXX XXXX)"
                 maxlength={32}
@@ -322,6 +226,7 @@ export const AccountAddForm: FC = () => {
                 label="SAP Code"
                 placeholder="SAP Code"
                 maxlength={26}
+                autocomplete="off"
               />
 
               <Field
@@ -330,6 +235,7 @@ export const AccountAddForm: FC = () => {
                 label="ISR Code"
                 placeholder="ISR Code"
                 maxlength={26}
+                autocomplete="off"
               />
 
               <button type="submit" class="btn btn-neutral mt-4">
