@@ -1,7 +1,7 @@
 import { Icon } from '@components/Icon';
 import type { FC } from 'hono/jsx';
 import _ from 'lodash';
-import { Field, ON_BEFORE_SWAP, ON_INPUT } from './AccountAddForm';
+import { Field } from './AccountAddForm';
 
 /**
  * Edit drawer for a single account.
@@ -47,30 +47,19 @@ export const AccountEditItem: FC<{
   // Close the drawer and clear any error state on success. Unlike the add
   // form, this does NOT call form.reset() — the inputs are prefilled with the
   // account's current values, and wiping them would leave the drawer blank on
-  // reopen. The drawer is closed via its checkbox toggle.
-  const onAfterRequest = `{
-  const status = event?.detail?.ctx?.response?.status;
-  if (status >= 400) return;
-  const form = event.currentTarget;
-  document.getElementById(${JSON.stringify(drawerId)}).checked = false;
-  form.querySelectorAll('.input-error, .select-error').forEach((el) => {
-    el.classList.remove('input-error');
-    el.classList.remove('select-error');
-  });
-  form.querySelectorAll('.field-error').forEach((el) => { el.textContent = ''; });
-  const summary = form.querySelector('#form-error-summary');
-  if (summary) summary.innerHTML = '';
-}`;
+  // reopen. The drawer is closed via its checkbox toggle. The drawer id is
+  // passed to the shared handler because this drawer renders once per row.
+  const onAfterRequest = `accountForm.onAfterSubmitEdit(event, ${JSON.stringify(drawerId)})`;
 
   const formProps: Record<string, string | undefined> = {
     method: 'put',
     'hx-put': `/distributor/accounts/${item.id}${query}`,
-    'hx-on::before:swap': ON_BEFORE_SWAP,
+    'hx-on::before:swap': 'accountForm.onBeforeSwap(event)',
     'hx-on::after:request': onAfterRequest,
     // Single colon: binds to the native DOM `input` event (double-colon would
     // mean the htmx event `htmx:input`, which does not exist). The event
     // bubbles, so a listener on the form catches edits to every child input.
-    'hx-on:input': ON_INPUT,
+    'hx-on:input': 'accountForm.onFieldInput(event)',
   };
   if (isDetails) {
     // Detail-page variant. htmx falls back to the source element itself as the
@@ -111,21 +100,25 @@ export const AccountEditItem: FC<{
                 Edit Account Details
               </legend>
 
-              {/* Summary alert: rendered by the before:swap handler on error.
-                  Sits above the fields so the user sees "there are problems"
-                  before scanning for which ones. */}
-              <div id="form-error-summary" class="mb-2" />
-
               {/* Account type is immutable through the handler, so it is shown
-                  but not editable. Rendered as a disabled select for parity
-                  with the add form's type field. */}
+                  but not editable.
+
+                  Rendered as static text rather than a disabled <select>. A
+                  disabled control is excluded from the accessibility tree, so
+                  no <label> association can satisfy the browser — Chrome flags
+                  both "form field has neither id nor name" and "label not
+                  associated with a form field" no matter how it is wired up.
+                  Since the value is read-only there is no control to label, and
+                  plain text clears both warnings and reads correctly to assistive
+                  tech. Styled to match the other fields so the form still looks
+                  uniform. */}
               <div class="form-control w-full">
-                <label class="label">
+                <span class="label">
                   <span class="label-text">Account Type</span>
-                </label>
-                <select class="select w-full" disabled>
-                  <option selected>{_.startCase(item.type)}</option>
-                </select>
+                </span>
+                <div class="input select border-base-200 bg-base-200 text-base-content/40 w-full cursor-not-allowed">
+                  {_.startCase(item.type)}
+                </div>
               </div>
 
               <Field
@@ -135,6 +128,7 @@ export const AccountEditItem: FC<{
                 placeholder="Name"
                 value={item.name}
                 maxlength={255}
+                autocomplete="organization"
                 required
               />
 
@@ -146,6 +140,7 @@ export const AccountEditItem: FC<{
                 value={item.addressLine1}
                 minlength={5}
                 maxlength={255}
+                autocomplete="street-address"
                 required
               />
 
@@ -157,6 +152,7 @@ export const AccountEditItem: FC<{
                 value={item.addressLine2}
                 minlength={5}
                 maxlength={255}
+                autocomplete="address-line2"
                 required
               />
 
@@ -167,6 +163,7 @@ export const AccountEditItem: FC<{
                 type="tel"
                 placeholder="Phone no."
                 value={item.phone}
+                autocomplete="tel"
                 pattern="(?:(?:\+?63|0)?[\s.-]*)?(?:9(?:[\s.-]?\d){9}|[2-8](?:[\s.-]?\d){7,10})"
                 title="Philippine mobile (9XX XXX XXXX, 09XX XXX XXXX, or +63 9XX XXX XXXX) or landline (2XXXXXXX, 02 XXXX XXXX)"
                 maxlength={32}
@@ -180,6 +177,7 @@ export const AccountEditItem: FC<{
                 placeholder="SAP Code"
                 value={item.sapCode ?? ''}
                 maxlength={26}
+                autocomplete="off"
               />
 
               <Field
@@ -189,6 +187,7 @@ export const AccountEditItem: FC<{
                 placeholder="ISR Code"
                 value={item.isrCode ?? ''}
                 maxlength={26}
+                autocomplete="off"
               />
 
               {/* isActive is submitted as a checkbox field: when checked the
