@@ -1,32 +1,32 @@
 import { DashboardHeader } from '@components/DashboardHeader';
 import { Hono, type Context } from 'hono';
 import {
-    AccountAddForm,
-    AccountAddHapistoreForm,
-    AccountDetails,
-    AccountList,
-    AccountPage,
-    AccountPageToolbar,
-    AccountToolbar,
-    Pagination,
+  AccountAddForm,
+  AccountAddHapistoreForm,
+  AccountDetails,
+  AccountList,
+  AccountPage,
+  AccountPageToolbar,
+  AccountToolbar,
+  Pagination,
 } from './_components/index';
 
 import {
-    NotFoundError,
-    ValidationError,
-    createAccount,
-    createHapistore,
-    deleteAccount,
-    getAllAccounts,
-    getAccountData,
-    updateAccount,
+  NotFoundError,
+  ValidationError,
+  createAccount,
+  createHapistore,
+  deleteAccount,
+  getAllAccounts,
+  getAccountData,
+  updateAccount,
 } from './accounts.handler';
 
 import {
-    buildQuery,
-    parseFields,
-    parseListQuery,
-    type AccountListQuery,
+  buildQuery,
+  parseFields,
+  parseListQuery,
+  type AccountListQuery,
 } from './_helpers';
 
 const accountsRouter = new Hono();
@@ -42,13 +42,13 @@ const accountsRouter = new Hono();
  * Anything else is left to bubble up as a 500.
  */
 const handleError = (c: Context, err: unknown): Response | undefined => {
-    if (err instanceof ValidationError) {
-        return c.json({ error: err.message, fields: err.fields }, 400);
-    }
-    if (err instanceof NotFoundError) {
-        return c.json({ error: err.message }, 404);
-    }
-    return undefined;
+  if (err instanceof ValidationError) {
+    return c.json({ error: err.message, fields: err.fields }, 400);
+  }
+  if (err instanceof NotFoundError) {
+    return c.json({ error: err.message }, 404);
+  }
+  return undefined;
 };
 
 /**
@@ -58,49 +58,49 @@ const handleError = (c: Context, err: unknown): Response | undefined => {
  * them in place without re-rendering the whole page.
  */
 const renderAccountList = async (
-    c: Context,
-    distributorAccountId: string,
-    filters: AccountListQuery,
+  c: Context,
+  distributorAccountId: string,
+  filters: AccountListQuery,
 ) => {
-    const result = await getAllAccounts(distributorAccountId, filters);
-    const query = buildQuery(filters, {});
-    return c.html(
-        <>
-            <AccountList items={result.items} query={query} />
-            <Pagination
-                page={result.page}
-                totalPages={result.totalPages}
-                query={query}
-            />
-        </>,
-    );
+  const result = await getAllAccounts(distributorAccountId, filters);
+  const query = buildQuery(filters, {});
+  return c.html(
+    <>
+      <AccountList items={result.items} query={query} />
+      <Pagination
+        page={result.page}
+        totalPages={result.totalPages}
+        query={query}
+      />
+    </>,
+  );
 };
 
 accountsRouter.get('/', async (c) => {
-    const distributorAccountId = c.get('accountId');
-    const filters = parseListQuery(c.req.query());
-    const result = await getAllAccounts(distributorAccountId, filters);
-    const query = buildQuery(filters, {});
+  const distributorAccountId = c.get('accountId');
+  const filters = parseListQuery(c.req.query());
+  const result = await getAllAccounts(distributorAccountId, filters);
+  const query = buildQuery(filters, {});
 
-    return c.render(
-        <>
-            <DashboardHeader
-                header="Account Management"
-                icon="ph:address-book"
-            />
-            <AccountToolbar filters={filters} />
-            <AccountList items={result.items} query={query} />
-            <Pagination
-                page={result.page}
-                totalPages={result.totalPages}
-                query={query}
-            />
+  return c.render(
+    <>
+      <DashboardHeader
+        header="Account Management"
+        icon="ph:address-book"
+      />
+      <AccountToolbar filters={filters} />
+      <AccountList items={result.items} query={query} />
+      <Pagination
+        page={result.page}
+        totalPages={result.totalPages}
+        query={query}
+      />
 
-            {/* drawer components */}
-            <AccountAddForm />
-        </>,
-        { title: 'Accounts' },
-    );
+      {/* drawer components */}
+      <AccountAddForm />
+    </>,
+    { title: 'Accounts' },
+  );
 });
 
 /**
@@ -112,27 +112,27 @@ accountsRouter.get('/', async (c) => {
  * to the distributor itself.
  */
 accountsRouter.post('/', async (c) => {
-    const distributorAccountId = c.get('accountId');
-    const filters = parseListQuery(c.req.query());
-    const { field } = await parseFields(c);
+  const distributorAccountId = c.get('accountId');
+  const filters = parseListQuery(c.req.query());
+  const { field } = await parseFields(c);
 
-    try {
-        await createAccount(distributorAccountId, {
-            type: field('type'),
-            name: field('name'),
-            addressLine1: field('addressLine1'),
-            addressLine2: field('addressLine2'),
-            phone: field('phone'),
-            isrCode: field('isrCode') || null,
-            sapCode: field('sapCode') || null,
-        });
-    } catch (err) {
-        const response = handleError(c, err);
-        if (response) return response;
-        throw err;
-    }
+  try {
+    await createAccount(distributorAccountId, {
+      type: field('type'),
+      name: field('name'),
+      addressLine1: field('addressLine1'),
+      addressLine2: field('addressLine2'),
+      phone: field('phone'),
+      isrCode: field('isrCode') || null,
+      sapCode: field('sapCode') || null,
+    });
+  } catch (err) {
+    const response = handleError(c, err);
+    if (response) return response;
+    throw err;
+  }
 
-    return renderAccountList(c, distributorAccountId, filters);
+  return renderAccountList(c, distributorAccountId, filters);
 });
 
 /**
@@ -144,27 +144,27 @@ accountsRouter.post('/', async (c) => {
  * insert. The account type is forced to "hapistore".
  */
 accountsRouter.post('/:parentId/hapistore', async (c) => {
-    const distributorAccountId = c.get('accountId');
-    const parentId = c.req.param('parentId');
-    const { field } = await parseFields(c);
+  const distributorAccountId = c.get('accountId');
+  const parentId = c.req.param('parentId');
+  const { field } = await parseFields(c);
 
-    try {
-        await createHapistore(distributorAccountId, parentId, {
-            name: field('name'),
-            addressLine1: field('addressLine1'),
-            addressLine2: field('addressLine2'),
-            phone: field('phone'),
-            isrCode: field('isrCode') || null,
-            sapCode: field('sapCode') || null,
-        });
-    } catch (err) {
-        const response = handleError(c, err);
-        if (response) return response;
-        throw err;
-    }
+  try {
+    await createHapistore(distributorAccountId, parentId, {
+      name: field('name'),
+      addressLine1: field('addressLine1'),
+      addressLine2: field('addressLine2'),
+      phone: field('phone'),
+      isrCode: field('isrCode') || null,
+      sapCode: field('sapCode') || null,
+    });
+  } catch (err) {
+    const response = handleError(c, err);
+    if (response) return response;
+    throw err;
+  }
 
-    // Redirect back to the manage page so the user sees the updated context.
-    return c.redirect(`/distributor/accounts/${parentId}/manage`);
+  // Redirect back to the manage page so the user sees the updated context.
+  return c.redirect(`/distributor/accounts/${parentId}/manage`);
 });
 
 /**
@@ -174,7 +174,7 @@ accountsRouter.post('/:parentId/hapistore', async (c) => {
  * can refresh the details in place instead of navigating away from the page.
  */
 const renderAccountDetails = (c: Context, account: Account) => {
-    return c.html(<AccountDetails item={account} />);
+  return c.html(<AccountDetails item={account} />);
 };
 
 /**
@@ -188,43 +188,43 @@ const renderAccountDetails = (c: Context, account: Account) => {
  *   swapped into `#account-list`.
  */
 accountsRouter.put('/:id', async (c) => {
-    const distributorAccountId = c.get('accountId');
-    const filters = parseListQuery(c.req.query());
-    const id = c.req.param('id');
-    const { field } = await parseFields(c);
+  const distributorAccountId = c.get('accountId');
+  const filters = parseListQuery(c.req.query());
+  const id = c.req.param('id');
+  const { field } = await parseFields(c);
 
-    let updated;
-    try {
-        updated = await updateAccount(distributorAccountId, id, {
-            name: field('name'),
-            addressLine1: field('addressLine1'),
-            addressLine2: field('addressLine2'),
-            phone: field('phone'),
-            isrCode: field('isrCode') || null,
-            sapCode: field('sapCode') || null,
-            // The edit form submits `isActive` as a checkbox: checked sends 'on',
-            // unchecked omits the field entirely.
-            isActive:
-                field('isActive') === 'on' || field('isActive') === 'true',
-        });
-    } catch (err) {
-        const response = handleError(c, err);
-        if (response) return response;
-        throw err;
-    }
+  let updated;
+  try {
+    updated = await updateAccount(distributorAccountId, id, {
+      name: field('name'),
+      addressLine1: field('addressLine1'),
+      addressLine2: field('addressLine2'),
+      phone: field('phone'),
+      isrCode: field('isrCode') || null,
+      sapCode: field('sapCode') || null,
+      // The edit form submits `isActive` as a checkbox: checked sends 'on',
+      // unchecked omits the field entirely.
+      isActive:
+        field('isActive') === 'on' || field('isActive') === 'true',
+    });
+  } catch (err) {
+    const response = handleError(c, err);
+    if (response) return response;
+    throw err;
+  }
 
-    // The target was not in this branch (or is already deleted). The handler
-    // matched no row, so there is nothing to swap back in.
-    if (!updated) {
-        return c.json({ error: `Account not found: ${id}` }, 404);
-    }
+  // The target was not in this branch (or is already deleted). The handler
+  // matched no row, so there is nothing to swap back in.
+  if (!updated) {
+    return c.json({ error: `Account not found: ${id}` }, 404);
+  }
 
-    // Editing from the manage page: swap the refreshed details panel in place.
-    if (field('variant') === 'details') {
-        return renderAccountDetails(c, updated);
-    }
+  // Editing from the manage page: swap the refreshed details panel in place.
+  if (field('variant') === 'details') {
+    return renderAccountDetails(c, updated);
+  }
 
-    return renderAccountList(c, distributorAccountId, filters);
+  return renderAccountList(c, distributorAccountId, filters);
 });
 
 /**
@@ -238,54 +238,54 @@ accountsRouter.put('/:id', async (c) => {
  * empty fragment into a `#account-list` that does not exist.
  */
 accountsRouter.delete('/:id', async (c) => {
-    const distributorAccountId = c.get('accountId');
-    const filters = parseListQuery(c.req.query());
-    const id = c.req.param('id');
-    const { field } = await parseFields(c);
+  const distributorAccountId = c.get('accountId');
+  const filters = parseListQuery(c.req.query());
+  const id = c.req.param('id');
+  const { field } = await parseFields(c);
 
-    const deleted = await deleteAccount(distributorAccountId, id);
-    if (!deleted) {
-        return c.json({ error: `Account not found: ${id}` }, 404);
-    }
+  const deleted = await deleteAccount(distributorAccountId, id);
+  if (!deleted) {
+    return c.json({ error: `Account not found: ${id}` }, 404);
+  }
 
-    // Coming from the manage page: there is no list to refresh, so leave the
-    // page and return to the list where the row is gone.
-    if (field('variant') === 'details') {
-        return c.redirect('/distributor/accounts');
-    }
+  // Coming from the manage page: there is no list to refresh, so leave the
+  // page and return to the list where the row is gone.
+  if (field('variant') === 'details') {
+    return c.redirect('/distributor/accounts');
+  }
 
-    return renderAccountList(c, distributorAccountId, filters);
+  return renderAccountList(c, distributorAccountId, filters);
 });
 
 accountsRouter.get('/:id/manage', async (c) => {
-    const distributorAccountId = c.get('accountId');
-    const id = c.req.param('id');
+  const distributorAccountId = c.get('accountId');
+  const id = c.req.param('id');
 
-    let data;
-    try {
-        data = await getAccountData(distributorAccountId, id);
-    } catch (err) {
-        const response = handleError(c, err);
-        if (response) return response;
-        throw err;
-    }
+  let data;
+  try {
+    data = await getAccountData(distributorAccountId, id);
+  } catch (err) {
+    const response = handleError(c, err);
+    if (response) return response;
+    throw err;
+  }
 
-    return c.render(
-        <>
-            <DashboardHeader
-                header={data.account.name}
-                icon="ph:address-book"
-            />
-            <AccountPageToolbar />
-            <AccountPage item={data} />
+  return c.render(
+    <>
+      <DashboardHeader
+        header={data.account.name}
+        icon="ph:address-book"
+      />
+      <AccountPageToolbar />
+      <AccountPage item={data} />
 
-            {/* drawer components — add-hapistore only visible for dealer accounts */}
-            {data.account.type === 'dealer' && (
-                <AccountAddHapistoreForm parentId={data.account.id} />
-            )}
-        </>,
-        { title: 'Account Manage' },
-    );
+      {/* drawer components — add-hapistore only visible for dealer accounts */}
+      {data.account.type === 'dealer' && (
+        <AccountAddHapistoreForm parentId={data.account.id} />
+      )}
+    </>,
+    { title: 'Account Manage' },
+  );
 });
 
 export default accountsRouter;
