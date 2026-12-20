@@ -32,10 +32,14 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
     <>
       <div class="flex flex-row gap-2 place-self-center justify-self-end px-4">
         {/* filter button */}
+        {/* Icon-only control, so the icon is decorative and the name comes from
+            `aria-label` — without it the button is announced as "button" with
+            nothing to describe it. */}
         <button
           type="button"
           onclick="accounts_filter.showModal()"
           class="btn btn-sm btn-outline md:btn-md rounded-full"
+          aria-label="Filter accounts"
         >
           <Icon icon="ph:sliders-horizontal" />
         </button>
@@ -45,7 +49,8 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
           <div class="modal-box rounded-b-box mx-auto flex w-[clamp(320px,100%,600px)] max-w-[calc(100vw-2rem)] flex-col gap-6 p-6">
             <div class="modal-action mt-0">
               <form method="dialog">
-                <button class="btn btn-sm btn-ghost">
+                {/* Icon-only close control; `aria-label` gives it a name. */}
+                <button class="btn btn-sm btn-ghost" aria-label="Close filter">
                   <Icon icon="ph:x" />
                 </button>
               </form>
@@ -95,32 +100,39 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
                     widest option ("Direct Store") across the fluid
                     `--text-base` clamp (15px → 16px), where 1ch ≈ 7.5-8px;
                     narrower values clip the text, and 18ch leaves slack. */}
-                <label class="label">
-                  <span class="label-text text-base-content text-base font-semibold">
-                    Account Type
-                  </span>
-                </label>
-                <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-2">
-                  {filterableTypes.map((at) =>
-                    Object.entries(at).map(([key, value]) => (
-                      <label
-                        key={key}
-                        class="label cursor-pointer gap-3 py-1 sm:w-[18ch]"
-                      >
-                        <input
-                          type="checkbox"
-                          name="type"
-                          value={key}
-                          class="checkbox checkbox-sm border-base-content/60"
-                          checked={effectiveSelectedTypes.includes(key)}
-                        />
-                        <span class="label-text text-base-content text-base">
-                          {value}
-                        </span>
-                      </label>
-                    )),
-                  )}
-                </div>
+                {/* A group heading, not a field label: it introduces the set of
+                    checkboxes below rather than naming one control. Rendered as
+                    a <fieldset>/<legend> to match the Status group below it —
+                    a bare <label> with no `for` and no wrapped control is what
+                    makes Chrome report "label not associated with a form field". */}
+                <fieldset class="fieldset border-none p-0">
+                  <legend class="label">
+                    <span class="label-text text-base-content text-base font-semibold">
+                      Account Type
+                    </span>
+                  </legend>
+                  <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-2">
+                    {filterableTypes.map((at) =>
+                      Object.entries(at).map(([key, value]) => (
+                        <label
+                          key={key}
+                          class="label cursor-pointer gap-3 py-1 sm:w-[18ch]"
+                        >
+                          <input
+                            type="checkbox"
+                            name="type"
+                            value={key}
+                            class="checkbox checkbox-sm border-base-content/60"
+                            checked={effectiveSelectedTypes.includes(key)}
+                          />
+                          <span class="label-text text-base-content text-base">
+                            {value}
+                          </span>
+                        </label>
+                      )),
+                    )}
+                  </div>
+                </fieldset>
 
                 {/* active flag (mutually exclusive radios).
                     Both inputs share `name="isActive"` and send
