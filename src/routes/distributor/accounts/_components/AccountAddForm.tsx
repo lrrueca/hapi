@@ -214,7 +214,7 @@ export const AccountAddForm: FC = () => {
                 type="tel"
                 placeholder="Phone no."
                 autocomplete="tel"
-                pattern="(?:(?:\+?63|0)?[\s.-]*)?(?:9(?:[\s.-]?\d){9}|[2-8](?:[\s.-]?\d){7,10})"
+                pattern="(?:(?:\+?63|0)?[\s.\-]*)?(?:9(?:[\s.\-]?\d){9}|[2-8](?:[\s.\-]?\d){7,10})"
                 title="Philippine mobile (9XX XXX XXXX, 09XX XXX XXXX, or +63 9XX XXX XXXX) or landline (2XXXXXXX, 02 XXXX XXXX)"
                 maxlength={32}
                 required
