@@ -1,0 +1,126 @@
+import { Icon } from '@components/Icon';
+import type { FC } from 'hono/jsx';
+
+import { PHONE_INPUT_PATTERN } from '../_helpers/query';
+import { Field } from './AccountAddForm';
+import { rolesForAccountType } from './AccountUserAddForm';
+
+/**
+ * Edit drawer for a single user of an account.
+ *
+ * Wired to `PUT /distributor/accounts/:accountId/users/:userId` via HTMX.
+ * The response swaps the refreshed `#user-list` with `outerMorph` — the
+ * drawer lives inside the list, so a destructive swap would destroy it
+ * mid-close-transition. `username` is immutable (it is the login identity)
+ * and shown read-only; `password` is optional — blank keeps the current
+ * hash.
+ */
+export const AccountUserEditItem: FC<{
+    accountId: string;
+    accountType: string;
+    item: User;
+}> = ({ accountId, accountType, item }) => {
+    const drawerId = `account-user-edit-form-${item.id}`;
+    const fieldId = (name: string) => `${name}-user-${item.id}`;
+
+    // `method: 'put'` is not in Hono's HTML attribute union, so the props
+    // are assembled as a plain record (same approach as AccountEditItem).
+    const formProps: Record<string, string> = {
+        method: 'put',
+        'hx-put': `/distributor/accounts/${accountId}/users/${item.id}`,
+        'hx-target': '#user-list',
+        'hx-swap': 'outerMorph',
+        'hx-on::before:swap': 'window.accountForm?.onBeforeSwap(event)',
+        'hx-on::after:request': `window.accountForm?.onAfterSubmitEdit(event, '${drawerId}')`,
+        oninput: 'window.accountForm?.onFieldInput(event)',
+    };
+
+    return (
+        <div class="drawer drawer-end">
+            <input id={drawerId} type="checkbox" class="drawer-toggle" />
+            <div class="drawer-side">
+                <label for={drawerId} aria-label="close sidebar" class="drawer-overlay" />
+                <div class="menu bg-base-200 relative min-h-full w-full p-4 sm:w-80">
+                    <div class="absolute right-0 w-min">
+                        <label
+                            for={drawerId}
+                            class="btn btn-ghost hover:[box-shadow:none] hover:[outline:none] hover:[background:none] hover:[border:none]"
+                        >
+                            <Icon icon="ph:x" />
+                        </label>
+                    </div>
+
+                    <form {...formProps}>
+                        <fieldset class="fieldset bg-base-200 border-base-300 rounded-box mt-10 w-full border p-4">
+                            <legend class="fieldset-legend">Edit User</legend>
+
+                            <Field id={fieldId('firstName')} name="firstName" label="First Name" placeholder="First Name" value={item.firstName} maxlength={255} autocomplete="given-name" required />
+                            <Field id={fieldId('middleName')} name="middleName" label="Middle Name" placeholder="Middle Name" value={item.middleName ?? ''} maxlength={255} autocomplete="additional-name" />
+                            <Field id={fieldId('lastName')} name="lastName" label="Last Name" placeholder="Last Name" value={item.lastName} maxlength={255} autocomplete="family-name" required />
+                            <Field id={fieldId('addressLine1')} name="addressLine1" label="Address Line 1" placeholder="Address Line 1" value={item.addressLine1} maxlength={255} minlength={5} autocomplete="street-address" required />
+                            <Field id={fieldId('addressLine2')} name="addressLine2" label="Address Line 2" placeholder="Town, City, Province, Region" value={item.addressLine2} maxlength={255} minlength={5} autocomplete="address-line2" required />
+                            <Field id={fieldId('phone')} name="phone" label="Phone" type="tel" placeholder="+63 9XX-XXX-XXXX" value={item.phone} pattern={PHONE_INPUT_PATTERN} maxlength={32} autocomplete="tel" required />
+
+                            <div class="form-control w-full">
+                                <label for={fieldId('username')} class="label">
+                                    <span class="label-text">Username</span>
+                                </label>
+                                <input
+                                    id={fieldId('username')}
+                                    name="username"
+                                    type="text"
+                                    class="input input-bordered w-full cursor-not-allowed opacity-60"
+                                    value={item.username}
+                                    readOnly
+                                />
+                            </div>
+
+                            <Field id={fieldId('password')} name="password" label="Password" type="password" placeholder="Leave blank to keep current password" maxlength={255} autocomplete="new-password" />
+
+                            <Field id={fieldId('role')} name="role" label="Role" type="select" placeholder="" value={item.role} required>
+                                {rolesForAccountType(accountType).map(([value, label]) => (
+                                    <option value={value} key={value} selected={value === item.role}>
+                                        {label}
+                                    </option>
+                                ))}
+                                {/* `access` is many-to-many, so a user can hold a role
+                                    outside this account's tier. Preserve it as an
+                                    option instead of silently defaulting the
+                                    select to the first tier role on submit. */}
+                                {!rolesForAccountType(accountType).some(([value]) => value === item.role) && (
+                                    <option value={item.role} key={item.role} selected>
+                                        {item.role}
+                                    </option>
+                                )}
+                            </Field>
+
+                            <div class="form-control w-full">
+                                <label for={fieldId('isActive')} class="label cursor-pointer">
+                                    <span class="label-text">Active</span>
+                                    <input
+                                        id={fieldId('isActive')}
+                                        name="isActiveToggle"
+                                        type="checkbox"
+                                        class="checkbox"
+                                        checked={item.isActive}
+                                        onchange={`document.getElementById('isActive-hidden-${item.id}').value = this.checked ? 'true' : 'false';`}
+                                    />
+                                </label>
+                                <input
+                                    id={`isActive-hidden-${item.id}`}
+                                    name="isActive"
+                                    type="hidden"
+                                    value={item.isActive ? 'true' : 'false'}
+                                />
+                            </div>
+
+                            <button type="submit" class="btn btn-neutral mt-4">
+                                Submit
+                            </button>
+                        </fieldset>
+                    </form>
+                </div>
+            </div>
+        </div>
+    );
+};
