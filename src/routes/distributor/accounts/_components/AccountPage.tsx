@@ -1,14 +1,16 @@
 import { type FC } from 'hono/jsx';
+import type { ManageFreezer } from '../accounts.handler';
 import { AccountDetails } from './AccountDetails';
 import { AccountEditItem } from './AccountEditItem';
 import { FreezerList } from './FreezerList';
+import { AccountUserAddForm } from './AccountUserAddForm';
 import { UserList } from './UserList';
 
 export const AccountPage: FC<{
-    item: { account: Account; users: User[]; freezers: Freezer[] };
+    item: { account: Account; users: User[]; freezers: ManageFreezer[] };
 }> = ({ item }) => {
     return (
-        <div class="flex flex-col gap-4">
+        <div id="account-page" class="flex flex-col gap-4">
             <div class="tabs tabs-box">
                 {/* details-section */}
                 <input
@@ -40,7 +42,15 @@ export const AccountPage: FC<{
                 {/* users-section */}
                 <input type="radio" name="tab" class="tab" aria-label="Users" />
                 <div class="tab-content bg-base-100 border-base-300 p-4">
-                    <UserList items={item.users} />
+                    <UserList
+                        accountId={item.account.id}
+                        accountType={item.account.type}
+                        items={item.users}
+                    />
+                    <AccountUserAddForm
+                        accountId={item.account.id}
+                        accountType={item.account.type}
+                    />
                 </div>
             </div>
         </div>
