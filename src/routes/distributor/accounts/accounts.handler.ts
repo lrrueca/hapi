@@ -1,8 +1,18 @@
-import { and, count, eq, isNull, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, inArray, isNull, ne, sql } from 'drizzle-orm';
 
+import { userRole } from '@lib/config/user.config';
 import db from '@lib/db';
 import ulid from '@lib/ulid';
-import { account, access, user, freezer } from '@lib/db/schema';
+import {
+  account,
+  access,
+  deployment,
+  deploymentItem,
+  freezer,
+  freezerVariation,
+  roleEnum,
+  user,
+} from '@lib/db/schema';
 import {
   buildFilterConditions,
   buildOrderBy,
@@ -16,7 +26,120 @@ import {
 export type { AccountListQuery, SortDirection } from './_helpers/scope';
 export { FILTERABLE_ACCOUNT_TYPES } from './_helpers/scope';
 
-type AccountDetail = { account: Account; users: User[]; freezers: Freezer[] };
+type AccountDetail = {
+  account: Account;
+  users: User[];
+  freezers: ManageFreezer[];
+};
+
+/**
+ * A freezer as rendered on the manage page: the physical unit joined with
+ * its variation spec. The `freezer` table itself only stores `variationId`;
+ * brand/model/capacity/unit/yearModel live on `freezer_variation`.
+ */
+export type ManageFreezer = {
+  id: string;
+  barcode: string;
+  distributorId: string;
+  brand: string;
+  model: string;
+  capacity: number;
+  unit: string;
+  yearModel: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: Date | null;
+};
+
+/**
+ * Resolve the freezers currently held by an account.
+ *
+ * Holder is derived from deployments, not from `freezer.distributorId` (that
+ * column is ownership — every unit in a branch points at the distributor).
+ * The holder is the `designationId` of the freezer's most recent
+ * non-cancelled, non-deleted `deployment_item` (the deployment's
+ * destination). A freezer that has been deployed and then pulled out shows
+ * under its new holder, and the previous holder's tab no longer lists it.
+ * In-transit / pending deployments count toward the destination, since
+ * that is where the unit is headed.
+ *
+ * A distributor also holds every unit it owns that has never appeared on a
+ * deployment item — those are still sitting in its own warehouse.
+ */
+const getFreezersHeldBy = async (
+  accountRow: Account,
+): Promise<ManageFreezer[]> => {
+  const heldItemRows = await db
+    .select({
+      freezerId: deploymentItem.freezerId,
+    })
+    .from(deploymentItem)
+    .innerJoin(deployment, eq(deployment.id, deploymentItem.deploymentId))
+    .where(
+      and(
+        eq(deploymentItem.designationId, accountRow.id),
+        ne(deployment.status, 'cancelled'),
+        isNull(deploymentItem.deletedAt),
+        isNull(deployment.deletedAt),
+      ),
+    )
+    .orderBy(desc(deployment.createdAt), desc(deploymentItem.createdAt));
+
+  // First occurrence per freezer is the latest deployment for it.
+  const heldIds: string[] = [];
+  for (const row of heldItemRows) {
+    if (!heldIds.includes(row.freezerId)) heldIds.push(row.freezerId);
+  }
+
+  if (accountRow.type === 'distributor') {
+    const deployedRows = await db
+      .selectDistinct({ freezerId: deploymentItem.freezerId })
+      .from(deploymentItem)
+      .where(isNull(deploymentItem.deletedAt));
+    const everDeployed = new Set(deployedRows.map((r) => r.freezerId));
+
+    const warehouseRows = await db
+      .select({ id: freezer.id })
+      .from(freezer)
+      .where(
+        and(
+          eq(freezer.distributorId, accountRow.id),
+          isNull(freezer.deletedAt),
+        ),
+      );
+    for (const row of warehouseRows) {
+      if (!everDeployed.has(row.id) && !heldIds.includes(row.id)) {
+        heldIds.push(row.id);
+      }
+    }
+  }
+
+  if (heldIds.length === 0) return [];
+
+  const rows = await db
+    .select({
+      id: freezer.id,
+      barcode: freezer.barcode,
+      distributorId: freezer.distributorId,
+      brand: freezerVariation.brand,
+      model: freezerVariation.model,
+      capacity: freezerVariation.capacity,
+      unit: freezerVariation.unit,
+      yearModel: freezerVariation.yearModel,
+      createdAt: freezer.createdAt,
+      updatedAt: freezer.updatedAt,
+      deletedAt: freezer.deletedAt,
+    })
+    .from(freezer)
+    .innerJoin(
+      freezerVariation,
+      eq(freezer.variationId, freezerVariation.id),
+    )
+    .where(and(inArray(freezer.id, heldIds), isNull(freezer.deletedAt)))
+    .orderBy(asc(freezer.barcode));
+
+  return rows;
+};
 
 /**
  * Account types a distributor may create through `POST /accounts`.
@@ -594,6 +717,24 @@ export const deleteAccount = async (
   distributorAccountId: string,
   id: string,
 ): Promise<boolean> => {
+  // Guard: an account with live child accounts (e.g. hapistores under a
+  // dealer) must not be soft-deleted while they still point at it — their
+  // parentId would dangle and the subtree would become unreachable. Callers
+  // delete the children first. Freezers and users are not blockers: freezer
+  // ownership is recorded on the distributor and user access simply stops
+  // resolving once the account is soft-deleted.
+  const children = await db
+    .select({ id: account.id })
+    .from(account)
+    .where(and(eq(account.parentId, id), isNull(account.deletedAt)))
+    .limit(1);
+
+  if (children.length > 0) {
+    throw new ValidationError({
+      id: 'Account has child accounts. Delete or reassign the children first.',
+    });
+  }
+
   const rows = await db
     .update(account)
     .set({ deletedAt: new Date(), updatedAt: new Date() })
@@ -640,21 +781,318 @@ export const getAccountData = async (
   // so it structurally satisfies the global `User` alias.
   const users = userRows.map((r) => r.user as unknown as User);
 
-  // Resolve the owning distributor: a distributor owns its own freezers;
-  // sub-tiers (dealer / hapistore / direct-store) point to their distributor.
-  const ownerId =
-    accountRow.type === 'distributor'
-      ? accountRow.id
-      : accountRow.distributorId!;
-
-  const freezerRows = await db
-    .select()
-    .from(freezer)
-    .where(and(eq(freezer.distributorId, ownerId), isNull(freezer.deletedAt)));
-
-  // SAFETY: `select()` with no projection returns every `freezer` column,
-  // which is exactly the shape of the global `Freezer` alias.
-  const freezers = freezerRows as unknown as Freezer[];
+  const freezers = await getFreezersHeldBy(accountRow);
 
   return { account: accountRow, users, freezers };
+};
+
+/**
+ * Users of a single account (manage page "Users" tab).
+ *
+ * A user is created together with its `access` row linking it to the
+ * account, in one transaction, so a user can never exist without account
+ * access (or vice versa). Roles are tier-scoped: a user of a dealer account
+ * may only hold `dealer-*` roles, and so on. Usernames are globally unique
+ * among live users because login resolves a username across all accounts.
+ * `username` is immutable after creation; `password` is optional on edit
+ * (blank = keep current hash).
+ */
+
+const USER_MAX_LENGTHS = {
+  firstName: 255,
+  middleName: 255,
+  lastName: 255,
+  addressLine1: 255,
+  addressLine2: 255,
+  phone: 32,
+  username: 255,
+  password: 255,
+} as const;
+
+const USER_LABELS: Record<string, string> = {
+  firstName: 'First Name',
+  middleName: 'Middle Name',
+  lastName: 'Last Name',
+  addressLine1: 'Address Line 1',
+  addressLine2: 'Address Line 2',
+  phone: 'Phone',
+  username: 'Username',
+  password: 'Password',
+  role: 'Role',
+};
+
+const ROLE_VALUES = new Set(
+  userRole.flatMap((entry) => Object.keys(entry)),
+);
+
+const tierOf = (accountType: string): string =>
+  accountType === 'direct-store' ? 'direct-store' : accountType;
+
+const assertRoleForTier = (
+  role: string,
+  accountType: string,
+  /** On edit, the user's current role may be out-of-tier (access is
+   *  many-to-many, so one global role cannot match every account). Allow
+   *  re-submitting it unchanged; only changing to a different out-of-tier
+   *  role is rejected. */
+  currentRole?: string,
+) => {
+  if (role === currentRole) return;
+  if (!ROLE_VALUES.has(role) || !role.startsWith(`${tierOf(accountType)}-`)) {
+    throw new ValidationError({
+      role: `Role must be a ${tierOf(accountType)} role.`,
+    });
+  }
+};
+
+const assertScopedAccount = async (
+  distributorAccountId: string,
+  accountId: string,
+): Promise<Account> => {
+  const rows = await db
+    .select()
+    .from(account)
+    .where(buildScopedAccountCondition(distributorAccountId, accountId))
+    .limit(1);
+  if (rows.length === 0) {
+    throw new NotFoundError(`Account not found: ${accountId}`);
+  }
+  return rows[0] as unknown as Account;
+};
+
+const assertUsernameAvailable = async (username: string) => {
+  const rows = await db
+    .select({ id: user.id })
+    .from(user)
+    .where(and(eq(user.username, username), isNull(user.deletedAt)))
+    .limit(1);
+  if (rows.length > 0) {
+    throw new ValidationError({ username: 'Username is already taken.' });
+  }
+};
+
+/** Live users linked to one account via the `access` join table. */
+export const getAccountUsers = async (accountId: string): Promise<User[]> => {
+  const rows = await db
+    .select({ user })
+    .from(access)
+    .innerJoin(user, eq(access.userId, user.id))
+    .where(and(eq(access.accountId, accountId), isNull(user.deletedAt)));
+  return rows.map((r) => r.user as unknown as User);
+};
+
+export type NewAccountUser = {
+  firstName: string;
+  middleName: string | null;
+  lastName: string;
+  addressLine1: string;
+  addressLine2: string;
+  phone: string;
+  username: string;
+  password: string;
+  role: string;
+};
+
+const validateUserPayload = (
+  raw: NewAccountUser,
+  accountType: string,
+  { requirePassword, currentRole }: { requirePassword: boolean; currentRole?: string },
+) => {
+  const fields: Record<string, string> = {};
+  const clean = { ...raw };
+  for (const key of [
+    'firstName',
+    'lastName',
+    'addressLine1',
+    'addressLine2',
+    'phone',
+    'username',
+  ] as const) {
+    clean[key] = raw[key]?.trim() ?? '';
+  }
+  clean.middleName = raw.middleName?.trim() || null;
+
+  const required = requirePassword
+    ? (['firstName', 'lastName', 'addressLine1', 'addressLine2', 'phone', 'username', 'password'] as const)
+    : (['firstName', 'lastName', 'addressLine1', 'addressLine2', 'phone', 'username'] as const);
+  for (const key of required) {
+    if (!clean[key]) fields[key] = `${USER_LABELS[key]} is required.`;
+  }
+  for (const key of ['addressLine1', 'addressLine2'] as const) {
+    if (clean[key] && clean[key].length < 5) {
+      fields[key] = `${USER_LABELS[key]} must be at least 5 characters.`;
+    }
+  }
+  for (const [key, max] of Object.entries(USER_MAX_LENGTHS) as Array<[keyof NewAccountUser, number]>) {
+    if (clean[key] && clean[key].length > max) {
+      fields[key as string] = `${USER_LABELS[key]} must be at most ${max} characters.`;
+    }
+  }
+  if (clean.username && clean.username.length < 3) {
+    fields.username = 'Username must be at least 3 characters.';
+  }
+  if (requirePassword && clean.password && clean.password.length < 8) {
+    fields.password = 'Password must be at least 8 characters.';
+  }
+  if (clean.phone && !fields.phone) {
+    const normalized = normalizePhone(clean.phone);
+    if (!normalized) {
+      fields.phone = 'Enter a valid Philippine phone number.';
+    } else {
+      clean.phone = normalized;
+    }
+  }
+  if (Object.keys(fields).length > 0) throw new ValidationError(fields);
+  assertRoleForTier(raw.role, accountType, currentRole);
+  return clean;
+};
+
+export const createAccountUser = async (
+  distributorAccountId: string,
+  accountId: string,
+  data: NewAccountUser,
+): Promise<User> => {
+  const target = await assertScopedAccount(distributorAccountId, accountId);
+  const clean = validateUserPayload(data, target.type, { requirePassword: true });
+  await assertUsernameAvailable(clean.username);
+
+  const bcrypt = await import('bcrypt');
+  const hash = await bcrypt.hash(clean.password, 10);
+
+  const rows = await db.transaction(async (tx) => {
+    const inserted = await tx
+      .insert(user)
+      .values({
+        id: ulid.generate(),
+        firstName: clean.firstName,
+        middleName: clean.middleName,
+        lastName: clean.lastName,
+        addressLine1: clean.addressLine1,
+        addressLine2: clean.addressLine2,
+        phone: clean.phone,
+        username: clean.username,
+        password: hash,
+        role: clean.role as (typeof roleEnum.enumValues)[number],
+        isActive: true,
+      })
+      .returning();
+    await tx.insert(access).values({
+      id: ulid.generate(),
+      userId: inserted[0].id,
+      accountId,
+    });
+    return inserted;
+  });
+
+  return rows[0] as unknown as User;
+};
+
+export const updateAccountUser = async (
+  distributorAccountId: string,
+  accountId: string,
+  userId: string,
+  data: Omit<NewAccountUser, 'password'> & { password?: string; isActive?: boolean },
+): Promise<User> => {
+  const target = await assertScopedAccount(distributorAccountId, accountId);
+  const existing = await db
+    .select({ role: user.role })
+    .from(user)
+    .where(
+      and(
+        eq(user.id, userId),
+        isNull(user.deletedAt),
+        sql`exists (
+          select 1 from access
+          where access.user_id = ${user.id}
+            and access.account_id = ${accountId}
+            and access.deleted_at is null
+        )`,
+      ),
+    )
+    .limit(1);
+  if (existing.length === 0) {
+    throw new NotFoundError(`User not found for account: ${userId}`);
+  }
+  const clean = validateUserPayload(
+    { ...data, password: data.password ?? '' },
+    target.type,
+    { requirePassword: false, currentRole: existing[0].role },
+  );
+
+  const rows = await db
+    .update(user)
+    .set({
+      firstName: clean.firstName,
+      middleName: clean.middleName,
+      lastName: clean.lastName,
+      addressLine1: clean.addressLine1,
+      addressLine2: clean.addressLine2,
+      phone: clean.phone,
+      role: clean.role as (typeof roleEnum.enumValues)[number],
+      isActive: data.isActive ?? true,
+      updatedAt: new Date(),
+    })
+    .where(
+      and(
+        eq(user.id, userId),
+        isNull(user.deletedAt),
+        sql`exists (
+          select 1 from access
+          where access.user_id = ${user.id}
+            and access.account_id = ${accountId}
+            and access.deleted_at is null
+        )`,
+      ),
+    )
+    .returning();
+
+  if (rows.length === 0) {
+    throw new NotFoundError(`User not found for account: ${userId}`);
+  }
+
+  if (data.password?.trim()) {
+    if (data.password.trim().length < 8) {
+      throw new ValidationError({
+        password: 'Password must be at least 8 characters.',
+      });
+    }
+    const bcrypt = await import('bcrypt');
+    const hash = await bcrypt.hash(data.password.trim(), 10);
+    const updated = await db
+      .update(user)
+      .set({ password: hash, updatedAt: new Date() })
+      .where(eq(user.id, userId))
+      .returning();
+    return updated[0] as unknown as User;
+  }
+
+  return rows[0] as unknown as User;
+};
+
+/** Soft-delete a user linked to the given account. */
+export const deleteAccountUser = async (
+  distributorAccountId: string,
+  accountId: string,
+  userId: string,
+): Promise<boolean> => {
+  await assertScopedAccount(distributorAccountId, accountId);
+
+  const rows = await db
+    .update(user)
+    .set({ deletedAt: new Date(), updatedAt: new Date() })
+    .where(
+      and(
+        eq(user.id, userId),
+        isNull(user.deletedAt),
+        sql`exists (
+          select 1 from access
+          where access.user_id = ${user.id}
+            and access.account_id = ${accountId}
+            and access.deleted_at is null
+        )`,
+      ),
+    )
+    .returning({ id: user.id });
+
+  return rows.length > 0;
 };
