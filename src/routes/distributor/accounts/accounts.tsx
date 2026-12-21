@@ -9,17 +9,22 @@ import {
   AccountPageToolbar,
   AccountToolbar,
   Pagination,
+  UserList,
 } from './_components/index';
 
 import {
   NotFoundError,
   ValidationError,
   createAccount,
+  createAccountUser,
   createHapistore,
   deleteAccount,
+  deleteAccountUser,
+  getAccountUsers,
   getAllAccounts,
   getAccountData,
   updateAccount,
+  updateAccountUser,
 } from './accounts.handler';
 
 import {
@@ -139,9 +144,10 @@ accountsRouter.post('/', async (c) => {
  * Create a new hapistore account under a dealer.
  *
  * The form posts to this route via HTMX (`hx-post`); on success the response
- * is the refreshed account list swapped into `#account-list`. The dealer
- * (`:parentId`) is verified to belong to the distributor's branch before
- * insert. The account type is forced to "hapistore".
+ * is the refreshed manage page (`AccountPage`) swapped into `#account-page`,
+ * so the new hapistore's context is visible without a full navigation. The
+ * dealer (`:parentId`) is verified to belong to the distributor's branch
+ * before insert. The account type is forced to "hapistore".
  */
 accountsRouter.post('/:parentId/hapistore', async (c) => {
   const distributorAccountId = c.get('accountId');
@@ -157,14 +163,16 @@ accountsRouter.post('/:parentId/hapistore', async (c) => {
       isrCode: field('isrCode') || null,
       sapCode: field('sapCode') || null,
     });
+    const data = await getAccountData(distributorAccountId, parentId);
+    if (!data) {
+      return c.json({ error: 'Account not found' }, 404);
+    }
+    return c.html(<AccountPage item={data} />);
   } catch (err) {
     const response = handleError(c, err);
     if (response) return response;
     throw err;
   }
-
-  // Redirect back to the manage page so the user sees the updated context.
-  return c.redirect(`/distributor/accounts/${parentId}/manage`);
 });
 
 /**
@@ -243,18 +251,131 @@ accountsRouter.delete('/:id', async (c) => {
   const id = c.req.param('id');
   const { field } = await parseFields(c);
 
-  const deleted = await deleteAccount(distributorAccountId, id);
+  let deleted: boolean;
+  try {
+    deleted = await deleteAccount(distributorAccountId, id);
+  } catch (err) {
+    const response = handleError(c, err);
+    if (response) return response;
+    throw err;
+  }
   if (!deleted) {
     return c.json({ error: `Account not found: ${id}` }, 404);
   }
 
   // Coming from the manage page: there is no list to refresh, so leave the
-  // page and return to the list where the row is gone.
-  if (field('variant') === 'details') {
+  // page and return to the list where the row is gone. HTMX follows a 302
+  // transparently and would swap the list page into `closest li` instead of
+  // navigating, so tell HTMX to do a real navigation via HX-Redirect.
+  // htmx 4 sends DELETE parameters in the query string, not the body,
+  // so `variant` arrives via `c.req.query()` rather than parseBody().
+  if (field('variant') === 'details' || c.req.query('variant') === 'details') {
+    if (c.req.header('HX-Request')) {
+      c.header('HX-Redirect', '/distributor/accounts');
+      return c.body(null, 200);
+    }
     return c.redirect('/distributor/accounts');
   }
 
   return renderAccountList(c, distributorAccountId, filters);
+});
+
+// ─── Manage-page users ────────────────────────────────────────────────
+
+/**
+ * Render the refreshed `#user-list` fragment for HTMX swaps from the
+ * manage page's Users tab (create / edit / delete).
+ */
+const renderUserList = async (c: Context, accountId: string) => {
+  const users = await getAccountUsers(accountId);
+  const target = await getAccountByIdScoped(c, accountId);
+  return c.html(
+    <UserList
+      accountId={accountId}
+      accountType={target?.type ?? 'distributor'}
+      items={users}
+    />,
+  );
+};
+
+const getAccountByIdScoped = async (
+  c: Context,
+  id: string,
+): Promise<Account | undefined> => {
+  try {
+    const data = await getAccountData(c.get('accountId'), id);
+    return data.account;
+  } catch {
+    return undefined;
+  }
+};
+
+accountsRouter.post('/:id/users', async (c) => {
+  const distributorAccountId = c.get('accountId');
+  const accountId = c.req.param('id');
+  const { field } = await parseFields(c);
+  try {
+    await createAccountUser(distributorAccountId, accountId, {
+      firstName: field('firstName'),
+      middleName: field('middleName') || null,
+      lastName: field('lastName'),
+      addressLine1: field('addressLine1'),
+      addressLine2: field('addressLine2'),
+      phone: field('phone'),
+      username: field('username'),
+      password: field('password'),
+      role: field('role'),
+    });
+  } catch (err) {
+    const response = handleError(c, err);
+    if (response) return response;
+    throw err;
+  }
+  return renderUserList(c, accountId);
+});
+
+accountsRouter.put('/:id/users/:userId', async (c) => {
+  const distributorAccountId = c.get('accountId');
+  const accountId = c.req.param('id');
+  const userId = c.req.param('userId');
+  const { field } = await parseFields(c);
+  try {
+    await updateAccountUser(distributorAccountId, accountId, userId, {
+      firstName: field('firstName'),
+      middleName: field('middleName') || null,
+      lastName: field('lastName'),
+      addressLine1: field('addressLine1'),
+      addressLine2: field('addressLine2'),
+      phone: field('phone'),
+      username: field('username'),
+      password: field('password'),
+      role: field('role'),
+      isActive: field('isActive') === 'true',
+    });
+  } catch (err) {
+    const response = handleError(c, err);
+    if (response) return response;
+    throw err;
+  }
+  return renderUserList(c, accountId);
+});
+
+accountsRouter.delete('/:id/users/:userId', async (c) => {
+  const distributorAccountId = c.get('accountId');
+  const accountId = c.req.param('id');
+  const userId = c.req.param('userId');
+  let deleted: boolean;
+  try {
+    deleted = await deleteAccountUser(distributorAccountId, accountId, userId);
+  } catch (err) {
+    const response = handleError(c, err);
+    if (response) return response;
+    throw err;
+  }
+  if (!deleted) {
+    return c.json({ error: `User not found: ${userId}` }, 404);
+  }
+  return renderUserList(c, accountId);
 });
 
 accountsRouter.get('/:id/manage', async (c) => {
