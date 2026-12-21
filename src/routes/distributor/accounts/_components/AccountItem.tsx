@@ -38,7 +38,7 @@ export const AccountItem: FC<{ item: Account; query?: string }> = ({
             <div>{item.phone || '-'}</div>
           </div>
         </div>
-        <div class="actions flex gap-3 *:flex *:min-h-11 *:min-w-11 *:items-center *:justify-center">
+        <div class="actions flex gap-3 *:flex *:items-center *:justify-center">
           <a
             href={`/distributor/accounts/${item.id}/manage`}
             class="tooltip tooltip-top tooltip-start"
