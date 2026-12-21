@@ -148,6 +148,13 @@
       "when": 1797529383249,
       "tag": "0020_account-min-length-constraints",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1797600000000,
+      "tag": "0021_recreate_access_table",
+      "breakpoints": true
     }
   ]
 }
