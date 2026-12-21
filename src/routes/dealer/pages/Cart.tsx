@@ -1,5 +1,5 @@
 import Layout from '../components/Layout';
-import OrderItem from '../components/Cart/OrderItem';
+import CartItem from '../components/Cart/CartItem';
 import Loading from '../components/Loading';
 import OrderSummary from '../components/Cart/OrderSummary';
 
@@ -13,7 +13,7 @@ const Cart = () => {
             <div class="mb-4 flex flex-col gap-4 lg:flex-row">
               <div class="space-y-4 lg:w-2/3">
                 <template x-for="item in $store.cart.items" key="item.id">
-                  <OrderItem />
+                  <CartItem />
                 </template>
               </div>
               <div class="shrink">

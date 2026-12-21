@@ -35,10 +35,10 @@ const OrderSummary = () => {
             <span x-text="$store.cart.getCartTotal()"></span>
           </div>
 
-          {/*<div class="flex justify-between text-sm">
+          <div class="flex justify-between text-sm">
             <span class="text-base-content/70">Delivery Fee</span>
-            <span class="text-base-content/50">Calculated at checkout</span>
-          </div>*/}
+            <span class="text-base-content/50">Not applicable</span>
+          </div>
         </div>
 
         {/* Total */}

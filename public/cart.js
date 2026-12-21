@@ -27,6 +27,14 @@ document.addEventListener('alpine:init', () => {
       this.items = [];
     },
 
+    setQuantity(productId, quantity) {
+      const i = this.items.findIndex((item) => item.id === productId);
+
+      if (i > -1) {
+        this.items[i].quantity = quantity;
+      }
+    },
+
     countItems() {
       return this.items.length;
     },
