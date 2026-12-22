@@ -3,12 +3,11 @@ import Layout from '../components/Layout';
 import Product from '../components/Home/Product';
 import Search from '../components/Home/Search';
 import Categories from '../components/Home/Categories';
-import Loading from '../components/Loading';
-import Error from '../components/Error';
+import Status from '../components/Status';
 
 const LoadMoreButton = () => {
   return (
-    <template x-if="!$store.catalog.loading && !$store.catalog.error && $store.catalog.hasMore">
+    <template x-if="!$store.status.isLoading() && !$store.status.isError() && $store.catalog.hasMore">
       <div class="flex justify-center">
         <button
           type="button"
@@ -42,11 +41,7 @@ const Home = () => {
           </template>
         </div>
         <LoadMoreButton />
-        <Loading
-          show="$store.catalog.loading"
-          message="Loading products. Please wait..."
-        />
-        <Error show="$store.catalog.error" />
+        <Status />
       </div>
       <script src="/catalog.js" type="module" defer></script>
     </Layout>

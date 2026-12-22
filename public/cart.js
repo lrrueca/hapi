@@ -7,8 +7,6 @@ document.addEventListener('alpine:init', () => {
   Alpine.store('cart', {
     items: Alpine.$persist([]),
 
-    loading: false,
-
     addItem(productId, quantity) {
       const i = this.items.findIndex((item) => item.id === productId);
 
@@ -40,24 +38,25 @@ document.addEventListener('alpine:init', () => {
     },
 
     async fetchItems() {
-      this.loading = true;
+      const status = Alpine.store('status');
 
-      setTimeout(async () => {
-        try {
-          const resp = await axios.post('/dealer/api/fetch-cart-items', {
-            items: this.items,
-          });
+      if (status.isLoading()) return;
 
-          const { data } = resp.data;
+      status.loading('Loading cart items. Please wait...');
 
-          this.items = data.items;
-        } catch (err) {
-          alert('Oops! Something went wrong.');
-          console.error(err);
-        }
+      try {
+        const resp = await axios.post('/dealer/api/fetch-cart-items', {
+          items: this.items,
+        });
 
-        this.loading = false;
-      }, 2000);
+        const { items } = resp.data.data;
+        this.items = items;
+
+        status.reset();
+      } catch (err) {
+        status.error('An unexpected error has occurred.');
+        console.error(err);
+      }
     },
 
     getItemTotal(itemId) {
@@ -81,6 +80,33 @@ document.addEventListener('alpine:init', () => {
       const price = item ? item.quantity * item.price : 0;
 
       return formatter.format(price);
+    },
+
+    async submit() {
+      if (!this.items.length) return;
+
+      const status = Alpine.store('status');
+
+      status.loading('Submitting order. Please wait...');
+
+      try {
+        const resp = await axios.post('/dealer/api/submit-order', {
+          items: _.map(this.items, (x) => _.pick(x, 'id', 'quantity', 'price')),
+        });
+
+        this.items = [];
+
+        status.success(
+          'Order submitted. Redirecting to homepage in a moment...',
+        );
+
+        setTimeout(() => {
+          window.location.href = '/dealer';
+        }, 2000);
+      } catch (err) {
+        status.success('An unexpected error has occurred.');
+        console.error(err);
+      }
     },
   });
 });

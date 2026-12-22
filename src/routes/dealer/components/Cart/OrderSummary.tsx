@@ -52,8 +52,10 @@ const OrderSummary = () => {
           </div>
         </div>
 
-        {/* Place Order Button */}
-        <button class="btn mt-4 w-full">Place Order</button>
+        {/* Submit Order Button */}
+        <button class="btn mt-4 w-full" x-on:click="$store.cart.submit()">
+          Submit Order
+        </button>
       </div>
     </div>
   );
