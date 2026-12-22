@@ -90,8 +90,10 @@ document.addEventListener('alpine:init', () => {
       status.loading('Submitting order. Please wait...');
 
       try {
-        const resp = await axios.post('/dealer/api/submit-order', {
-          items: _.map(this.items, (x) => _.pick(x, 'id', 'quantity', 'price')),
+        await axios.post('/dealer/api/submit-order', {
+          items: _.map(this.items, (x) =>
+            _.pick(x, 'id', 'quantity', 'price', 'variationId'),
+          ),
         });
 
         this.items = [];
@@ -102,7 +104,7 @@ document.addEventListener('alpine:init', () => {
 
         setTimeout(() => {
           window.location.href = '/dealer';
-        }, 2000);
+        }, 5000);
       } catch (err) {
         status.success('An unexpected error has occurred.');
         console.error(err);

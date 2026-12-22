@@ -6,10 +6,7 @@ import { Hono } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 
 import { getUserAccounts, login, signToken } from '@lib/auth.js';
-import {
-  accountMiddleware,
-  authMiddleware,
-} from '@lib/auth.middleware';
+import { accountMiddleware, authMiddleware } from '@lib/auth.middleware';
 import { renderer } from './renderer';
 
 import dealerRouter from './routes/dealer';
@@ -133,10 +130,9 @@ app.post('/login/select-account', async (c) => {
   const selected = accounts.find((a) => a.id === selectedAccountId);
 
   if (!selected) {
-    return c.render(
-      <LoginPage error="Invalid account selection" />,
-      { title: 'Login' },
-    );
+    return c.render(<LoginPage error="Invalid account selection" />, {
+      title: 'Login',
+    });
   }
 
   // Re-sign JWT with accountId included
@@ -161,7 +157,7 @@ app.all('/logout', async (c) => {
 // ─── Protected routes ──────────────────────────────────────────────────
 
 app.use('/distributor/*', authMiddleware, accountMiddleware);
-app.use('/dealer/management/*', authMiddleware, accountMiddleware);
+app.use('/dealer/*', authMiddleware, accountMiddleware);
 
 app.route('/distributor', distributorRouter);
 app.route('/dealer', dealerRouter);
