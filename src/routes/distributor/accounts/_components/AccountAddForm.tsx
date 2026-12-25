@@ -1,5 +1,6 @@
 import { Icon } from '@components/Icon';
 import type { FC } from 'hono/jsx';
+import { PHONE_INPUT_PATTERN } from '../_helpers';
 
 /**
  * Account types a distributor may create from this form, as `[value, label]`.
@@ -124,9 +125,14 @@ export const AccountAddForm: FC = () => {
           class="drawer-overlay"
         />
         <div class="menu bg-base-200 relative min-h-full w-full p-4 sm:w-80">
-          <label for="drawer-add-account-form" class="ml-auto cursor-pointer">
-            <Icon icon="ph:x" />
-          </label>
+          <div class="absolute right-0 w-min">
+            <label
+              for="drawer-add-account-form"
+              class="btn btn-ghost hover:[box-shadow:none] hover:[outline:none] hover:[background:none] hover:[border:none]"
+            >
+              <Icon icon="ph:x" />
+            </label>
+          </div>
 
           <form
             method="post"
@@ -148,8 +154,8 @@ export const AccountAddForm: FC = () => {
               'hx-on:input': 'accountForm.onFieldInput(event)',
             }}
           >
-            <fieldset class="menu bg-base-200 flex min-h-full w-full flex-col gap-2 p-4 sm:w-80">
-              <legend class="fieldset-legend text-gray-500">Add Account</legend>
+            <fieldset class="fieldset bg-base-200 border-base-300 rounded-box mt-10 w-full border p-4">
+              <legend class="fieldset-legend">Add Account</legend>
 
               <Field
                 id="add-account-type"
@@ -189,7 +195,7 @@ export const AccountAddForm: FC = () => {
                 id="add-addressLine1"
                 name="addressLine1"
                 label="Address Line 1"
-                placeholder="Address Line 1"
+                placeholder="House No., Block No., Street"
                 minlength={5}
                 maxlength={255}
                 autocomplete="street-address"
@@ -212,10 +218,9 @@ export const AccountAddForm: FC = () => {
                 name="phone"
                 label="Phone No."
                 type="tel"
-                placeholder="Phone no."
+                placeholder="+63 9XX-XXX-XXXX"
                 autocomplete="tel"
-                pattern="(?:(?:\+?63|0)?[\s.\-]*)?(?:9(?:[\s.\-]?\d){9}|[2-8](?:[\s.\-]?\d){7,10})"
-                title="Philippine mobile (9XX XXX XXXX, 09XX XXX XXXX, or +63 9XX XXX XXXX) or landline (2XXXXXXX, 02 XXXX XXXX)"
+                pattern={PHONE_INPUT_PATTERN}
                 maxlength={32}
                 required
               />
