@@ -22,21 +22,13 @@ export const AccountPage: FC<{
         />
         <div class="tab-content bg-base-100 border-base-300">
           <AccountDetails item={item.account} />
-          <AccountEditItem item={item.account} variant="details" />
+          <AccountEditItem item={item.account} />
         </div>
 
         {/* freezers-section */}
-        <input
-          type="radio"
-          name="tab"
-          class="tab"
-          aria-label="Freezers"
-        />
+        <input type="radio" name="tab" class="tab" aria-label="Freezers" />
         <div class="tab-content bg-base-100 border-base-300 p-4">
-          <FreezerList
-            accountId={item.account.id}
-            items={item.freezers}
-          />
+          <FreezerList accountId={item.account.id} items={item.freezers} />
         </div>
 
         {/* users-section */}
