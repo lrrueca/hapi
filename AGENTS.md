@@ -119,6 +119,15 @@ Because a hapistore's `parentId` is its *dealer* while its `distributorId` is th
 - **Always exclude the viewer's own tier and soft-deleted rows.** Scope queries must additionally filter out accounts of the viewer's own type (e.g. a distributor should not list distributors) and rows where `deletedAt IS NOT NULL` (see Data Integrity).
 - **A parent reference must be validated on write.** When creating a child account, verify that the submitted `parentId` belongs to the viewer's branch (the viewer itself, or an account within it) before inserting, so a forged or out-of-scope parent cannot be referenced.
 
+### Freezer deployment cycles stay within the distributor's scope
+
+A freezer's whole deployment cycle circulates **only inside the branch of the distributor that owns it** (`freezer.distributor_id`). The cycle is: distributor → its own dealers / direct stores → their hapistores, and pullouts back to that same owning distributor (`deployment_item.designation_id` = the owning distributor, `status = 'received'`).
+
+- **No cross-distributor movement.** A deployment must never move a freezer to an account outside the owning distributor's branch, and a pullout must return it to its owning distributor — never to another distributor. Records that violate this (e.g. a freezer designated to a distributor that does not own it) are data leaks, not valid history.
+- **Ownership is part of the scope check.** Listing freezers for a distributor must filter on both the deployment designation *and* `freezer.distributor_id = <logged-in distributor>`; designation alone is not sufficient, because a deployment record can designate a freezer to the wrong distributor.
+
+The same principle applies at the **dealer tier**, one level narrower: a dealer's scope is only the hapistores it directly manages (`parentId = <logged-in dealer>`), never sibling dealers under the same distributor. A dealer receives freezers from its distributor and deploys them only to its own hapistores; pullouts return from its own hapistores to the dealer (or onward to the distributor). A deployment that designates a freezer to another dealer's hapistore — even one under the same distributor — is out of scope. Dealer-tier queries must therefore filter on `parentId`, never on `distributorId`.
+
 The application manages the following entities across the account tiers:
 
 - **Accounts** — the nodes in the hierarchy (distributor, dealer, direct store, hapistore)
