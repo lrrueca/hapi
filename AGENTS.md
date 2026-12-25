@@ -185,7 +185,7 @@ Drawers are a primary interaction surface across every tier (add/edit forms, det
 ## Notes
 
 - **Path aliases**: `@/` → `src/`, `@routes/` → `src/routes/`, `@components/` → `src/components/`, `@lib/` → `src/lib/`
-- **`.scratch/`** is gitignored — scratch/work area, not app code
+- **`.scratch/`** is gitignored — scratch/work area, not app code. Any script or test file created for a task goes under **`.scratch/test/`** (e.g. `.scratch/test/accounts-manage-users.ts`), so the project root stays uncluttered; do not create ad-hoc scripts or test files at the repo root or in a top-level `tests/` folder.
 - **`TODO.md`** is gitignored — do not create it in the repo
 - No test suite or CI configured yet.
 - No branch workflow — commits go directly to `main` unless told otherwise.
