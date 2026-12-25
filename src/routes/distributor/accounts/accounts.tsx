@@ -71,7 +71,7 @@ const renderAccountList = async (
   const query = buildQuery(filters, {});
   return c.html(
     <>
-      <AccountList items={result.items} query={query} />
+      <AccountList items={result.items} />
       <Pagination
         page={result.page}
         totalPages={result.totalPages}
@@ -89,12 +89,9 @@ accountsRouter.get('/', async (c) => {
 
   return c.render(
     <>
-      <DashboardHeader
-        header="Account Management"
-        icon="ph:address-book"
-      />
+      <DashboardHeader header="Account Management" icon="ph:address-book" />
       <AccountToolbar filters={filters} />
-      <AccountList items={result.items} query={query} />
+      <AccountList items={result.items} />
       <Pagination
         page={result.page}
         totalPages={result.totalPages}
@@ -186,18 +183,13 @@ const renderAccountDetails = (c: Context, account: Account) => {
 };
 
 /**
- * Update an existing account.
- *
- * Two callers, distinguished by the `variant` field the edit drawer sends:
- * - Manage page (`variant=details`): the response is the refreshed
- *   `#account-details-<accountId>` fragment, swapped into the details panel so
- *   the edit is visible immediately without leaving the page.
- * - List page (no `variant`): the response is the refreshed account list,
- *   swapped into `#account-list`.
+ * Update an existing account from the manage page's edit drawer. The
+ * response is the refreshed `#account-details-<accountId>` fragment, swapped
+ * into the details panel so the edit is visible immediately without leaving
+ * the page.
  */
 accountsRouter.put('/:id', async (c) => {
   const distributorAccountId = c.get('accountId');
-  const filters = parseListQuery(c.req.query());
   const id = c.req.param('id');
   const { field } = await parseFields(c);
 
@@ -212,8 +204,7 @@ accountsRouter.put('/:id', async (c) => {
       sapCode: field('sapCode') || null,
       // The edit form submits `isActive` as a checkbox: checked sends 'on',
       // unchecked omits the field entirely.
-      isActive:
-        field('isActive') === 'on' || field('isActive') === 'true',
+      isActive: field('isActive') === 'on' || field('isActive') === 'true',
     });
   } catch (err) {
     const response = handleError(c, err);
@@ -227,19 +218,14 @@ accountsRouter.put('/:id', async (c) => {
     return c.json({ error: `Account not found: ${id}` }, 404);
   }
 
-  // Editing from the manage page: swap the refreshed details panel in place.
-  if (field('variant') === 'details') {
-    return renderAccountDetails(c, updated);
-  }
-
-  return renderAccountList(c, distributorAccountId, filters);
+  return renderAccountDetails(c, updated);
 });
 
 /**
  * Soft-delete an account.
  *
- * Invoked via HTMX (`hx-delete`) from the account item's delete action. The
- * response is the refreshed account list, so the removed item disappears.
+ * Invoked via HTMX (`hx-delete`) from the details panel's delete action on
+ * the manage page.
  *
  * From the manage page the caller sends `variant=details`; there is no list on
  * that page, so the response navigates back to the list instead of swapping an
@@ -393,10 +379,7 @@ accountsRouter.get('/:id/manage', async (c) => {
 
   return c.render(
     <>
-      <DashboardHeader
-        header={data.account.name}
-        icon="ph:address-book"
-      />
+      <DashboardHeader header={data.account.name} icon="ph:address-book" />
       <AccountPageToolbar />
       <AccountPage item={data} />
 
