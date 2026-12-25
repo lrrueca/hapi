@@ -30,15 +30,11 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
 
   return (
     <>
-      <div class="flex flex-row gap-2 place-self-center justify-self-end px-4">
-        {/* filter button */}
-        {/* Icon-only control, so the icon is decorative and the name comes from
-            `aria-label` — without it the button is announced as "button" with
-            nothing to describe it. */}
+      <div class="flex flex-row gap-2 place-self-center justify-self-end">
         <button
           type="button"
           onclick="accounts_filter.showModal()"
-          class="btn btn-sm btn-outline md:btn-md rounded-full"
+          class="btn btn-md btn-outline border-base-content rounded-full"
           aria-label="Filter accounts"
         >
           <Icon icon="ph:sliders-horizontal" />
@@ -249,7 +245,7 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
         {/* add account button */}
         <label
           for="drawer-add-account-form"
-          class="btn btn-neutral btn-sm md:btn-md rounded-full"
+          class="btn btn-neutral btn-md rounded-full"
         >
           <span class="text-gray-100">New Account</span>
         </label>
