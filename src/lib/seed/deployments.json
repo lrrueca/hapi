@@ -1936,5 +1936,1292 @@
         ],
         "status": "pending",
         "deploymentType": "deployment"
+    },
+    {
+        "id": "01MAPFY85NEKWV9FMDMJKG9PDN",
+        "originId": "01M8KPNPYMSBDHYK7YK7A0A44S",
+        "destinationId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+        "destinationAddressLine1": "257 Meadow View Suite 493",
+        "destinationAddressLine2": "Lake Laury, NH 24476-6398, Malawi",
+        "deploymentDate": "2024-07-05T00:00:00.000Z",
+        "status": "received",
+        "deploymentType": "pullout",
+        "createdAt": "2024-07-01T00:00:00.000Z",
+        "updatedAt": "2024-07-05T00:00:00.000Z",
+        "deletedAt": null,
+        "deploymentItems": [
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PDP",
+                "freezer": {
+                    "id": "01M8KPNPYCCW3RT4PZK0T6XND7",
+                    "model": "curved-sliding-glass",
+                    "capacity": 12,
+                    "unit": "cu",
+                    "brand": "liebherr",
+                    "yearModel": 2021,
+                    "barcode": "01M8KPNPYC8R21WCW1DTPARYN0",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-05-09T07:50:41.241Z",
+                    "updatedAt": "2022-06-23T07:50:41.241Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PDQ",
+                "freezer": {
+                    "id": "01M8KPNPYDQ81TRD3V3G0YHAS8",
+                    "model": "curved-sliding-glass",
+                    "capacity": 15,
+                    "unit": "cu",
+                    "brand": "hiron",
+                    "yearModel": 2023,
+                    "barcode": "01M8KPNPYDC20HMAD5A6CND5HY",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-05-16T00:08:47.914Z",
+                    "updatedAt": "2022-06-30T00:08:47.914Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PDR",
+                "freezer": {
+                    "id": "01M8KPNPYDZ9SCG4SNRCDEXC5A",
+                    "model": "curved-sliding-glass",
+                    "capacity": 15,
+                    "unit": "cu",
+                    "brand": "liebherr",
+                    "yearModel": 2025,
+                    "barcode": "01M8KPNPYD91EPKFJZK19Z5FA9",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-05-18T03:06:04.682Z",
+                    "updatedAt": "2022-07-02T03:06:04.682Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PDS",
+                "freezer": {
+                    "id": "01M8KPNPYF8W12J9FGK3R1CKYJ",
+                    "model": "swing-up-freezer",
+                    "capacity": 8,
+                    "unit": "cu",
+                    "brand": "haier",
+                    "yearModel": 2019,
+                    "barcode": "01M8KPNPYFN5E27PRX9PBTW82T",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-07-04T03:48:26.571Z",
+                    "updatedAt": "2022-08-18T03:48:26.571Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PDT",
+                "freezer": {
+                    "id": "01M8KPNPYG1JM0Y3ASP9MYTCBK",
+                    "model": "curved-sliding-glass",
+                    "capacity": 8,
+                    "unit": "cu",
+                    "brand": "haier",
+                    "yearModel": 2026,
+                    "barcode": "01M8KPNPYGATS5NYCCEGYBNNX1",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-08-05T00:12:08.520Z",
+                    "updatedAt": "2022-09-19T00:12:08.520Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PDV",
+                "freezer": {
+                    "id": "01M8KPNPYGJ3131PZHR4QSNZ00",
+                    "model": "swing-up-freezer",
+                    "capacity": 12,
+                    "unit": "cu",
+                    "brand": "haier",
+                    "yearModel": 2023,
+                    "barcode": "01M8KPNPYG6499QQC9ZCSG3DFX",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-08-06T19:08:44.557Z",
+                    "updatedAt": "2022-09-20T19:08:44.557Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            }
+        ]
+    },
+    {
+        "id": "01MAPFY85NEKWV9FMDMJKG9PDW",
+        "originId": "01M8KPNPYG6CRNAMQKQ11934JS",
+        "destinationId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+        "destinationAddressLine1": "257 Meadow View Suite 493",
+        "destinationAddressLine2": "Lake Laury, NH 24476-6398, Malawi",
+        "deploymentDate": "2024-07-05T00:00:00.000Z",
+        "status": "received",
+        "deploymentType": "pullout",
+        "createdAt": "2024-07-01T00:00:00.000Z",
+        "updatedAt": "2024-07-05T00:00:00.000Z",
+        "deletedAt": null,
+        "deploymentItems": [
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PDX",
+                "freezer": {
+                    "id": "01M8KPNPYC14C9RWRF5MENYPYG",
+                    "model": "sliding-glass",
+                    "capacity": 15,
+                    "unit": "cu",
+                    "brand": "liebherr",
+                    "yearModel": 2021,
+                    "barcode": "01M8KPNPYC8RNE0XB7ZEYSNC9Q",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-05-10T04:16:35.547Z",
+                    "updatedAt": "2022-06-24T04:16:35.547Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PDY",
+                "freezer": {
+                    "id": "01M8KPNPYE318P4D3667ZNF39G",
+                    "model": "sliding-glass",
+                    "capacity": 18,
+                    "unit": "cu",
+                    "brand": "aucma",
+                    "yearModel": 2020,
+                    "barcode": "01M8KPNPYEKMWK6NERD7TQTCS5",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-06-20T06:53:59.585Z",
+                    "updatedAt": "2022-08-04T06:53:59.585Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PDZ",
+                "freezer": {
+                    "id": "01M8KPNPYFARB214JYKEQK4PD9",
+                    "model": "sliding-glass",
+                    "capacity": 12,
+                    "unit": "cu",
+                    "brand": "liebherr",
+                    "yearModel": 2022,
+                    "barcode": "01M8KPNPYF5NVV8WFEQMEVPE73",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-07-12T22:26:55.930Z",
+                    "updatedAt": "2022-08-26T22:26:55.930Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PE0",
+                "freezer": {
+                    "id": "01M8KPNPYG4R055478TP2CDNYZ",
+                    "model": "swing-up-freezer",
+                    "capacity": 18,
+                    "unit": "cu",
+                    "brand": "liebherr",
+                    "yearModel": 2025,
+                    "barcode": "01M8KPNPYGE1DAAD09F3PAPDM3",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-08-21T18:59:25.646Z",
+                    "updatedAt": "2022-10-05T18:59:25.646Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            }
+        ]
+    },
+    {
+        "id": "01MAPFY85NEKWV9FMDMJKG9PE1",
+        "originId": "01M8KPNPYJSB6RA0ZB6GPVAXTT",
+        "destinationId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+        "destinationAddressLine1": "257 Meadow View Suite 493",
+        "destinationAddressLine2": "Lake Laury, NH 24476-6398, Malawi",
+        "deploymentDate": "2024-07-05T00:00:00.000Z",
+        "status": "received",
+        "deploymentType": "pullout",
+        "createdAt": "2024-07-01T00:00:00.000Z",
+        "updatedAt": "2024-07-05T00:00:00.000Z",
+        "deletedAt": null,
+        "deploymentItems": [
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PE2",
+                "freezer": {
+                    "id": "01M8KPNPYFT9MDE3QBXND2MYEG",
+                    "model": "curved-sliding-glass",
+                    "capacity": 18,
+                    "unit": "cu",
+                    "brand": "liebherr",
+                    "yearModel": 2022,
+                    "barcode": "01M8KPNPYFWEYEH0FCXENJND2P",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-07-29T10:18:30.671Z",
+                    "updatedAt": "2022-09-12T10:18:30.671Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            }
+        ]
+    },
+    {
+        "id": "01MAPFY85NEKWV9FMDMJKG9PE3",
+        "originId": "01M8KPNPYF5AK6VFG47XD37RZJ",
+        "destinationId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+        "destinationAddressLine1": "257 Meadow View Suite 493",
+        "destinationAddressLine2": "Lake Laury, NH 24476-6398, Malawi",
+        "deploymentDate": "2024-07-05T00:00:00.000Z",
+        "status": "received",
+        "deploymentType": "pullout",
+        "createdAt": "2024-07-01T00:00:00.000Z",
+        "updatedAt": "2024-07-05T00:00:00.000Z",
+        "deletedAt": null,
+        "deploymentItems": [
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PE4",
+                "freezer": {
+                    "id": "01M8KPNPYC42NM8B1HA4NJD0WW",
+                    "model": "swing-up-freezer",
+                    "capacity": 12,
+                    "unit": "cu",
+                    "brand": "hiron",
+                    "yearModel": 2019,
+                    "barcode": "01M8KPNPYCEF4S4EJSN6GVH9HP",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-05-05T13:42:18.191Z",
+                    "updatedAt": "2022-06-19T13:42:18.191Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PE5",
+                "freezer": {
+                    "id": "01M8KPNPYD0R0P2KVXE8F70M4J",
+                    "model": "curved-sliding-glass",
+                    "capacity": 18,
+                    "unit": "cu",
+                    "brand": "aucma",
+                    "yearModel": 2024,
+                    "barcode": "01M8KPNPYDEM8EMWQ26FM2NNDE",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-05-22T07:30:39.346Z",
+                    "updatedAt": "2022-07-06T07:30:39.346Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PE6",
+                "freezer": {
+                    "id": "01M8KPNPYDNYNRJE006EQAB27G",
+                    "model": "curved-sliding-glass",
+                    "capacity": 15,
+                    "unit": "cu",
+                    "brand": "aucma",
+                    "yearModel": 2026,
+                    "barcode": "01M8KPNPYDVD9J2QAK4GFK5BRE",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-05-29T07:28:23.154Z",
+                    "updatedAt": "2022-07-13T07:28:23.154Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PE7",
+                "freezer": {
+                    "id": "01M8KPNPYE71TRHC2Y6GHEE4RK",
+                    "model": "swing-up-freezer",
+                    "capacity": 12,
+                    "unit": "cu",
+                    "brand": "haier",
+                    "yearModel": 2022,
+                    "barcode": "01M8KPNPYERSV1HG82BSF4YVM0",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-06-14T13:10:12.044Z",
+                    "updatedAt": "2022-07-29T13:10:12.044Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PE8",
+                "freezer": {
+                    "id": "01M8KPNPYFRCVN4R3YS4RHVBCW",
+                    "model": "sliding-glass",
+                    "capacity": 15,
+                    "unit": "cu",
+                    "brand": "haier",
+                    "yearModel": 2019,
+                    "barcode": "01M8KPNPYFAMRVQ6H18JTQB93K",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-07-25T00:08:30.170Z",
+                    "updatedAt": "2022-09-08T00:08:30.170Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PE9",
+                "freezer": {
+                    "id": "01M8KPNPYH3XRHB16CBET98P95",
+                    "model": "sliding-glass",
+                    "capacity": 18,
+                    "unit": "cu",
+                    "brand": "haier",
+                    "yearModel": 2021,
+                    "barcode": "01M8KPNPYH3R4RTZQDCQP4T80S",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-08-26T07:09:25.525Z",
+                    "updatedAt": "2022-10-10T07:09:25.525Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            }
+        ]
+    },
+    {
+        "id": "01MAPFY85NEKWV9FMDMJKG9PEA",
+        "originId": "01M8KPNPYC3CT9J90A6J2P4PVG",
+        "destinationId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+        "destinationAddressLine1": "257 Meadow View Suite 493",
+        "destinationAddressLine2": "Lake Laury, NH 24476-6398, Malawi",
+        "deploymentDate": "2024-07-05T00:00:00.000Z",
+        "status": "received",
+        "deploymentType": "pullout",
+        "createdAt": "2024-07-01T00:00:00.000Z",
+        "updatedAt": "2024-07-05T00:00:00.000Z",
+        "deletedAt": null,
+        "deploymentItems": [
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PEB",
+                "freezer": {
+                    "id": "01M8KPNPYDR8N9BRNZY816J220",
+                    "model": "curved-sliding-glass",
+                    "capacity": 15,
+                    "unit": "cu",
+                    "brand": "hiron",
+                    "yearModel": 2020,
+                    "barcode": "01M8KPNPYDZJBMV2SDEA84PTJB",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-05-28T06:06:37.957Z",
+                    "updatedAt": "2022-07-12T06:06:37.957Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            }
+        ]
+    },
+    {
+        "id": "01MAPFY85NEKWV9FMDMJKG9PEC",
+        "originId": "01M8KPNPY9NTKMHFYANNZKA7M9",
+        "destinationId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+        "destinationAddressLine1": "257 Meadow View Suite 493",
+        "destinationAddressLine2": "Lake Laury, NH 24476-6398, Malawi",
+        "deploymentDate": "2024-07-05T00:00:00.000Z",
+        "status": "received",
+        "deploymentType": "pullout",
+        "createdAt": "2024-07-01T00:00:00.000Z",
+        "updatedAt": "2024-07-05T00:00:00.000Z",
+        "deletedAt": null,
+        "deploymentItems": [
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PED",
+                "freezer": {
+                    "id": "01M8KPNPYDHJ5NMZF19XTS1460",
+                    "model": "swing-up-freezer",
+                    "capacity": 8,
+                    "unit": "cu",
+                    "brand": "hiron",
+                    "yearModel": 2025,
+                    "barcode": "01M8KPNPYDET4KCX8RGPSPXNC2",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-05-17T21:54:18.588Z",
+                    "updatedAt": "2022-07-01T21:54:18.588Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PEE",
+                "freezer": {
+                    "id": "01M8KPNPYEENJ4TNW223PN533J",
+                    "model": "curved-sliding-glass",
+                    "capacity": 12,
+                    "unit": "cu",
+                    "brand": "hiron",
+                    "yearModel": 2020,
+                    "barcode": "01M8KPNPYEA9CBG22F39GX075J",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-06-11T09:59:55.733Z",
+                    "updatedAt": "2022-07-26T09:59:55.733Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PEF",
+                "freezer": {
+                    "id": "01M8KPNPYF0Q6ATP4WVY0H5V9X",
+                    "model": "sliding-glass",
+                    "capacity": 12,
+                    "unit": "cu",
+                    "brand": "haier",
+                    "yearModel": 2023,
+                    "barcode": "01M8KPNPYFVAX0TEC4ESR92XBR",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-07-20T00:12:17.045Z",
+                    "updatedAt": "2022-09-03T00:12:17.045Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PEG",
+                "freezer": {
+                    "id": "01M8KPNPYF535E499K5AKTYZ97",
+                    "model": "swing-up-freezer",
+                    "capacity": 18,
+                    "unit": "cu",
+                    "brand": "aucma",
+                    "yearModel": 2026,
+                    "barcode": "01M8KPNPYFZGHQ762TCD3V6EAM",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-07-19T15:01:53.156Z",
+                    "updatedAt": "2022-09-02T15:01:53.156Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PEH",
+                "freezer": {
+                    "id": "01M8KPNPYG40THV929YY4YHY79",
+                    "model": "sliding-glass",
+                    "capacity": 8,
+                    "unit": "cu",
+                    "brand": "liebherr",
+                    "yearModel": 2021,
+                    "barcode": "01M8KPNPYGVHCAKS246Q5W3DVB",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-08-04T07:19:56.339Z",
+                    "updatedAt": "2022-09-18T07:19:56.339Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PEJ",
+                "freezer": {
+                    "id": "01M8KPNPYGA9F350B6W53RBJ8Y",
+                    "model": "curved-sliding-glass",
+                    "capacity": 18,
+                    "unit": "cu",
+                    "brand": "aucma",
+                    "yearModel": 2021,
+                    "barcode": "01M8KPNPYGC0YT8T66CJ2KRB5D",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-08-07T20:54:52.824Z",
+                    "updatedAt": "2022-09-21T20:54:52.824Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            }
+        ]
+    },
+    {
+        "id": "01MAPFY85NEKWV9FMDMJKG9PEK",
+        "originId": "01M8KPNPYKYMK46MHJZ1HFVMAQ",
+        "destinationId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+        "destinationAddressLine1": "257 Meadow View Suite 493",
+        "destinationAddressLine2": "Lake Laury, NH 24476-6398, Malawi",
+        "deploymentDate": "2024-07-05T00:00:00.000Z",
+        "status": "received",
+        "deploymentType": "pullout",
+        "createdAt": "2024-07-01T00:00:00.000Z",
+        "updatedAt": "2024-07-05T00:00:00.000Z",
+        "deletedAt": null,
+        "deploymentItems": [
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PEM",
+                "freezer": {
+                    "id": "01M8KPNPYG62Q7XGXVTCTQRZ2T",
+                    "model": "curved-sliding-glass",
+                    "capacity": 15,
+                    "unit": "cu",
+                    "brand": "haier",
+                    "yearModel": 2025,
+                    "barcode": "01M8KPNPYG5KJWRMPRDTBVQTV9",
+                    "distributorId": "01M8KPNPYC3NBXVMZHT7FZA0VS",
+                    "createdAt": "2022-08-05T22:38:54.525Z",
+                    "updatedAt": "2022-09-19T22:38:54.525Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            }
+        ]
+    },
+    {
+        "id": "01MAPFY85NEKWV9FMDMJKG9PEN",
+        "originId": "01M8KPNPYFRJWKV9WJBAJXCQ1C",
+        "destinationId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+        "destinationAddressLine1": "34898 1st Street Suite 903",
+        "destinationAddressLine2": "Lubbock, TX 50457-8756, Saint Martin",
+        "deploymentDate": "2024-07-05T00:00:00.000Z",
+        "status": "received",
+        "deploymentType": "pullout",
+        "createdAt": "2024-07-01T00:00:00.000Z",
+        "updatedAt": "2024-07-05T00:00:00.000Z",
+        "deletedAt": null,
+        "deploymentItems": [
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PEP",
+                "freezer": {
+                    "id": "01M8KPNPYJKSPSMRMHRBFEQA47",
+                    "model": "swing-up-freezer",
+                    "capacity": 8,
+                    "unit": "cu",
+                    "brand": "aucma",
+                    "yearModel": 2025,
+                    "barcode": "01M8KPNPYJFGVCM4VHN4M7GWT0",
+                    "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+                    "createdAt": "2022-09-10T01:48:54.719Z",
+                    "updatedAt": "2022-10-25T01:48:54.719Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PEQ",
+                "freezer": {
+                    "id": "01M8KPNPYJQ1XKZMRGEAEAHHA7",
+                    "model": "sliding-glass",
+                    "capacity": 18,
+                    "unit": "cu",
+                    "brand": "haier",
+                    "yearModel": 2019,
+                    "barcode": "01M8KPNPYJ2T05V81SJVHKS7EA",
+                    "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+                    "createdAt": "2022-09-10T10:38:08.476Z",
+                    "updatedAt": "2022-10-25T10:38:08.476Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PER",
+                "freezer": {
+                    "id": "01M8KPNPYKE7BB2A9C15HYC97B",
+                    "model": "curved-sliding-glass",
+                    "capacity": 8,
+                    "unit": "cu",
+                    "brand": "haier",
+                    "yearModel": 2024,
+                    "barcode": "01M8KPNPYK34JDP7MFEZDC7WGM",
+                    "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+                    "createdAt": "2022-10-04T14:27:22.554Z",
+                    "updatedAt": "2022-11-18T14:27:22.554Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PES",
+                "freezer": {
+                    "id": "01M8KPNPYMFS7SWJ0HSGFKP3BX",
+                    "model": "swing-up-freezer",
+                    "capacity": 18,
+                    "unit": "cu",
+                    "brand": "hiron",
+                    "yearModel": 2026,
+                    "barcode": "01M8KPNPYMG87T36M61EYJ1E0J",
+                    "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+                    "createdAt": "2022-10-30T03:12:29.290Z",
+                    "updatedAt": "2022-12-14T03:12:29.290Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PET",
+                "freezer": {
+                    "id": "01M8KPNPYN9XK6H28ZWRW92PGP",
+                    "model": "curved-sliding-glass",
+                    "capacity": 15,
+                    "unit": "cu",
+                    "brand": "haier",
+                    "yearModel": 2025,
+                    "barcode": "01M8KPNPYNR7KR4YYWQT8PBN3C",
+                    "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+                    "createdAt": "2022-12-01T22:16:45.932Z",
+                    "updatedAt": "2023-01-15T22:16:45.932Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            }
+        ]
+    },
+    {
+        "id": "01MAPFY85NEKWV9FMDMJKG9PEV",
+        "originId": "01M8KPNPYBN9ESBD3ZCZ47Y6CT",
+        "destinationId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+        "destinationAddressLine1": "34898 1st Street Suite 903",
+        "destinationAddressLine2": "Lubbock, TX 50457-8756, Saint Martin",
+        "deploymentDate": "2024-07-05T00:00:00.000Z",
+        "status": "received",
+        "deploymentType": "pullout",
+        "createdAt": "2024-07-01T00:00:00.000Z",
+        "updatedAt": "2024-07-05T00:00:00.000Z",
+        "deletedAt": null,
+        "deploymentItems": [
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PEW",
+                "freezer": {
+                    "id": "01M8KPNPYJ8TG8G5CSRKRJBSD3",
+                    "model": "swing-up-freezer",
+                    "capacity": 15,
+                    "unit": "cu",
+                    "brand": "aucma",
+                    "yearModel": 2021,
+                    "barcode": "01M8KPNPYJEERZ9391HW9BYCP2",
+                    "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+                    "createdAt": "2022-09-13T04:55:41.779Z",
+                    "updatedAt": "2022-10-28T04:55:41.779Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PEX",
+                "freezer": {
+                    "id": "01M8KPNPYJVGMDWAZGTS6T5X8X",
+                    "model": "swing-up-freezer",
+                    "capacity": 15,
+                    "unit": "cu",
+                    "brand": "haier",
+                    "yearModel": 2021,
+                    "barcode": "01M8KPNPYJZX25RA6TXK9JXHF6",
+                    "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+                    "createdAt": "2022-09-21T20:01:38.016Z",
+                    "updatedAt": "2022-11-05T20:01:38.016Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PEY",
+                "freezer": {
+                    "id": "01M8KPNPYM0FW7YRXEN0S15VNK",
+                    "model": "curved-sliding-glass",
+                    "capacity": 15,
+                    "unit": "cu",
+                    "brand": "aucma",
+                    "yearModel": 2021,
+                    "barcode": "01M8KPNPYMS7CEYPX3F99JB5VG",
+                    "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+                    "createdAt": "2022-11-11T16:11:51.530Z",
+                    "updatedAt": "2022-12-26T16:11:51.530Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            }
+        ]
+    },
+    {
+        "id": "01MAPFY85NEKWV9FMDMJKG9PEZ",
+        "originId": "01M8KPNPYE37QNNPS2J5C84RRF",
+        "destinationId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+        "destinationAddressLine1": "34898 1st Street Suite 903",
+        "destinationAddressLine2": "Lubbock, TX 50457-8756, Saint Martin",
+        "deploymentDate": "2024-07-05T00:00:00.000Z",
+        "status": "received",
+        "deploymentType": "pullout",
+        "createdAt": "2024-07-01T00:00:00.000Z",
+        "updatedAt": "2024-07-05T00:00:00.000Z",
+        "deletedAt": null,
+        "deploymentItems": [
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PF0",
+                "freezer": {
+                    "id": "01M8KPNPYKHJFA26KH4YZGMB0Q",
+                    "model": "swing-up-freezer",
+                    "capacity": 15,
+                    "unit": "cu",
+                    "brand": "haier",
+                    "yearModel": 2019,
+                    "barcode": "01M8KPNPYK4ME2WDJYC7PA17GC",
+                    "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+                    "createdAt": "2022-10-01T06:14:36.367Z",
+                    "updatedAt": "2022-11-15T06:14:36.367Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PF1",
+                "freezer": {
+                    "id": "01M8KPNPYP0MVV89B0EFH9PFX2",
+                    "model": "swing-up-freezer",
+                    "capacity": 8,
+                    "unit": "cu",
+                    "brand": "aucma",
+                    "yearModel": 2020,
+                    "barcode": "01M8KPNPYPVDTXZ3VG41WFSRP6",
+                    "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+                    "createdAt": "2022-12-22T06:19:23.518Z",
+                    "updatedAt": "2023-02-05T06:19:23.518Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PF2",
+                "freezer": {
+                    "id": "01M8KPNPYPAJ93P61RBZE7ZJAV",
+                    "model": "curved-sliding-glass",
+                    "capacity": 18,
+                    "unit": "cu",
+                    "brand": "hiron",
+                    "yearModel": 2025,
+                    "barcode": "01M8KPNPYP9QH88XW3KMTWJV5K",
+                    "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+                    "createdAt": "2022-12-23T15:44:38.255Z",
+                    "updatedAt": "2023-02-06T15:44:38.255Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            }
+        ]
+    },
+    {
+        "id": "01MAPFY85NEKWV9FMDMJKG9PF3",
+        "originId": "01M8KPNPYEG693N1JSA4RK2GY0",
+        "destinationId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+        "destinationAddressLine1": "34898 1st Street Suite 903",
+        "destinationAddressLine2": "Lubbock, TX 50457-8756, Saint Martin",
+        "deploymentDate": "2024-07-05T00:00:00.000Z",
+        "status": "received",
+        "deploymentType": "pullout",
+        "createdAt": "2024-07-01T00:00:00.000Z",
+        "updatedAt": "2024-07-05T00:00:00.000Z",
+        "deletedAt": null,
+        "deploymentItems": [
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PF4",
+                "freezer": {
+                    "id": "01M8KPNPYNNXWEA3G599HFB5G9",
+                    "model": "sliding-glass",
+                    "capacity": 18,
+                    "unit": "cu",
+                    "brand": "haier",
+                    "yearModel": 2018,
+                    "barcode": "01M8KPNPYNA0RHNQ5A990Q8KBJ",
+                    "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+                    "createdAt": "2022-11-20T22:45:22.896Z",
+                    "updatedAt": "2023-01-04T22:45:22.896Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PF5",
+                "freezer": {
+                    "id": "01M8KPNPYP4Y1QKP91W2PJCY2F",
+                    "model": "swing-up-freezer",
+                    "capacity": 8,
+                    "unit": "cu",
+                    "brand": "aucma",
+                    "yearModel": 2026,
+                    "barcode": "01M8KPNPYP79ANFH7TM9C29VG7",
+                    "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+                    "createdAt": "2022-12-20T03:01:19.374Z",
+                    "updatedAt": "2023-02-03T03:01:19.374Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85NEKWV9FMDMJKG9PF6",
+                "freezer": {
+                    "id": "01M8KPNPYPABEDD5MS3FHFNX2W",
+                    "model": "curved-sliding-glass",
+                    "capacity": 15,
+                    "unit": "cu",
+                    "brand": "haier",
+                    "yearModel": 2022,
+                    "barcode": "01M8KPNPYPQZRJM9TQHNXDJCQ0",
+                    "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+                    "createdAt": "2022-12-18T17:15:45.379Z",
+                    "updatedAt": "2023-02-01T17:15:45.379Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            }
+        ]
+    },
+    {
+        "id": "01MAPFY85NEKWV9FMDMJKG9PF7",
+        "originId": "01M8KPNPYPGGHX36VFBANGPTGC",
+        "destinationId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+        "destinationAddressLine1": "34898 1st Street Suite 903",
+        "destinationAddressLine2": "Lubbock, TX 50457-8756, Saint Martin",
+        "deploymentDate": "2024-07-05T00:00:00.000Z",
+        "status": "received",
+        "deploymentType": "pullout",
+        "createdAt": "2024-07-01T00:00:00.000Z",
+        "updatedAt": "2024-07-05T00:00:00.000Z",
+        "deletedAt": null,
+        "deploymentItems": [
+            {
+                "id": "01MAPFY85P7JSRPYK74KHAHS3D",
+                "freezer": {
+                    "id": "01M8KPNPYHVAV8SW1YT55KHKQ6",
+                    "model": "sliding-glass",
+                    "capacity": 8,
+                    "unit": "cu",
+                    "brand": "aucma",
+                    "yearModel": 2025,
+                    "barcode": "01M8KPNPYHGF1B6A4M75ARVZ1K",
+                    "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+                    "createdAt": "2022-09-05T15:27:44.347Z",
+                    "updatedAt": "2022-10-20T15:27:44.347Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85P7JSRPYK74KHAHS3E",
+                "freezer": {
+                    "id": "01M8KPNPYJBES3GX5PYFPV0PR5",
+                    "model": "sliding-glass",
+                    "capacity": 18,
+                    "unit": "cu",
+                    "brand": "haier",
+                    "yearModel": 2021,
+                    "barcode": "01M8KPNPYJFY84PFH3TV9SWC71",
+                    "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+                    "createdAt": "2022-09-16T03:58:14.077Z",
+                    "updatedAt": "2022-10-31T03:58:14.077Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85P7JSRPYK74KHAHS3F",
+                "freezer": {
+                    "id": "01M8KPNPYJZJH6RNA9G99MKVFM",
+                    "model": "curved-sliding-glass",
+                    "capacity": 18,
+                    "unit": "cu",
+                    "brand": "liebherr",
+                    "yearModel": 2020,
+                    "barcode": "01M8KPNPYJZR5RYMKE0V4GG67G",
+                    "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+                    "createdAt": "2022-09-24T00:14:45.282Z",
+                    "updatedAt": "2022-11-08T00:14:45.282Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85P7JSRPYK74KHAHS3G",
+                "freezer": {
+                    "id": "01M8KPNPYM3HHM4W9EWEYB2E22",
+                    "model": "curved-sliding-glass",
+                    "capacity": 15,
+                    "unit": "cu",
+                    "brand": "hiron",
+                    "yearModel": 2026,
+                    "barcode": "01M8KPNPYMSRZPEX2253W2BJ0B",
+                    "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+                    "createdAt": "2022-10-21T18:48:36.707Z",
+                    "updatedAt": "2022-12-05T18:48:36.707Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85P7JSRPYK74KHAHS3H",
+                "freezer": {
+                    "id": "01M8KPNPYMD4WJJMR2TJ8AXPB2",
+                    "model": "curved-sliding-glass",
+                    "capacity": 12,
+                    "unit": "cu",
+                    "brand": "hiron",
+                    "yearModel": 2020,
+                    "barcode": "01M8KPNPYM47BMJFQ6P9Z41JK8",
+                    "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+                    "createdAt": "2022-11-05T01:26:11.019Z",
+                    "updatedAt": "2022-12-20T01:26:11.019Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85P7JSRPYK74KHAHS3J",
+                "freezer": {
+                    "id": "01M8KPNPYMKV1CP5ZD22GF5404",
+                    "model": "curved-sliding-glass",
+                    "capacity": 8,
+                    "unit": "cu",
+                    "brand": "hiron",
+                    "yearModel": 2020,
+                    "barcode": "01M8KPNPYM1DC6VY5S1QF06PYE",
+                    "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+                    "createdAt": "2022-10-20T13:57:18.482Z",
+                    "updatedAt": "2022-12-04T13:57:18.482Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85P7JSRPYK74KHAHS3K",
+                "freezer": {
+                    "id": "01M8KPNPYN6KB7PJ1DAHMTVAHC",
+                    "model": "curved-sliding-glass",
+                    "capacity": 18,
+                    "unit": "cu",
+                    "brand": "hiron",
+                    "yearModel": 2023,
+                    "barcode": "01M8KPNPYNRT1SA64KRYRW28JV",
+                    "distributorId": "01M8KPNPYHWPEGA747ZR3HBF7S",
+                    "createdAt": "2022-11-24T09:29:20.821Z",
+                    "updatedAt": "2023-01-08T09:29:20.821Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            }
+        ]
+    },
+    {
+        "id": "01MAPFY85P7JSRPYK74KHAHS3M",
+        "originId": "01M8KPNPYGRREFJEZJG64C5RAF",
+        "destinationId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+        "destinationAddressLine1": "5659 E Main Suite 510",
+        "destinationAddressLine2": "Dunwoody, IA 01928, Curacao",
+        "deploymentDate": "2024-07-05T00:00:00.000Z",
+        "status": "received",
+        "deploymentType": "pullout",
+        "createdAt": "2024-07-01T00:00:00.000Z",
+        "updatedAt": "2024-07-05T00:00:00.000Z",
+        "deletedAt": null,
+        "deploymentItems": [
+            {
+                "id": "01MAPFY85P7JSRPYK74KHAHS3N",
+                "freezer": {
+                    "id": "01M8KPNPY7K2EDZMSEMWAV01F8",
+                    "model": "swing-up-freezer",
+                    "capacity": 8,
+                    "unit": "cu",
+                    "brand": "hiron",
+                    "yearModel": 2026,
+                    "barcode": "01M8KPNPY7ANA3JEX4YXC4YHBT",
+                    "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+                    "createdAt": "2022-01-13T18:49:55.037Z",
+                    "updatedAt": "2022-02-27T18:49:55.037Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85P7JSRPYK74KHAHS3P",
+                "freezer": {
+                    "id": "01M8KPNPY8QBACT30XPQECY56M",
+                    "model": "sliding-glass",
+                    "capacity": 15,
+                    "unit": "cu",
+                    "brand": "liebherr",
+                    "yearModel": 2025,
+                    "barcode": "01M8KPNPY81ZXPW6T6EM2XBT0C",
+                    "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+                    "createdAt": "2022-02-10T00:43:26.910Z",
+                    "updatedAt": "2022-03-27T00:43:26.910Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85P7JSRPYK74KHAHS3Q",
+                "freezer": {
+                    "id": "01M8KPNPY8SYAPVMAQ6A156GVA",
+                    "model": "curved-sliding-glass",
+                    "capacity": 12,
+                    "unit": "cu",
+                    "brand": "aucma",
+                    "yearModel": 2026,
+                    "barcode": "01M8KPNPY8FADJF1014XH9M9NM",
+                    "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+                    "createdAt": "2022-01-24T04:54:23.980Z",
+                    "updatedAt": "2022-03-10T04:54:23.980Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85P7JSRPYK74KHAHS3R",
+                "freezer": {
+                    "id": "01M8KPNPYA2QSAD7MNEYVCB2TA",
+                    "model": "curved-sliding-glass",
+                    "capacity": 12,
+                    "unit": "cu",
+                    "brand": "haier",
+                    "yearModel": 2018,
+                    "barcode": "01M8KPNPYAVC5GS9SS1ZKPB6C8",
+                    "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+                    "createdAt": "2022-03-20T17:28:10.080Z",
+                    "updatedAt": "2022-05-04T17:28:10.080Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85P7JSRPYK74KHAHS3S",
+                "freezer": {
+                    "id": "01M8KPNPYAG2F5AYQQEC2PQDZ5",
+                    "model": "sliding-glass",
+                    "capacity": 8,
+                    "unit": "cu",
+                    "brand": "haier",
+                    "yearModel": 2023,
+                    "barcode": "01M8KPNPYA7XN2WRW1YWA8CQNV",
+                    "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+                    "createdAt": "2022-03-17T23:15:19.564Z",
+                    "updatedAt": "2022-05-01T23:15:19.564Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            }
+        ]
+    },
+    {
+        "id": "01MAPFY85P7JSRPYK74KHAHS3T",
+        "originId": "01M8KPNPYJSB6RA0ZB6GPVAXTT",
+        "destinationId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+        "destinationAddressLine1": "5659 E Main Suite 510",
+        "destinationAddressLine2": "Dunwoody, IA 01928, Curacao",
+        "deploymentDate": "2024-07-05T00:00:00.000Z",
+        "status": "received",
+        "deploymentType": "pullout",
+        "createdAt": "2024-07-01T00:00:00.000Z",
+        "updatedAt": "2024-07-05T00:00:00.000Z",
+        "deletedAt": null,
+        "deploymentItems": [
+            {
+                "id": "01MAPFY85P7JSRPYK74KHAHS3V",
+                "freezer": {
+                    "id": "01M8KPNPY8JK3HCBDA9QCW1XK4",
+                    "model": "curved-sliding-glass",
+                    "capacity": 15,
+                    "unit": "cu",
+                    "brand": "aucma",
+                    "yearModel": 2022,
+                    "barcode": "01M8KPNPY87FWBTP5NSKMXKXTT",
+                    "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+                    "createdAt": "2022-01-26T19:17:07.999Z",
+                    "updatedAt": "2022-03-12T19:17:07.999Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85P7JSRPYK74KHAHS3W",
+                "freezer": {
+                    "id": "01M8KPNPYBHVSJFXJSSWQ5T1YK",
+                    "model": "swing-up-freezer",
+                    "capacity": 18,
+                    "unit": "cu",
+                    "brand": "hiron",
+                    "yearModel": 2018,
+                    "barcode": "01M8KPNPYBZVCCMHZTBB2VJZKT",
+                    "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+                    "createdAt": "2022-04-06T02:16:53.464Z",
+                    "updatedAt": "2022-05-21T02:16:53.464Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            }
+        ]
+    },
+    {
+        "id": "01MAPFY85P7JSRPYK74KHAHS3X",
+        "originId": "01M8KPNPYM40WEZ4C953W1BHHG",
+        "destinationId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+        "destinationAddressLine1": "5659 E Main Suite 510",
+        "destinationAddressLine2": "Dunwoody, IA 01928, Curacao",
+        "deploymentDate": "2024-07-05T00:00:00.000Z",
+        "status": "received",
+        "deploymentType": "pullout",
+        "createdAt": "2024-07-01T00:00:00.000Z",
+        "updatedAt": "2024-07-05T00:00:00.000Z",
+        "deletedAt": null,
+        "deploymentItems": [
+            {
+                "id": "01MAPFY85P7JSRPYK74KHAHS3Y",
+                "freezer": {
+                    "id": "01M8KPNPY8FMHCEN3M8JVTTJDR",
+                    "model": "swing-up-freezer",
+                    "capacity": 12,
+                    "unit": "cu",
+                    "brand": "haier",
+                    "yearModel": 2018,
+                    "barcode": "01M8KPNPY8BNA5MTC1VXF1TRMM",
+                    "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+                    "createdAt": "2022-02-09T10:53:41.175Z",
+                    "updatedAt": "2022-03-26T10:53:41.175Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85P7JSRPYK74KHAHS3Z",
+                "freezer": {
+                    "id": "01M8KPNPYA7WNNC2023HRFDSXY",
+                    "model": "curved-sliding-glass",
+                    "capacity": 18,
+                    "unit": "cu",
+                    "brand": "aucma",
+                    "yearModel": 2025,
+                    "barcode": "01M8KPNPYA4940SAAWCVKT4C87",
+                    "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+                    "createdAt": "2022-03-07T20:57:05.820Z",
+                    "updatedAt": "2022-04-21T20:57:05.820Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85P7JSRPYK74KHAHS40",
+                "freezer": {
+                    "id": "01M8KPNPYAC1HQJ260XDVE9ZD1",
+                    "model": "swing-up-freezer",
+                    "capacity": 15,
+                    "unit": "cu",
+                    "brand": "liebherr",
+                    "yearModel": 2025,
+                    "barcode": "01M8KPNPYAWAJMH03STGGP8FY1",
+                    "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+                    "createdAt": "2022-03-20T00:22:47.105Z",
+                    "updatedAt": "2022-05-04T00:22:47.105Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85P7JSRPYK74KHAHS41",
+                "freezer": {
+                    "id": "01M8KPNPYAGG34Y8WZT2WQ3FW0",
+                    "model": "sliding-glass",
+                    "capacity": 12,
+                    "unit": "cu",
+                    "brand": "haier",
+                    "yearModel": 2019,
+                    "barcode": "01M8KPNPYA1DXPCAK2SXRQM2J2",
+                    "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+                    "createdAt": "2022-03-08T13:08:03.921Z",
+                    "updatedAt": "2022-04-22T13:08:03.921Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85P7JSRPYK74KHAHS42",
+                "freezer": {
+                    "id": "01M8KPNPYAW2HPX9Q4D0PG0D8V",
+                    "model": "swing-up-freezer",
+                    "capacity": 8,
+                    "unit": "cu",
+                    "brand": "aucma",
+                    "yearModel": 2022,
+                    "barcode": "01M8KPNPYAZT9WH8C9NN67FEBE",
+                    "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+                    "createdAt": "2022-03-23T00:01:20.913Z",
+                    "updatedAt": "2022-05-07T00:01:20.913Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            },
+            {
+                "id": "01MAPFY85P7JSRPYK74KHAHS43",
+                "freezer": {
+                    "id": "01M8KPNPYCK6H9YKVN6F99N96Y",
+                    "model": "sliding-glass",
+                    "capacity": 15,
+                    "unit": "cu",
+                    "brand": "aucma",
+                    "yearModel": 2025,
+                    "barcode": "01M8KPNPYC64KZ0MAXC36M5ZEE",
+                    "distributorId": "01M8KPNPY6CXS7J4JCYVHDCRH5",
+                    "createdAt": "2022-04-20T08:50:23.509Z",
+                    "updatedAt": "2022-06-04T08:50:23.509Z",
+                    "deletedAt": null
+                },
+                "received": true,
+                "receivedAt": "2024-07-06T00:00:00.000Z"
+            }
+        ]
     }
 ]
