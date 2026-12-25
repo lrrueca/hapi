@@ -6,9 +6,6 @@ document.addEventListener('alpine:init', () => {
     nextCursor: null,
     hasMore: false,
 
-    loading: false,
-    error: false,
-
     query: '',
     brands,
     badges,
@@ -17,10 +14,11 @@ document.addEventListener('alpine:init', () => {
     activeBrand: null,
 
     async searchProducts(loadMore = false) {
-      if (this.loading) return;
+      const status = Alpine.store('status');
 
-      this.loading = true;
-      this.error = false;
+      if (status.isLoading()) return;
+
+      status.loading('Loading products. Please wait...');
 
       try {
         const params = {
@@ -52,12 +50,12 @@ document.addEventListener('alpine:init', () => {
         } else {
           this.products = products;
         }
+
+        status.reset();
       } catch (err) {
-        this.error = true;
+        status.error('An unexpected error has occurred.');
         console.log(err);
       }
-
-      this.loading = false;
     },
 
     selectOption(param, index, selected) {

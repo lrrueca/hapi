@@ -1,74 +1,114 @@
 document.addEventListener('alpine:init', () => {
-    const formatter = new Intl.NumberFormat('en-PH', {
-        style: 'currency',
-        currency: 'PHP',
-    });
+  const formatter = new Intl.NumberFormat('en-PH', {
+    style: 'currency',
+    currency: 'PHP',
+  });
 
-    Alpine.store('cart', {
-        items: Alpine.$persist([]),
+  Alpine.store('cart', {
+    items: Alpine.$persist([]),
 
-        loading: false,
+    addItem(productId, quantity) {
+      const i = this.items.findIndex((item) => item.id === productId);
 
-        addItem(productId, quantity) {
-            const i = this.items.findIndex((item) => item.id === productId);
+      if (i > -1) {
+        this.items[i].quantity += quantity;
+      } else {
+        this.items.push({ id: productId, quantity });
+      }
+    },
 
-            if (i > -1) {
-                this.items[i].quantity += quantity;
-            } else {
-                this.items.push({ id: productId, quantity });
-            }
-        },
+    removeItem(itemId) {
+      this.items = this.items.filter((item) => item.id !== itemId);
+    },
 
-        removeItem(itemId) {
-            this.items = this.items.filter((item) => item.id !== itemId);
-        },
+    clear() {
+      this.items = [];
+    },
 
-        clear() {
-            this.items = [];
-        },
+    setQuantity(productId, quantity) {
+      const i = this.items.findIndex((item) => item.id === productId);
 
-        countItems() {
-            return this.items.length;
-        },
+      if (i > -1) {
+        this.items[i].quantity = quantity;
+      }
+    },
 
-        async fetchItems() {
-            this.loading = true;
+    countItems() {
+      return this.items.length;
+    },
 
-            setTimeout(async () => {
-                try {
-                    const resp = await axios.post(
-                        '/dealer/api/fetch-cart-items',
-                        {
-                            items: this.items,
-                        },
-                    );
+    async fetchItems() {
+      const status = Alpine.store('status');
 
-                    const { data } = resp.data;
+      if (status.isLoading()) return;
 
-                    this.items = data.items;
-                } catch (err) {
-                    alert('Oops! Something went wrong.');
-                    console.error(err);
-                }
+      status.loading('Loading cart items. Please wait...');
 
-                this.loading = false;
-            }, 2000);
-        },
+      try {
+        const resp = await axios.post('/dealer/api/fetch-cart-items', {
+          items: this.items,
+        });
 
-        getItemTotal(itemId) {
-            const item = this.items.find((item) => item.id === itemId);
-            const total = item ? item.quantity * item.price : 0;
+        const { items } = resp.data.data;
+        this.items = items;
 
-            return formatter.format(total);
-        },
+        status.reset();
+      } catch (err) {
+        status.error('An unexpected error has occurred.');
+        console.error(err);
+      }
+    },
 
-        getCartTotal() {
-            const total = this.items.reduce(
-                (acc, item) => acc + item.quantity * item.price,
-                0,
-            );
+    getItemTotal(itemId) {
+      const item = this.items.find((item) => item.id === itemId);
+      const total = item ? item.quantity * item.price : 0;
 
-            return formatter.format(total);
-        },
-    });
+      return formatter.format(total);
+    },
+
+    getCartTotal() {
+      const total = this.items.reduce(
+        (acc, item) => acc + item.quantity * item.price,
+        0,
+      );
+
+      return formatter.format(total);
+    },
+
+    formatPrice(itemId) {
+      const item = this.items.find((item) => item.id === itemId);
+      const price = item ? item.quantity * item.price : 0;
+
+      return formatter.format(price);
+    },
+
+    async submit() {
+      if (!this.items.length) return;
+
+      const status = Alpine.store('status');
+
+      status.loading('Submitting order. Please wait...');
+
+      try {
+        await axios.post('/dealer/api/submit-order', {
+          items: _.map(this.items, (x) =>
+            _.pick(x, 'id', 'quantity', 'price', 'variationId'),
+          ),
+        });
+
+        this.items = [];
+
+        status.success(
+          'Order submitted. Redirecting to homepage in a moment...',
+        );
+
+        setTimeout(() => {
+          window.location.href = '/dealer';
+        }, 5000);
+      } catch (err) {
+        status.success('An unexpected error has occurred.');
+        console.error(err);
+      }
+    },
+  });
 });
