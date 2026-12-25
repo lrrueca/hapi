@@ -10,25 +10,18 @@ const UserItem: FC<{
   item: User;
 }> = ({ accountId, accountType, item }) => {
   return (
-    <li class="rounded border border-gray-400 p-4">
-      <div class="flex flex-col gap-4
-        *:font-semibold *:leading-8 *:text-balance
-        md:flex-row md:[&_.label]:text-sm
-        [&_.label]:w-full [&_.label]:border-t [&_.label]:text-xs
-        [&_.label]:border-gray-200 [&_.label]:text-gray-300 [&_.value]:text-gray-400
-        ">
+    <li class="user-item rounded border border-gray-400 p-4">
+      <div class="flex flex-col gap-4 *:leading-8 *:font-semibold *:text-balance md:flex-row [&_.label]:w-full [&_.label]:border-t [&_.label]:border-gray-200 [&_.label]:text-xs [&_.label]:text-gray-400/60 md:[&_.label]:text-sm [&_.value]:text-gray-400">
         <div class="basis-1/2">
-          <div class="label label-id border-none text-gray-500">{`Id: ${item.id}`}</div>
-          <div class="text-gray-500 font-semibold text-xl leading-8">
+          <div class="label label-id border-none">{`Id: ${item.id}`}</div>
+          <div class="text-xl leading-8 font-semibold text-gray-500">
             {`${item.firstName} ${item.middleName || ''} ${item.lastName}`.trim() ||
               '-'}
           </div>
           <div class="label">Role:</div>
           <div class="value">{_.startCase(item.role)}</div>
           <div class="label">Status:</div>
-          <div class="value">
-            {item.isActive === true ? 'Active' : 'Idle'}
-          </div>
+          <div class="value">{item.isActive === true ? 'Active' : 'Idle'}</div>
         </div>
         <div class="basis-1/2">
           <div class="label md:border-none">Phone:</div>
@@ -48,7 +41,7 @@ const UserItem: FC<{
           Edit
         </label>
         <button
-          class="btn btn-outline min-h-11 border-error text-error"
+          class="btn btn-outline border-error text-error min-h-11"
           hx-delete={`/distributor/accounts/${accountId}/users/${item.id}`}
           hx-target="#user-list"
           hx-swap="outerHTML"
@@ -66,11 +59,11 @@ const UserItem: FC<{
   );
 };
 
-export const UserList: FC<{ accountId: string; accountType: string; items: User[] }> = ({
-  accountId,
-  accountType,
-  items,
-}) => {
+export const UserList: FC<{
+  accountId: string;
+  accountType: string;
+  items: User[];
+}> = ({ accountId, accountType, items }) => {
   return (
     <ul id="user-list" class="grid grid-cols-1 gap-4">
       <li class="flex flex-row items-center">
