@@ -47,10 +47,10 @@ export const AccountDetails: FC<{ item: Account }> = ({ item }) => {
             <div class="label">Address:</div>
             <div class="value">{item.addressLine1 || '-'}</div>
             <div class="value">{item.addressLine2 || '-'}</div>
-            <div class="label">ISR Code:</div>
-            <div class="value break-all">{item.isrCode || '-'}</div>
             <div class="label">SAP Code:</div>
             <div class="value break-all">{item.sapCode || '-'}</div>
+            <div class="label">ISR Code:</div>
+            <div class="value break-all">{item.isrCode || '-'}</div>
             <div class="label">Date Start:</div>
             <div class="value">{formatDate(item.createdAt)}</div>
             <div class="label">Updated At:</div>
@@ -75,12 +75,7 @@ export const AccountDetails: FC<{ item: Account }> = ({ item }) => {
           >
             <Icon icon="ph:note-pencil" />
           </label>
-          {/* Deleting from the manage page: send `variant=details` so
-                        the handler redirects back to the list rather than
-                        swapping into a `#account-list` that this page does not
-                        render. The swap target is set to the delete button
-                        itself, which is harmless — the redirect replaces the
-                        document. */}
+
           <button
             type="button"
             hx-delete={`/distributor/accounts/${item.id}`}
