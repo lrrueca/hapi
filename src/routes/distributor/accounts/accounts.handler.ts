@@ -1,4 +1,14 @@
-import { and, asc, count, desc, eq, inArray, isNull, ne, sql } from 'drizzle-orm';
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  inArray,
+  isNull,
+  ne,
+  sql,
+} from 'drizzle-orm';
 
 import { userRole } from '@lib/config/user.config';
 import db from '@lib/db';
@@ -131,10 +141,7 @@ const getFreezersHeldBy = async (
       deletedAt: freezer.deletedAt,
     })
     .from(freezer)
-    .innerJoin(
-      freezerVariation,
-      eq(freezer.variationId, freezerVariation.id),
-    )
+    .innerJoin(freezerVariation, eq(freezer.variationId, freezerVariation.id))
     .where(and(inArray(freezer.id, heldIds), isNull(freezer.deletedAt)))
     .orderBy(asc(freezer.barcode));
 
@@ -795,8 +802,23 @@ export const getAccountData = async (
  * may only hold `dealer-*` roles, and so on. Usernames are globally unique
  * among live users because login resolves a username across all accounts.
  * `username` is immutable after creation; `password` is optional on edit
- * (blank = keep current hash).
+ * (blank = keep current hash) and is no longer collected on create — new
+ * users get `DEFAULT_USER_PASSWORD` (bcrypt-hashed) until they change it
+ * after first login.
  */
+
+/**
+ * Password assigned to newly created users, from the
+ * `DEFAULT_USER_PASSWORD` environment variable (gitignored `.env`). The
+ * create form collects no password; the backend bcrypt-hashes it (cost 10)
+ * and the user is expected to change it after first login. No fallback
+ * value in code — a missing variable fails fast at startup, like `DB_URL`.
+ */
+const DEFAULT_USER_PASSWORD = process.env.DEFAULT_USER_PASSWORD;
+
+if (!DEFAULT_USER_PASSWORD) {
+  throw new Error('DEFAULT_USER_PASSWORD is not set.');
+}
 
 const USER_MAX_LENGTHS = {
   firstName: 255,
@@ -821,9 +843,7 @@ const USER_LABELS: Record<string, string> = {
   role: 'Role',
 };
 
-const ROLE_VALUES = new Set(
-  userRole.flatMap((entry) => Object.keys(entry)),
-);
+const ROLE_VALUES = new Set(userRole.flatMap((entry) => Object.keys(entry)));
 
 const tierOf = (accountType: string): string =>
   accountType === 'direct-store' ? 'direct-store' : accountType;
@@ -896,7 +916,10 @@ export type NewAccountUser = {
 const validateUserPayload = (
   raw: NewAccountUser,
   accountType: string,
-  { requirePassword, currentRole }: { requirePassword: boolean; currentRole?: string },
+  {
+    requirePassword,
+    currentRole,
+  }: { requirePassword: boolean; currentRole?: string },
 ) => {
   const fields: Record<string, string> = {};
   const clean = { ...raw };
@@ -913,8 +936,23 @@ const validateUserPayload = (
   clean.middleName = raw.middleName?.trim() || null;
 
   const required = requirePassword
-    ? (['firstName', 'lastName', 'addressLine1', 'addressLine2', 'phone', 'username', 'password'] as const)
-    : (['firstName', 'lastName', 'addressLine1', 'addressLine2', 'phone', 'username'] as const);
+    ? ([
+        'firstName',
+        'lastName',
+        'addressLine1',
+        'addressLine2',
+        'phone',
+        'username',
+        'password',
+      ] as const)
+    : ([
+        'firstName',
+        'lastName',
+        'addressLine1',
+        'addressLine2',
+        'phone',
+        'username',
+      ] as const);
   for (const key of required) {
     if (!clean[key]) fields[key] = `${USER_LABELS[key]} is required.`;
   }
@@ -923,9 +961,12 @@ const validateUserPayload = (
       fields[key] = `${USER_LABELS[key]} must be at least 5 characters.`;
     }
   }
-  for (const [key, max] of Object.entries(USER_MAX_LENGTHS) as Array<[keyof NewAccountUser, number]>) {
+  for (const [key, max] of Object.entries(USER_MAX_LENGTHS) as Array<
+    [keyof NewAccountUser, number]
+  >) {
     if (clean[key] && clean[key].length > max) {
-      fields[key as string] = `${USER_LABELS[key]} must be at most ${max} characters.`;
+      fields[key as string] =
+        `${USER_LABELS[key]} must be at most ${max} characters.`;
     }
   }
   if (clean.username && clean.username.length < 3) {
@@ -953,7 +994,21 @@ export const createAccountUser = async (
   data: NewAccountUser,
 ): Promise<User> => {
   const target = await assertScopedAccount(distributorAccountId, accountId);
-  const clean = validateUserPayload(data, target.type, { requirePassword: true });
+  // No password is collected on create: fall back to the backend default.
+  // An explicitly supplied password (e.g. a direct API call) still has to
+  // meet the minimum length; the default is exempt because it is set
+  // server-side, not typed by an admin.
+  const explicitPassword = data.password?.trim();
+  const clean = validateUserPayload(
+    { ...data, password: explicitPassword || DEFAULT_USER_PASSWORD },
+    target.type,
+    { requirePassword: false },
+  );
+  if (explicitPassword && explicitPassword.length < 8) {
+    throw new ValidationError({
+      password: 'Password must be at least 8 characters.',
+    });
+  }
   await assertUsernameAvailable(clean.username);
 
   const bcrypt = await import('bcrypt');
@@ -991,7 +1046,10 @@ export const updateAccountUser = async (
   distributorAccountId: string,
   accountId: string,
   userId: string,
-  data: Omit<NewAccountUser, 'password'> & { password?: string; isActive?: boolean },
+  data: Omit<NewAccountUser, 'password'> & {
+    password?: string;
+    isActive?: boolean;
+  },
 ): Promise<User> => {
   const target = await assertScopedAccount(distributorAccountId, accountId);
   const existing = await db
