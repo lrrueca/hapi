@@ -4,7 +4,7 @@ import _ from 'lodash';
 import { Field } from './AccountAddForm';
 
 /**
- * Edit drawer for a single account.
+ * Edit drawer for a single account, rendered on the manage page.
  *
  * Wired to `PUT /distributor/accounts/:id` via HTMX (`hx-put`): the form
  * submits the account id (hidden `id` field) and the active flag (hidden
@@ -12,33 +12,21 @@ import { Field } from './AccountAddForm';
  * distributor are displayed but not editable — they are immutable through the
  * handler.
  *
- * Post-submit behaviour depends on `variant`:
- * - List (default): the response swaps the refreshed account list into
- *   `#account-list`. The current filter / sort / page state is carried through
- *   the request query string so the list keeps the applied view.
- * - `details` (manage page): the response is the refreshed account-details
- *   panel, swapped into `#account-details-<accountId>` so the update is visible
- *   immediately; the drawer is then closed. `variant` is submitted as a form
- *   field telling the handler which fragment to return.
+ * On success the response is the refreshed account-details panel, swapped
+ * into `#account-details-<accountId>` via `outerHTML` so the update is
+ * visible immediately; the drawer is then closed.
  *
  * Validation mirrors the add form: the handler throws a `ValidationError`
  * rendered as `{ error, fields }`, and the shared `ON_BEFORE_SWAP` script
- * paints each message under its own input (see `AccountAddForm`). The one
- * difference is post-submit behaviour — the edit form must NOT reset, since it
- * is prefilled with the account's current values; a reset would blank them.
+ * paints each message under its own input (see `AccountAddForm`). The edit
+ * form must NOT reset, since it is prefilled with the account's current
+ * values; a reset would blank them.
  */
-export const AccountEditItem: FC<{
-  item: Account;
-  query?: string;
-  variant?: 'list' | 'details';
-}> = ({ item, query = '', variant = 'list' }) => {
+export const AccountEditItem: FC<{ item: Account }> = ({ item }) => {
   const drawerId = `account-edit-form-${item.id}`;
-  const isDetails = variant === 'details';
 
-  // This drawer renders once per list row, so every field id must be
-  // namespaced by the account id. Without it the page carries one set of
-  // `account-name` / `phone` / … ids per row, and each `<label for>` focuses
-  // the FIRST match — clicking row 7's labels would edit row 1's inputs.
+  // Field ids are namespaced by the account id so they stay unique when the
+  // details panel is swapped back in place after an edit.
   //
   // The form field `name` attributes stay un-namespaced: they are what the
   // browser submits and what the handler's `field()` reads.
@@ -47,13 +35,16 @@ export const AccountEditItem: FC<{
   // Close the drawer and clear any error state on success. Unlike the add
   // form, this does NOT call form.reset() — the inputs are prefilled with the
   // account's current values, and wiping them would leave the drawer blank on
-  // reopen. The drawer is closed via its checkbox toggle. The drawer id is
-  // passed to the shared handler because this drawer renders once per row.
+  // reopen. The drawer is closed via its checkbox toggle.
   const onAfterRequest = `accountForm.onAfterSubmitEdit(event, ${JSON.stringify(drawerId)})`;
 
   const formProps: Record<string, string | undefined> = {
     method: 'put',
-    'hx-put': `/distributor/accounts/${item.id}${query}`,
+    'hx-put': `/distributor/accounts/${item.id}`,
+    // htmx falls back to the source element itself as the swap target when
+    // `hx-target` is unset, so the target must be set explicitly.
+    'hx-target': `#account-details-${item.id}`,
+    'hx-swap': 'outerHTML',
     'hx-on::before:swap': 'accountForm.onBeforeSwap(event)',
     'hx-on::after:request': onAfterRequest,
     // Single colon: binds to the native DOM `input` event (double-colon would
@@ -61,21 +52,6 @@ export const AccountEditItem: FC<{
     // bubbles, so a listener on the form catches edits to every child input.
     'hx-on:input': 'accountForm.onFieldInput(event)',
   };
-  if (isDetails) {
-    // Detail-page variant. htmx falls back to the source element itself as the
-    // swap target when `hx-target` is unset, so the target must be set
-    // explicitly.
-    formProps['hx-target'] = `#account-details-${item.id}`;
-    formProps['hx-swap'] = 'outerHTML';
-  } else {
-    // List variant: morph the refreshed list into #account-list rather than
-    // replacing it. The edit drawer lives inside the list, so an outerHTML
-    // swap would destroy the open drawer mid-close-transition and snap it
-    // shut. Morphing merges the new rows into the existing DOM, preserving
-    // the drawer element so its daisyUI slide-out transition can finish.
-    formProps['hx-target'] = '#account-list';
-    formProps['hx-swap'] = 'outerMorph';
-  }
 
   return (
     <div class="drawer drawer-end">
@@ -92,9 +68,6 @@ export const AccountEditItem: FC<{
           </label>
           <form {...formProps}>
             <input type="hidden" name="id" value={item.id} />
-            {isDetails && (
-              <input type="hidden" name="variant" value="details" />
-            )}
             <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
               <legend class="fieldset-legend text-gray-500">
                 Edit Account Details
