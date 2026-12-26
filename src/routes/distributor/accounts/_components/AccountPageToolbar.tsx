@@ -4,7 +4,7 @@ export const AccountPageToolbar: FC = () => {
   return (
     <div class="flex flex-row items-center justify-end gap-2">
       <a
-        class="btn btn-md btn-outline rounded-full border-gray-500 text-gray-500"
+        class="btn btn-outline rounded-full border-gray-500 text-gray-500"
         href="/distributor/accounts"
       >
         Back
