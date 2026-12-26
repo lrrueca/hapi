@@ -10,7 +10,7 @@ const UserItem: FC<{
   item: User;
 }> = ({ accountId, accountType, item }) => {
   return (
-    <li class="user-item rounded border border-gray-400 p-4">
+    <li class="rounded border border-gray-400 p-4">
       <div class="flex flex-col gap-4 *:leading-8 *:font-semibold *:text-balance md:flex-row [&_.label]:w-full [&_.label]:border-t [&_.label]:border-gray-200 [&_.label]:text-xs [&_.label]:text-gray-400/60 md:[&_.label]:text-sm [&_.value]:text-gray-400">
         <div class="basis-1/2">
           <div class="label label-id border-none">{`Id: ${item.id}`}</div>
