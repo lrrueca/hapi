@@ -2,58 +2,62 @@
    covering Accounts, Users, Freezers, Deployments, and Cabcon listings etc. */
 
 :where(
-    .account-list,
-    .user-list,
-    .freezer-list,
-    .deployment-list,
-    .cabcon-list,
-    .order-list,
-    .pullout-list,
-    .subject-for-pullout-list
+  .account-list,
+  .user-list,
+  .freezer-list,
+  .deployment-list,
+  .cabcon-list,
+  .order-list,
+  .pullout-list,
+  .subject-for-pullout-list
 ) {
-    @apply grid grid-cols-1 gap-4;
+  @apply grid grid-cols-1 gap-4;
 }
 
 :where(
-    .account-item,
-    .user-item,
-    .freezer-item,
-    .deployment-item,
-    .cabcon-item,
-    .order-item,
-    .pullout-item,
-    .subject-for-pullout-item
+  .account-item,
+  .user-item,
+  .freezer-item,
+  .deployment-item,
+  .cabcon-item,
+  .order-item,
+  .pullout-item,
+  .subject-for-pullout-item
 ) {
-    @apply **:leading-8 **:font-semibold **:text-balance **:text-gray-400;
-    @apply bg-base-100 rounded p-4 pb-0;
+  @apply **:leading-8 **:font-medium **:text-balance **:text-gray-500;
+  @apply bg-base-100 rounded p-4 pb-0;
 
-    :where(.wrapper) {
-        @apply *:basis-1/2;
-        @apply flex flex-col md:flex-row md:gap-4;
-        @apply border-gray-400;
+  :where(.wrapper) {
+    @apply *:basis-1/2;
+    @apply flex flex-col md:flex-row md:gap-4;
+    @apply border-gray-400;
+  }
+
+  :where(.label) {
+    @apply w-full border-t text-xs font-normal;
+    @apply border-gray-200;
+    @apply md:text-sm;
+
+    &:where(:first-of-type) {
+      @apply md:border-none;
     }
+  }
 
-    :where(.label) {
-        @apply w-full border-t text-xs;
-        @apply border-gray-200;
-        @apply md:text-sm;
+  :where(.label-id) {
+    @apply border-none text-xs md:text-sm;
+  }
 
-        &:where(:first-of-type) {
-            @apply md:border-none;
-        }
-    }
+  :where(.value) {
+    @apply break-all;
+  }
 
-    :where(.label-id) {
-        @apply border-none text-xs md:text-sm;
-    }
+  :where(.value-highlight) {
+    @apply text-xl font-semibold lg:text-2xl;
+    @apply text-base-content;
+  }
 
-    :where(.value-highlight) {
-        @apply text-xl lg:text-2xl;
-        @apply text-gray-500;
-    }
-
-    :where(.actions) {
-        @apply h-16 content-center *:inline-8;
-        @apply border-t border-gray-200;
-    }
+  :where(.actions) {
+    @apply h-16 content-center *:inline-8;
+    @apply border-t border-gray-200;
+  }
 }
