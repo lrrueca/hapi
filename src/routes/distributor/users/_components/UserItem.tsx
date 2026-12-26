@@ -1,9 +1,8 @@
-import { Icon } from "@components/Icon";
-import type { FC } from "hono/jsx";
-import _ from "lodash";
-import type { UserWithAccount } from "../users.handler";
-import { UserEditItem } from "./UserEditItem";
-
+import { Icon } from '@components/Icon';
+import type { FC } from 'hono/jsx';
+import _ from 'lodash';
+import type { UserWithAccount } from '../users.handler';
+import { UserEditItem } from './UserEditItem';
 
 export const UserItem: FC<{ item: UserWithAccount }> = ({ item }) => {
   const { user, account } = item;
@@ -13,16 +12,16 @@ export const UserItem: FC<{ item: UserWithAccount }> = ({ item }) => {
       <li class="user-item">
         <div class="wrapper">
           <div>
-            <div class="label label-id">{ `Id: ${user.id}`}</div>
+            <div class="label label-id">{`Id: ${user.id}`}</div>
             <div class="value-highlight">
-              {`${user.firstName} ${user.middleName} ${user.lastName}`}
+              {`${user.firstName} ${user.middleName || ''} ${user.lastName}`.trim()}
             </div>
             <div class="label">Role:</div>
             <div>{_.startCase(user.role)}</div>
             <div class="label">Status:</div>
-            <div>{user.isActive === true ? "Active" : "Idle"}</div>
+            <div>{user.isActive === true ? 'Active' : 'Idle'}</div>
             <div class="label">Account:</div>
-            <div>{ account?.name}</div>
+            <div>{account?.name}</div>
           </div>
           <div>
             <div class="label">Phone:</div>
@@ -40,7 +39,7 @@ export const UserItem: FC<{ item: UserWithAccount }> = ({ item }) => {
           </span>
           <span>
             <button class="tooltip" data-tip="Delete">
-              <Icon icon="ph:eraser"/>
+              <Icon icon="ph:eraser" />
             </button>
           </span>
         </div>
