@@ -34,7 +34,7 @@
   }
 
   :where(.label) {
-    @apply w-full border-t text-xs font-normal;
+    @apply w-full border-t text-xs font-light;
     @apply border-gray-200;
     @apply md:text-sm;
 
