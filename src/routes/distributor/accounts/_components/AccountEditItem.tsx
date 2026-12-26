@@ -177,7 +177,7 @@ export const AccountEditItem: FC<{ item: Account }> = ({ item }) => {
                 <span class="label-text text-sm text-gray-500">Is Active</span>
               </label>
 
-              <button type="submit" class="btn btn-neutral mt-4">
+              <button type="submit" class="btn btn-neutral mt-2 w-full!">
                 Submit
               </button>
             </fieldset>
