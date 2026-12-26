@@ -65,10 +65,8 @@ export const Field: FC<FieldProps> = ({
   autocomplete,
   children,
 }) => (
-  <div class="form-control w-full">
-    <label for={id} class="label">
-      <span class="label-text">{label}</span>
-    </label>
+  <div class="w-full">
+    <label for={id}>{label}</label>
     {type === 'select' ? (
       <select
         id={id}
