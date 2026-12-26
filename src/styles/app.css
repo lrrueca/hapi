@@ -14,6 +14,28 @@
   @apply text-gray-500;
 }
 
+/* daisyUI's `.label` dims its text to 60% of `currentColor` via color-mix,
+   nested in the `utilities` layer — a layered rule in `mgt.css` (the `mgt`
+   layer sits below `utilities`) can never outrank it. Pin management-list
+   labels to gray-500 unlayered, the same way `.btn-neutral` is re-declared
+   above, so Id / Address / Phone labels stay readable (4.84:1) instead of
+   washing out to ~1.7:1 — one shade below the gray-600 body values, so the
+   hierarchy name > value > label survives. */
+:where(
+  .account-item,
+  .user-item,
+  .freezer-item,
+  .deployment-item,
+  .cabcon-item,
+  .order-item,
+  .pullout-item,
+  .subject-for-pullout-item
+) {
+  .label {
+    color: color-mix(in oklab, var(--color-gray-500) 97%, white);
+  }
+}
+
 .input {
   @apply ring-0 outline-0 focus:ring-0 focus:outline-0;
 }
