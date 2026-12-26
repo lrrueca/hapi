@@ -220,6 +220,20 @@
   }
 
   /**
+   * Reset Password button (inside the edit drawer): close the drawer on
+   * success only. Fires before the `outerMorph` swap, which preserves
+   * the drawer element so its slide-out transition can complete; a
+   * failed reset leaves the drawer open. No form reset — the response
+   * re-renders `#user-list`, discarding unsaved edits either way.
+   */
+  function onAfterResetPassword(event, drawerId) {
+    if (event?.detail?.ctx?.response?.status >= 400) return;
+
+    var toggle = document.getElementById(drawerId);
+    if (toggle) toggle.checked = false;
+  }
+
+  /**
    * Clear a single field's error as soon as the user edits it, so a red message
    * never sits under an input that is already being corrected. Bound once via
    * event delegation on the form.
@@ -245,6 +259,7 @@
     onBeforeSwap: onBeforeSwap,
     onAfterSubmitAdd: onAfterSubmitAdd,
     onAfterSubmitEdit: onAfterSubmitEdit,
+    onAfterResetPassword: onAfterResetPassword,
     onFieldInput: onFieldInput,
   };
 })();
