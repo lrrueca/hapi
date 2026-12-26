@@ -23,6 +23,7 @@ import {
   getAccountUsers,
   getAllAccounts,
   getAccountData,
+  resetAccountUserPassword,
   updateAccount,
   updateAccountUser,
 } from './accounts.handler';
@@ -334,7 +335,6 @@ accountsRouter.put('/:id/users/:userId', async (c) => {
       addressLine2: field('addressLine2'),
       phone: field('phone'),
       username: field('username'),
-      password: field('password'),
       role: field('role'),
       isActive: field('isActive') === 'true',
     });
@@ -342,6 +342,28 @@ accountsRouter.put('/:id/users/:userId', async (c) => {
     const response = handleError(c, err);
     if (response) return response;
     throw err;
+  }
+  return renderUserList(c, accountId);
+});
+
+accountsRouter.post('/:id/users/:userId/reset-password', async (c) => {
+  const distributorAccountId = c.get('accountId');
+  const accountId = c.req.param('id');
+  const userId = c.req.param('userId');
+  let reset: boolean;
+  try {
+    reset = await resetAccountUserPassword(
+      distributorAccountId,
+      accountId,
+      userId,
+    );
+  } catch (err) {
+    const response = handleError(c, err);
+    if (response) return response;
+    throw err;
+  }
+  if (!reset) {
+    return c.json({ error: `User not found: ${userId}` }, 404);
   }
   return renderUserList(c, accountId);
 });
