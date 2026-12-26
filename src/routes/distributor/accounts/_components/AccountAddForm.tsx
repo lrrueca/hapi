@@ -241,7 +241,7 @@ export const AccountAddForm: FC = () => {
                 autocomplete="off"
               />
 
-              <button type="submit" class="btn btn-neutral mt-4">
+              <button type="submit" class="btn btn-neutral mt-2 w-full!">
                 Submit
               </button>
             </fieldset>
