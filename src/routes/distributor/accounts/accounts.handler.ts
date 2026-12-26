@@ -798,11 +798,13 @@ export const getAccountData = async (
   const accountRow = accountRows[0] as unknown as Account;
 
   // Fetch users linked to this account via the access join table.
+  // Newest first, so a just-added user lands at the top of the tab.
   const userRows = await db
     .select({ user })
     .from(access)
     .innerJoin(user, eq(access.userId, user.id))
-    .where(and(eq(access.accountId, id), isNull(user.deletedAt)));
+    .where(and(eq(access.accountId, id), isNull(user.deletedAt)))
+    .orderBy(desc(user.createdAt), desc(user.id));
 
   // SAFETY: each row is the full `user` entity projected by the select above,
   // so it structurally satisfies the global `User` alias.
@@ -911,13 +913,18 @@ const assertUsernameAvailable = async (username: string) => {
   }
 };
 
-/** Live users linked to one account via the `access` join table. */
+/** Live users linked to one account via the `access` join table.
+ *
+ * Newest first (`created_at` DESC, ULID `id` as tie-breaker) so a
+ * just-added user is the first row rendered in the Users tab.
+ */
 export const getAccountUsers = async (accountId: string): Promise<User[]> => {
   const rows = await db
     .select({ user })
     .from(access)
     .innerJoin(user, eq(access.userId, user.id))
-    .where(and(eq(access.accountId, accountId), isNull(user.deletedAt)));
+    .where(and(eq(access.accountId, accountId), isNull(user.deletedAt)))
+    .orderBy(desc(user.createdAt), desc(user.id));
   return rows.map((r) => r.user as unknown as User);
 };
 
