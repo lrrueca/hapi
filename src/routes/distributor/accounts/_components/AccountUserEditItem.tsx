@@ -204,10 +204,20 @@ export const AccountUserEditItem: FC<{
                 />
               </div>
 
-              <button {...resetButtonProps}>Reset Password</button>
-              <button type="submit" class="btn btn-neutral mt-2">
-                Submit
-              </button>
+              <div class="mt-2 flex flex-row items-center gap-4">
+                <button
+                  {...resetButtonProps}
+                  class="btn btn-outline h-[2.5lh] basis-1/2"
+                >
+                  Reset Password
+                </button>
+                <button
+                  type="submit"
+                  class="btn btn-neutral h-[2.5lh] basis-1/2"
+                >
+                  Submit
+                </button>
+              </div>
             </fieldset>
           </form>
         </div>
