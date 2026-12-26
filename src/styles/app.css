@@ -40,6 +40,10 @@
   @apply ring-0 outline-0 focus:ring-0 focus:outline-0;
 }
 
+.btn {
+  @apply w-[8ch] font-bold;
+}
+
 /* daisyUI gives each button variant its own foreground via `--btn-fg`, but
    the blanket `.btn { @apply text-gray-500 }` rule above is unlayered and so
    outranks every utility class — it beats `@layer utilities` regardless of
