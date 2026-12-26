@@ -10,52 +10,56 @@ const UserItem: FC<{
   item: User;
 }> = ({ accountId, accountType, item }) => {
   return (
-    <li class="rounded border border-gray-400 p-4">
-      <div class="flex flex-col gap-4 *:leading-8 *:font-semibold *:text-balance md:flex-row [&_.label]:w-full [&_.label]:border-t [&_.label]:border-gray-200 [&_.label]:text-xs [&_.label]:text-gray-400/60 md:[&_.label]:text-sm [&_.value]:text-gray-400">
-        <div class="basis-1/2">
-          <div class="label label-id border-none">{`Id: ${item.id}`}</div>
-          <div class="text-xl leading-8 font-semibold text-gray-500">
-            {`${item.firstName} ${item.middleName || ''} ${item.lastName}`.trim() ||
-              '-'}
+    <>
+      <li class="user-item rounded border border-gray-400 p-4">
+        <div class="flex flex-col gap-4 md:flex-row">
+          <div class="basis-1/2">
+            <div class="label label-id border-none">{`Id: ${item.id}`}</div>
+            <div class="text-xl leading-8 font-semibold text-gray-500">
+              {`${item.firstName} ${item.middleName || ''} ${item.lastName}`.trim() ||
+                '-'}
+            </div>
+            <div class="label">Role:</div>
+            <div class="value">{_.startCase(item.role)}</div>
+            <div class="label">Status:</div>
+            <div class="value">
+              {item.isActive === true ? 'Active' : 'Idle'}
+            </div>
           </div>
-          <div class="label">Role:</div>
-          <div class="value">{_.startCase(item.role)}</div>
-          <div class="label">Status:</div>
-          <div class="value">{item.isActive === true ? 'Active' : 'Idle'}</div>
+          <div class="basis-1/2">
+            <div class="label md:border-none">Phone:</div>
+            <div class="value">{item.phone || '-'}</div>
+            <div class="label">Address:</div>
+            <div class="value">{item.addressLine1 || '-'}</div>
+            <div class="value">{item.addressLine2 || '-'}</div>
+          </div>
         </div>
-        <div class="basis-1/2">
-          <div class="label md:border-none">Phone:</div>
-          <div class="value">{item.phone || '-'}</div>
-          <div class="label">Address:</div>
-          <div class="value">{item.addressLine1 || '-'}</div>
-          <div class="value">{item.addressLine2 || '-'}</div>
-        </div>
-      </div>
 
-      {/* action row */}
-      <div class="flex min-h-14 flex-wrap items-center gap-2 border-t border-gray-200 pt-3">
-        <label
-          for={`account-user-edit-form-${item.id}`}
-          class="btn btn-outline min-h-11 border-gray-500 text-gray-500"
-        >
-          Edit
-        </label>
-        <button
-          class="btn btn-outline border-error text-error min-h-11"
-          hx-delete={`/distributor/accounts/${accountId}/users/${item.id}`}
-          hx-target="#user-list"
-          hx-swap="outerHTML"
-          hx-confirm="Delete this user? This cannot be undone."
-        >
-          Delete
-        </button>
-        <AccountUserEditItem
-          accountId={accountId}
-          accountType={accountType}
-          item={item}
-        />
-      </div>
-    </li>
+        {/* action row */}
+        <div class="flex min-h-14 flex-wrap items-center gap-2 border-t border-gray-200 pt-3 *:w-[8ch]">
+          <label
+            for={`account-user-edit-form-${item.id}`}
+            class="btn btn-outline min-h-11 border-gray-500 text-gray-500"
+          >
+            Edit
+          </label>
+          <button
+            class="btn btn-outline border-error text-error min-h-11"
+            hx-delete={`/distributor/accounts/${accountId}/users/${item.id}`}
+            hx-target="#user-list"
+            hx-swap="outerHTML"
+            hx-confirm="Delete this user? This cannot be undone."
+          >
+            Delete
+          </button>
+        </div>
+      </li>
+      <AccountUserEditItem
+        accountId={accountId}
+        accountType={accountType}
+        item={item}
+      />
+    </>
   );
 };
 
