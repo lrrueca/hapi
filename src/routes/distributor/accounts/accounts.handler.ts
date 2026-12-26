@@ -73,24 +73,44 @@ export type ManageFreezer = {
  * In-transit / pending deployments count toward the destination, since
  * that is where the unit is headed.
  *
+ * Ownership is a second, independent scope check: a freezer is only
+ * listed when its owning distributor (`freezer.distributorId`) is the
+ * distributor at the root of the viewed account's branch. A deployment
+ * designating a freezer to an account in another distributor's branch
+ * never surfaces here.
+ *
  * A distributor also holds every unit it owns that has never appeared on a
  * deployment item — those are still sitting in its own warehouse.
  */
 const getFreezersHeldBy = async (
   accountRow: Account,
 ): Promise<ManageFreezer[]> => {
+  // Ownership scope: a freezer may only be listed under the distributor
+  // that owns it — designation alone is not sufficient, since a deployment
+  // record can designate a freezer to a distributor that does not own it.
+  // For a distributor account the owner is itself; for any other account
+  // it is the distributor at the root of its branch.
+  const ownerDistributorId =
+    accountRow.type === 'distributor'
+      ? accountRow.id
+      : accountRow.distributorId;
+  if (!ownerDistributorId) return [];
+
   const heldItemRows = await db
     .select({
       freezerId: deploymentItem.freezerId,
     })
     .from(deploymentItem)
     .innerJoin(deployment, eq(deployment.id, deploymentItem.deploymentId))
+    .innerJoin(freezer, eq(freezer.id, deploymentItem.freezerId))
     .where(
       and(
         eq(deploymentItem.designationId, accountRow.id),
+        eq(freezer.distributorId, ownerDistributorId),
         ne(deployment.status, 'cancelled'),
         isNull(deploymentItem.deletedAt),
         isNull(deployment.deletedAt),
+        isNull(freezer.deletedAt),
       ),
     )
     .orderBy(desc(deployment.createdAt), desc(deploymentItem.createdAt));
