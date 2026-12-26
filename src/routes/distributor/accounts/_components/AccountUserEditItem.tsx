@@ -43,7 +43,7 @@ export const AccountUserEditItem: FC<{
   // like the other user actions, and closes the drawer on success only.
   const resetButtonProps: Record<string, string> = {
     type: 'button',
-    class: 'btn btn-outline mt-4',
+    class: 'btn btn-outline mt-2',
     'hx-post': `/distributor/accounts/${accountId}/users/${item.id}/reset-password`,
     'hx-target': '#user-list',
     'hx-swap': 'outerMorph',
@@ -178,13 +178,13 @@ export const AccountUserEditItem: FC<{
                 {!rolesForAccountType(accountType).some(
                   ([value]) => value === item.role,
                 ) && (
-                    <option value={item.role} key={item.role} selected>
-                      {item.role}
-                    </option>
-                  )}
+                  <option value={item.role} key={item.role} selected>
+                    {item.role}
+                  </option>
+                )}
               </Field>
 
-              <div class="w-full mt-4">
+              <div class="mt-2 w-full">
                 <label for={fieldId('isActive')} class="cursor-pointer">
                   <span class="mr-2">Active</span>
                   <input
@@ -205,7 +205,7 @@ export const AccountUserEditItem: FC<{
               </div>
 
               <button {...resetButtonProps}>Reset Password</button>
-              <button type="submit" class="btn btn-neutral mt-4">
+              <button type="submit" class="btn btn-neutral mt-2">
                 Submit
               </button>
             </fieldset>
