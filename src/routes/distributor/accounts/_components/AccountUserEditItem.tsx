@@ -140,14 +140,14 @@ export const AccountUserEditItem: FC<{
               />
 
               <div class="form-control w-full">
-                <label for={fieldId('username')} class="label">
-                  <span class="label-text">Username</span>
+                <label for={fieldId('username')}>
+                  <span>Username</span>
                 </label>
                 <input
                   id={fieldId('username')}
                   name="username"
                   type="text"
-                  class="input input-bordered w-full cursor-not-allowed opacity-60"
+                  class="input input-bordered w-full cursor-not-allowed"
                   value={item.username}
                   readOnly
                 />
@@ -178,15 +178,15 @@ export const AccountUserEditItem: FC<{
                 {!rolesForAccountType(accountType).some(
                   ([value]) => value === item.role,
                 ) && (
-                  <option value={item.role} key={item.role} selected>
-                    {item.role}
-                  </option>
-                )}
+                    <option value={item.role} key={item.role} selected>
+                      {item.role}
+                    </option>
+                  )}
               </Field>
 
-              <div class="form-control w-full">
-                <label for={fieldId('isActive')} class="label cursor-pointer">
-                  <span class="label-text">Active</span>
+              <div class="w-full mt-4">
+                <label for={fieldId('isActive')} class="cursor-pointer">
+                  <span class="mr-2">Active</span>
                   <input
                     id={fieldId('isActive')}
                     name="isActiveToggle"
