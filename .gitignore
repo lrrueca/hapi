@@ -32,3 +32,6 @@ cert/
 # scratch
 .scratch/
 scratch/
+
+# opencode (project-local config stays on this machine)
+.opencode/
