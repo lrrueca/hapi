@@ -161,9 +161,12 @@ export const AccountUserAddForm: FC<{
                 ))}
               </Field>
 
-              <button type="submit" class="btn btn-neutral mt-4">
-                Submit
-              </button>
+              <div class="flex flex-row gap-4 justify-evenly mt-4 *:w-[14ch]">
+                <button type="reset" class="btn btn-outline">Reset</button>
+                <button type="submit" class="btn btn-neutral">
+                  Submit
+                </button>
+              </div>
             </fieldset>
           </form>
         </div>
