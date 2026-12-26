@@ -1,17 +1,17 @@
-import { DashboardHeader } from "@components/DashboardHeader";
-import { Hono } from "hono";
+import { DashboardHeader } from '@components/DashboardHeader';
+import { Hono } from 'hono';
 import {
-    Pagination,
-    UserAddForm,
-    UserList,
-    UserToolbar,
-} from "./_components/index";
-import { getAllAsync } from "./users.handler";
+  Pagination,
+  UserAddForm,
+  UserList,
+  UserToolbar,
+} from './_components/index';
+import { getAllAsync } from './users.handler';
 
 const userRouter = new Hono();
 
-userRouter.get("/", async (c) => {
-  const data = await getAllAsync();
+userRouter.get('/', async (c) => {
+  const data = await getAllAsync(c.get('accountId'));
   return c.render(
     <>
       <DashboardHeader header="User Management" icon="ph:users" />
@@ -22,7 +22,7 @@ userRouter.get("/", async (c) => {
       {/* drawer components */}
       <UserAddForm />
     </>,
-    { title: "Users" },
+    { title: 'Users' },
   );
 });
 
