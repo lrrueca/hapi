@@ -823,10 +823,10 @@ export const getAccountData = async (
  * access (or vice versa). Roles are tier-scoped: a user of a dealer account
  * may only hold `dealer-*` roles, and so on. Usernames are globally unique
  * among live users because login resolves a username across all accounts.
- * `username` is immutable after creation; `password` is optional on edit
- * (blank = keep current hash) and is no longer collected on create — new
- * users get `DEFAULT_USER_PASSWORD` (bcrypt-hashed) until they change it
- * after first login.
+ * `username` is immutable after creation, and `password` is never
+ * collected on edit — it is set only to `DEFAULT_USER_PASSWORD`
+ * (bcrypt-hashed) on create and on an explicit reset, until the user
+ * changes it after first login.
  */
 
 /**
@@ -1074,7 +1074,6 @@ export const updateAccountUser = async (
   accountId: string,
   userId: string,
   data: Omit<NewAccountUser, 'password'> & {
-    password?: string;
     isActive?: boolean;
   },
 ): Promise<User> => {
@@ -1098,11 +1097,12 @@ export const updateAccountUser = async (
   if (existing.length === 0) {
     throw new NotFoundError(`User not found for account: ${userId}`);
   }
-  const clean = validateUserPayload(
-    { ...data, password: data.password ?? '' },
-    target.type,
-    { requirePassword: false, currentRole: existing[0].role },
-  );
+  // No password is collected on edit; the placeholder keeps the shared
+  // validator's shape, and the password hash is left untouched below.
+  const clean = validateUserPayload({ ...data, password: '' }, target.type, {
+    requirePassword: false,
+    currentRole: existing[0].role,
+  });
 
   const rows = await db
     .update(user)
@@ -1135,23 +1135,46 @@ export const updateAccountUser = async (
     throw new NotFoundError(`User not found for account: ${userId}`);
   }
 
-  if (data.password?.trim()) {
-    if (data.password.trim().length < 8) {
-      throw new ValidationError({
-        password: 'Password must be at least 8 characters.',
-      });
-    }
-    const bcrypt = await import('bcrypt');
-    const hash = await bcrypt.hash(data.password.trim(), 10);
-    const updated = await db
-      .update(user)
-      .set({ password: hash, updatedAt: new Date() })
-      .where(eq(user.id, userId))
-      .returning();
-    return updated[0] as unknown as User;
-  }
-
   return rows[0] as unknown as User;
+};
+
+/**
+ * Reset a user's password to `DEFAULT_USER_PASSWORD` (bcrypt-hashed,
+ * cost 10), scoped to the caller's branch and to an account the user
+ * actually has access to — the same guards as `updateAccountUser` /
+ * `deleteAccountUser`. Returns `false` when nothing matched (unknown
+ * user, soft-deleted, or no live `access` row for the account).
+ *
+ * Used by the Reset Password button in the manage page's Users-tab edit
+ * drawer; the edit form itself no longer collects a password.
+ */
+export const resetAccountUserPassword = async (
+  distributorAccountId: string,
+  accountId: string,
+  userId: string,
+): Promise<boolean> => {
+  await assertScopedAccount(distributorAccountId, accountId);
+
+  const bcrypt = await import('bcrypt');
+  const hash = await bcrypt.hash(DEFAULT_USER_PASSWORD, 10);
+  const rows = await db
+    .update(user)
+    .set({ password: hash, updatedAt: new Date() })
+    .where(
+      and(
+        eq(user.id, userId),
+        isNull(user.deletedAt),
+        sql`exists (
+          select 1 from access
+          where access.user_id = ${user.id}
+            and access.account_id = ${accountId}
+            and access.deleted_at is null
+        )`,
+      ),
+    )
+    .returning({ id: user.id });
+
+  return rows.length > 0;
 };
 
 /** Soft-delete a user linked to the given account. */
