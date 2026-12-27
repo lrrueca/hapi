@@ -53,6 +53,16 @@ The boundary is intentional: **`src/components/` is shared; `_components/` is sl
 
 ## Git Commit Workflow
 
+### Permission gate — no commits without explicit instruction
+
+**Committing and pushing are not default actions.** The agent must **never** run `git commit` or `git push` — nor stage changes with the intent of committing them — unless the user has explicitly instructed it to do so in the current request (for example, "commit this", "commit and push", or staging changes with the clear intent to commit). An instruction to implement, fix, verify, or improve a change is **not** permission to commit it.
+
+- Until permission is given, leave all work **uncommitted** in the working tree for the user's review.
+- Do not infer permission from prior sessions, from `AGENTS.md` procedures below, or from the fact that a change has been verified.
+- When permission *is* given, follow the procedure below exactly.
+
+### Procedure (only after explicit permission)
+
 When the user stages changes (`git add .` or similar), commit **file by file, sequentially**:
 
 1. **One commit per file** — do NOT batch multiple files into a single commit.
