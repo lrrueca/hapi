@@ -11,4 +11,3 @@ export * from './AccountList';
 export * from './AccountPage';
 export * from './AccountPageToolbar';
 export * from './AccountToolBar';
-export * from './Pagination';
