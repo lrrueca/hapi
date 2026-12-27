@@ -108,7 +108,7 @@ export const DeploymentEditItem: FC<{ item: DeploymentWithAccounts }> = ({
                                         Freezers: {`${receivedCount} / ${items.length} received`}
                                     </span>
                                     <span class="ml-auto">
-                                        <button class="btn btn-neutral text-xs">
+                                        <button class="btn btn-neutral text-xs btn-compact">
                                             Add
                                         </button>
                                     </span>
