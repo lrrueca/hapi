@@ -1,11 +1,7 @@
 import { DashboardHeader } from '@components/DashboardHeader';
+import { Pagination } from '@components/Pagination';
 import { Hono } from 'hono';
-import {
-  Pagination,
-  UserAddForm,
-  UserList,
-  UserToolbar,
-} from './_components/index';
+import { UserAddForm, UserList, UserToolbar } from './_components/index';
 import {
   createDistributorUser,
   deleteDistributorUser,
@@ -44,8 +40,16 @@ const userListWrap = async (
       <UserList items={items} />
       <Pagination
         page={page}
-        totalPages={Math.ceil(total / pageSize)}
-        query={query}
+        total={total}
+        pageSize={pageSize}
+        hrefFor={(targetPage) => {
+          const params = new URLSearchParams();
+          if (query.q) params.set('q', query.q);
+          params.set('sort', `${query.sort}:${query.dir}`);
+          params.set('page', String(targetPage));
+          return `/distributor/users?${params.toString()}`;
+        }}
+        target="#user-list-wrap"
       />
     </div>
   );
@@ -110,8 +114,8 @@ userRouter.post('/', async (c) => {
   }
 });
 
-// Edit one branch user. `username` is immutable, so it is never read
-// from the submitted body; the handler preserves the stored value.
+// Edit one branch user, including its username (uniqueness checked
+// server-side against other live users).
 userRouter.put('/:userId', async (c) => {
   try {
     const body = (await c.req.parseBody()) as Record<string, string | string[]>;
@@ -122,6 +126,7 @@ userRouter.put('/:userId', async (c) => {
       addressLine1: field(body, 'addressLine1'),
       addressLine2: field(body, 'addressLine2'),
       phone: field(body, 'phone'),
+      username: field(body, 'username'),
       role: field(body, 'role'),
       isActive: body.isActive === 'true' || body.isActive === 'on',
     });
