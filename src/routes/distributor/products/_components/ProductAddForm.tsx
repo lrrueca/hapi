@@ -71,7 +71,7 @@ export const ProductAddForm: FC = () => {
                         </select>
 
                         {/* variation-section */}
-                        <div class="label mt-4">Variation</div>
+                        <div class="list-label mt-4">Variation</div>
 
                         <label for="product-weight" class="label">
                             Weight
