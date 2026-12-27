@@ -7,23 +7,23 @@ const UserItem: FC<{ item: User }> = ({ item }) => {
         <li class="rounded border border-gray-400 p-4 pb-0">
             <div class="flex flex-col gap-4 *:leading-8 *:text-balance md:flex-row [&_.label]:w-full [&_.label]:border-t [&_.label]:border-gray-200 [&_.label]:text-xs [&_.label]:text-gray-500 md:[&_.label]:text-sm [&_.value]:font-semibold [&_.value]:text-gray-400">
                 <div class="basis-1/2">
-                    <div class="label">Id:</div>
+                    <div class="list-label">Id:</div>
                     <div class="value">{item.id}</div>
                     <div class="text-xl leading-8 font-semibold text-gray-500 lg:text-2xl">
                         {`${item.firstName} ${item.middleName} ${item.lastName}`}
                     </div>
-                    <div class="label">Role:</div>
+                    <div class="list-label">Role:</div>
                     <div class="value">{item.role}</div>
-                    <div class="label">Status:</div>
+                    <div class="list-label">Status:</div>
                     <div class="value">
                         {item.isActive === true ? 'Active' : 'Idle'}
                     </div>
                 </div>
                 <div class="basis-1/2">
-                    <div class="label">Address:</div>
+                    <div class="list-label">Address:</div>
                     <div class="value">{item.addressLine1}</div>
                     <div class="value">{item.addressLine2}</div>
-                    <div class="label">Phone:</div>
+                    <div class="list-label">Phone:</div>
                     <div class="value">{item.phone}</div>
                 </div>
             </div>
