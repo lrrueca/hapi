@@ -53,7 +53,7 @@ export const UserItem: FC<{ item: UserWithAccount }> = ({ item }) => {
       </li>
 
       {/* account edit form drawer component */}
-      <UserEditItem item={user} />
+      <UserEditItem item={user} accountType={account.type} />
     </>
   );
 };
