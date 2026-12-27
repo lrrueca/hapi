@@ -2,60 +2,40 @@
   @apply relative mx-auto max-w-7xl px-4;
 }
 
-.btn {
-  @apply font-normal text-gray-500;
-}
+/* House defaults for framework components, in the `components` layer so
+   utility classes in JSX always win — no `!` hacks, no variant breakage.
+   Deliberately no global width or color on `.btn`: daisyUI variants own
+   their foregrounds (a blanket text color here used to drop `.btn-neutral`
+   to 2.25:1), and size belongs to the call site, not the stylesheet. */
+@layer components {
+  .btn {
+    @apply font-bold;
+  }
 
-.btn-link {
-  @apply no-underline;
-}
+  .btn-link {
+    @apply no-underline;
+  }
 
-.badge {
-  @apply text-gray-500;
-}
+  .badge {
+    @apply text-gray-500;
+  }
 
-/* daisyUI's `.label` dims its text to 60% of `currentColor` via color-mix,
-   nested in the `utilities` layer — a layered rule in `mgt.css` (the `mgt`
-   layer sits below `utilities`) can never outrank it. Pin management-list
-   labels to gray-500 unlayered, the same way `.btn-neutral` is re-declared
-   above, so Id / Address / Phone labels stay readable (4.84:1) instead of
-   washing out to ~1.7:1 — one shade below the gray-600 body values, so the
-   hierarchy name > value > label survives. */
-:where(
-  .account-item,
-  .user-item,
-  .freezer-item,
-  .deployment-item,
-  .cabcon-item,
-  .order-item,
-  .pullout-item,
-  .subject-for-pullout-item
-) {
-  .label {
-    color: color-mix(in oklab, var(--color-gray-500) 97%, white);
+  .input {
+    @apply ring-0 outline-0 focus:ring-0 focus:outline-0;
   }
 }
 
-.input {
-  @apply ring-0 outline-0 focus:ring-0 focus:outline-0;
-}
-
-.btn {
-  @apply w-[8ch] font-bold;
-}
-
-/* daisyUI gives each button variant its own foreground via `--btn-fg`, but
-   the blanket `.btn { @apply text-gray-500 }` rule above is unlayered and so
-   outranks every utility class — it beats `@layer utilities` regardless of
-   specificity. That silently drops colored variants onto their own
-   background: `.btn-neutral` renders gray-500 on near-black at 2.25:1, well
-   under the 4.5:1 WCAG AA minimum for body text.
-
-   Re-declaring the variant here restores its intended content color (15.73:1)
-   without touching the other button styles. Keep this next to `.btn` so the
-   two rules are read together. */
-.btn-neutral {
-  @apply text-neutral-content;
+/* --------------------------------------------------------------------------
+   .btn-compact — fixed 8ch width for short text buttons (Cancel, Apply,
+   Search, Add). Unlayered on purpose: daisyUI ships `:where(.btn) {
+   width: unset; }` in the `utilities` layer, and cascade layers beat
+   specificity, so a `components`-layer rule can never win the width.
+   Unlayered beats every layer (same reason as `.checkbox`/`.radio` below).
+   Opt-in only: never pair it with a width utility (w-full, basis-1/2)
+   on the same element — icon-only buttons stay square 44px touch targets
+   and drawer primaries keep their own sizing. */
+.btn-compact {
+  @apply w-[8ch];
 }
 
 /* --------------------------------------------------------------------------
