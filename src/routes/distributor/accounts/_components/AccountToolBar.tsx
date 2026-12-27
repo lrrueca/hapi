@@ -15,13 +15,42 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
   filters,
 }) => {
   const selectedTypes = filters.types ?? [];
-  // Default to 'dealer' selected when no type filter is applied, so the UI
-  // reflects a sensible initial state rather than an empty selection.
-  const effectiveSelectedTypes =
-    selectedTypes.length === 0 ? ['dealer'] : selectedTypes;
+  // `type=all` is an explicit "no type filter" state (sent by Reset): the
+  // server whitelists real types, so it drops out of the query. When no
+  // type param is present at all, default the UI to 'dealer' selected.
+  const typeAll = selectedTypes.includes('all');
+  const effectiveSelectedTypes = typeAll
+    ? []
+    : selectedTypes.length === 0
+      ? ['dealer']
+      : selectedTypes;
+
+  // Type checkboxes are mutually exclusive with "All" but apply only on
+  // Apply (no immediate submit, unlike the status radios). Checking a
+  // specific type clears All; unchecking the last specific type restores
+  // All, so the selection can never be empty.
+  const typeAllOnChange =
+    "if (this.checked) { this.form.querySelectorAll('input[name=\"type\"]').forEach((i) => { if (i !== this) i.checked = false; }); } else { const any = [...this.form.querySelectorAll('input[name=\"type\"]')].some((i) => i !== this && i.checked); if (!any) this.form.querySelector('input[name=\"type\"][value=\"dealer\"]').checked = true; }";
+  const typeSpecificOnChange =
+    "if (this.checked) { this.form.querySelector('input[name=\"type\"][value=\"all\"]').checked = false; } else { const any = [...this.form.querySelectorAll('input[name=\"type\"]')].some((i) => i.value !== 'all' && i.checked); if (!any) this.form.querySelector('input[name=\"type\"][value=\"all\"]').checked = true; }";
+
+  // Reset restores the dialog's defaults without touching the sort:
+  // search empty, account type = All, status = All, then submit so the
+  // URL and server-rendered state stay in sync.
+  const resetOnClick =
+    "const f = this.form; f.querySelector('#search-account').value = ''; f.querySelectorAll('input[name=\"type\"]').forEach((i) => { i.checked = i.value === 'all'; }); f.querySelectorAll('input[name=\"isActive\"]').forEach((i) => { i.checked = i.value === ''; }); f.submit();";
   const isActive = filters.isActive;
   const sort = filters.sort ?? 'createdAt';
   const direction = filters.direction ?? 'desc';
+
+  // Single sort select, mirroring the users toolbar: each option encodes
+  // `column:direction` so one control carries the whole ordering.
+  const SORT_OPTIONS = [
+    { value: 'createdAt:desc', label: 'Newest first' },
+    { value: 'createdAt:asc', label: 'Oldest first' },
+    { value: 'name:asc', label: 'Account A–Z' },
+    { value: 'name:desc', label: 'Account Z–A' },
+  ];
 
   // Account types available as filters (the distributor's child tiers).
   const filterableTypes = accountType.filter((at) =>
@@ -61,8 +90,8 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
               class="flex flex-col gap-6"
             >
               {/* search */}
-              <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full border p-5">
-                <legend class="fieldset-legend text-base font-semibold">
+              <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
+                <legend class="fieldset-legend">
                   Search
                 </legend>
                 <label class="input mx-auto w-full">
@@ -72,16 +101,17 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
                     type="search"
                     name="q"
                     placeholder="Search"
+                    value={filters.search ?? ''}
                   />
                 </label>
-                <span class="text-base-content/70 text-xs">
-                  Search by Name, Address, or Phone
+                <span class="text-xs">
+                  Search by Account Name, Address, or Phone
                 </span>
               </fieldset>
 
               {/* filters */}
               <fieldset class="fieldset bg-base-200 border-base-300 rounded-box flex w-full flex-col gap-5 border p-5">
-                <legend class="fieldset-legend text-base font-semibold">
+                <legend class="fieldset-legend">
                   Filter
                 </legend>
 
@@ -92,7 +122,7 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
 
                     Inline labels carry a fixed `sm:w-[18ch]` so the two rows
                     form a grid instead of a zig-zag: without it each label
-                    shrink-wraps its own text, so "Hapistore" and "Idle only"
+                    shrink-wraps its own text, so "Hapistore" and "Idle"
                     never share a column. 18ch is the measured fit for the
                     widest option ("Direct Store") across the fluid
                     `--text-base` clamp (15px → 16px), where 1ch ≈ 7.5-8px;
@@ -104,11 +134,24 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
                     makes Chrome report "label not associated with a form field". */}
                 <fieldset class="fieldset border-none p-0">
                   <legend class="label">
-                    <span class="label-text text-base-content text-base font-semibold">
+                    <span class="label-text text-sm text-gray-500 font-semibold">
                       Account Type
                     </span>
                   </legend>
-                  <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-2">
+                  <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-2 mt-2">
+                    <label class="label cursor-pointer gap-3 py-1 sm:w-[18ch]">
+                      <input
+                        type="checkbox"
+                        name="type"
+                        value="all"
+                        class="checkbox checkbox-sm"
+                        checked={typeAll}
+                        onchange={typeAllOnChange}
+                      />
+                      <span class="label-text text-base text-gray-500">
+                        All
+                      </span>
+                    </label>
                     {filterableTypes.map((at) =>
                       Object.entries(at).map(([key, value]) => (
                         <label
@@ -119,10 +162,11 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
                             type="checkbox"
                             name="type"
                             value={key}
-                            class="checkbox checkbox-sm border-base-content/60"
+                            class="checkbox checkbox-sm"
                             checked={effectiveSelectedTypes.includes(key)}
+                            onchange={typeSpecificOnChange}
                           />
-                          <span class="label-text text-base-content text-base">
+                          <span class="label-text text-base text-gray-500">
                             {value}
                           </span>
                         </label>
@@ -142,23 +186,36 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
                     answer. Radios cannot both be checked, and a
                     third "reset" radio clears the filter. */}
                 <fieldset class="fieldset border-none p-0">
-                  <legend class="label">
-                    <span class="label-text text-base-content text-base font-semibold">
+                  <legend class="label border-t border-gray-200 w-full">
+                    <span class="label-text text-sm text-gray-500 font-semibold">
                       Status
                     </span>
                   </legend>
-                  <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-2">
+                  <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-2 mt-2">
+                    <label class="label cursor-pointer gap-3 py-1 sm:w-[18ch]">
+                      <input
+                        type="radio"
+                        name="isActive"
+                        value=""
+                        class="radio radio-sm"
+                        checked={isActive === undefined}
+                        onchange="this.form.submit()"
+                      />
+                      <span class="label-text text-base text-gray-500">
+                        All
+                      </span>
+                    </label>
                     <label class="label cursor-pointer gap-3 py-1 sm:w-[18ch]">
                       <input
                         type="radio"
                         name="isActive"
                         value="true"
-                        class="radio radio-sm border-base-content/60"
+                        class="radio radio-sm"
                         checked={isActive === true}
                         onchange="this.form.submit()"
                       />
-                      <span class="label-text text-base-content text-base">
-                        Active only
+                      <span class="label-text text-base text-gray-500">
+                        Active
                       </span>
                     </label>
                     <label class="label cursor-pointer gap-3 py-1 sm:w-[18ch]">
@@ -166,25 +223,12 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
                         type="radio"
                         name="isActive"
                         value="false"
-                        class="radio radio-sm border-base-content/60"
+                        class="radio radio-sm"
                         checked={isActive === false}
                         onchange="this.form.submit()"
                       />
-                      <span class="label-text text-base-content text-base">
-                        Idle only
-                      </span>
-                    </label>
-                    <label class="label cursor-pointer gap-3 py-1 sm:w-[18ch]">
-                      <input
-                        type="radio"
-                        name="isActive"
-                        value=""
-                        class="radio radio-sm border-base-content/60"
-                        checked={isActive === undefined}
-                        onchange="this.form.submit()"
-                      />
-                      <span class="label-text text-base-content text-base">
-                        All
+                      <span class="label-text text-base text-gray-500">
+                        Idle
                       </span>
                     </label>
                   </div>
@@ -192,49 +236,32 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
               </fieldset>
 
               {/* sort */}
-              <fieldset class="fieldset bg-base-200 border-base-300 rounded-box flex w-full flex-col gap-5 border p-5">
-                <legend class="fieldset-legend text-base font-semibold">
-                  Sort By
+              <fieldset class="fieldset bg-base-200 border-base-300 rounded-box flex w-full flex-col gap-4 border p-4">
+                <legend class="fieldset-legend">
+                  Sort
                 </legend>
-                <div class="flex flex-col gap-3 sm:flex-row">
-                  <select
-                    id="select-sort-column"
-                    name="sort"
-                    class="select select-bordered border-base-content/60 text-base-content w-full"
-                  >
-                    <option value="createdAt" selected={sort === 'createdAt'}>
-                      Created At
+                <select
+                  id="select-sort"
+                  name="sort"
+                  class="select select-bordered w-full"
+                >
+                  {SORT_OPTIONS.map((option) => (
+                    <option
+                      value={option.value}
+                      selected={option.value === `${sort}:${direction}`}
+                    >
+                      {option.label}
                     </option>
-                    <option value="updatedAt" selected={sort === 'updatedAt'}>
-                      Updated At
-                    </option>
-                    <option value="name" selected={sort === 'name'}>
-                      Name
-                    </option>
-                  </select>
-                  <select
-                    id="select-sort-direction"
-                    name="dir"
-                    class="select select-bordered border-base-content/60 text-base-content"
-                  >
-                    <option value="desc" selected={direction === 'desc'}>
-                      Desc
-                    </option>
-                    <option value="asc" selected={direction === 'asc'}>
-                      Asc
-                    </option>
-                  </select>
-                </div>
+                  ))}
+                </select>
               </fieldset>
 
-              <div class="mt-6 flex justify-end gap-3">
-                <a
-                  href="/distributor/accounts"
-                  class="btn btn-ghost btn-compact text-base-content"
-                  onclick="accounts_filter.close()"
+              <div class="mt-4 flex justify-end gap-2">
+                <button type="button" class="btn btn-outline btn-compact"
+                  onclick={resetOnClick}
                 >
-                  Clear
-                </a>
+                  Reset
+                </button>
                 <button type="submit" class="btn btn-neutral btn-compact">
                   Apply
                 </button>
