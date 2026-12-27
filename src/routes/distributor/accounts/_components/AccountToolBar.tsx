@@ -34,7 +34,7 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
         <button
           type="button"
           onclick="accounts_filter.showModal()"
-          class="btn btn-outline border-base-content tooltip tooltip-top tooltip-end rounded-full"
+          class="btn btn-outline btn-compact border-base-content tooltip tooltip-top tooltip-end rounded-full"
           aria-label="Filter accounts"
           data-tip="Search and Filter"
         >
@@ -230,12 +230,12 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
               <div class="mt-6 flex justify-end gap-3">
                 <a
                   href="/distributor/accounts"
-                  class="btn btn-ghost text-base-content"
+                  class="btn btn-ghost btn-compact text-base-content"
                   onclick="accounts_filter.close()"
                 >
                   Clear
                 </a>
-                <button type="submit" class="btn btn-neutral">
+                <button type="submit" class="btn btn-neutral btn-compact">
                   Apply
                 </button>
               </div>
@@ -246,7 +246,7 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
         {/* add account button */}
         <label
           for="drawer-add-account-form"
-          class="btn btn-neutral rounded-full"
+          class="btn btn-neutral btn-compact rounded-full"
         >
           <span
             class="tooltip tooltip-top tooltip-end text-gray-100"
