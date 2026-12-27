@@ -11,7 +11,7 @@ export const AccountItem: FC<{ item: Account }> = ({ item }) => {
     <li class="account-item">
       <div class="wrapper">
         <div>
-          <div class="list-label list-label-id">
+          <div class="list-label list-label-id flex flex-row items-center">
             {`Id: ${item.id}`}
             <span
               class="tooltip tooltip-top tooltip-start ml-2"
