@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, ilike, isNull } from 'drizzle-orm';
+import { and, asc, desc, eq, ilike, isNull, like, sql } from 'drizzle-orm';
 
 import db from '@lib/db';
 import { account, access, user } from '@lib/db/schema';
@@ -78,6 +78,13 @@ const orderByFor = (sort: UserSortKey, dir: UserSortDir) => {
  * renders the joined `account`, so every row always shows which
  * account the person belongs to.
  *
+ * Only users whose **role tier matches the listed account's type**
+ * are shown (`distributor-*` on a distributor, `dealer-*` on a
+ * dealer, …). `access` also carries cross-tier oversight links —
+ * e.g. a direct-store-admin who can log into the distributor —
+ * but those are login permissions, not staff of the account, so
+ * they must not surface on its list.
+ *
  * Scope is by viewer, not by entity:
  * - **Default (no search term):** only the logged-in distributor's own
  *   users (`account.id = session account`, since a distributor's own
@@ -125,6 +132,10 @@ export const listUsers = async (
     .where(
       and(
         scope,
+        // Staff of the listed account only: role tier must match the
+        // account's type. `user.role` is an enum, so cast to text
+        // before LIKE.
+        like(sql`${user.role}::text`, sql`${account.type} || '-%'`),
         isNull(user.deletedAt),
         isNull(access.deletedAt),
         isNull(account.deletedAt),
