@@ -82,12 +82,12 @@ export const BadOrdersToolbar: FC<{ q?: string; status?: string }> = ({
                         <div class="mt-4 flex justify-end gap-2">
                             <a
                                 href="/distributor/bad-orders"
-                                class="btn btn-ghost"
+                                class="btn btn-ghost btn-compact"
                                 onclick="bad_orders_filter.close()"
                             >
                                 Clear
                             </a>
-                            <button type="submit" class="btn btn-neutral">
+                            <button type="submit" class="btn btn-neutral btn-compact">
                                 Apply
                             </button>
                         </div>
