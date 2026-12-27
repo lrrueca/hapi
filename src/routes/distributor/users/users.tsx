@@ -6,17 +6,26 @@ import {
   UserList,
   UserToolbar,
 } from './_components/index';
-import { getAllAsync } from './users.handler';
+import { listUsers, parseUserListQuery } from './users.handler';
 
 const userRouter = new Hono();
 
 userRouter.get('/', async (c) => {
-  const data = await getAllAsync(c.get('accountId'));
+  const { items, query } = await listUsers(
+    c.get('accountId'),
+    parseUserListQuery(c.req.query()),
+  );
+  // HTMX refreshes from the filter dialog get just the card list
+  // fragment, so the swap replaces `ul.user-list` only and the dialog
+  // (a sibling) stays intact.
+  if (c.req.header('HX-Request')) {
+    return c.html(<UserList items={items} />);
+  }
   return c.render(
     <>
       <DashboardHeader header="User Management" icon="ph:users" />
-      <UserToolbar />
-      <UserList items={data} />
+      <UserToolbar query={query} />
+      <UserList items={items} />
       <Pagination />
 
       {/* drawer components */}
