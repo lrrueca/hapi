@@ -10,9 +10,9 @@ const Image = () => {
         x-bind:src="item.imageUrl"
         alt="Product"
         x-on:error="
-            $el.onerror = null;
-            $el.src = '/Selecta_2003.svg';
-            $el.classList.add('p-2');
+          $el.onerror = null;
+          $el.src = '/Selecta_2003.svg';
+          $el.classList.add('p-2');
         "
       />
     </figure>
@@ -82,7 +82,7 @@ const RemoveButton: FC = () => {
   return (
     <button
       type="button"
-      class="btn btn-link px-0 no-underline"
+      class="btn btn-link px-0 font-normal text-gray-500 no-underline"
       x-on:click="$store.cart.removeItem(item.id)"
     >
       <Icon icon="ph:trash" width="18" />

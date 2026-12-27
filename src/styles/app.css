@@ -1,3 +1,7 @@
+:root {
+  --c1: #e16660;
+}
+
 .wrap {
   @apply relative mx-auto max-w-7xl px-4;
 }

@@ -15,7 +15,7 @@ const SearchBar = () => {
         />
         <button
           type="button"
-          class="btn btn-link font-normal no-underline"
+          class="btn btn-link font-normal text-gray-500 no-underline"
           x-on:click="$store.catalog.searchProducts()"
         >
           <Icon
