@@ -78,14 +78,26 @@ export const parseListQuery = (
   const isActive = parseIsActive(query.isActive);
   if (isActive !== undefined) filters.isActive = isActive;
 
-  // Sort column + direction.
-  const sort = String(query.sort ?? '').trim();
-  if ((SORTABLE_COLUMNS as readonly string[]).includes(sort)) {
-    filters.sort = sort as AccountListQuery['sort'];
-  }
-  const dir = String(query.dir ?? '').trim();
-  if (dir === 'asc' || dir === 'desc') {
-    filters.direction = dir as SortDirection;
+  // Sort: a single composite `sort=column:direction` value (as sent by
+  // the toolbar's sort select), falling back to separate `sort` + `dir`
+  // params for legacy URLs. Both parts are whitelisted.
+  const rawSort = String(query.sort ?? '').trim();
+  const [compositeKey, compositeDir] = rawSort.split(':');
+  if (
+    compositeDir !== undefined &&
+    (SORTABLE_COLUMNS as readonly string[]).includes(compositeKey) &&
+    (compositeDir === 'asc' || compositeDir === 'desc')
+  ) {
+    filters.sort = compositeKey as AccountListQuery['sort'];
+    filters.direction = compositeDir as SortDirection;
+  } else {
+    if ((SORTABLE_COLUMNS as readonly string[]).includes(rawSort)) {
+      filters.sort = rawSort as AccountListQuery['sort'];
+    }
+    const dir = String(query.dir ?? '').trim();
+    if (dir === 'asc' || dir === 'desc') {
+      filters.direction = dir as SortDirection;
+    }
   }
 
   // Pagination (1-based).
