@@ -10,6 +10,7 @@ import {
   sql,
 } from 'drizzle-orm';
 
+import { PAGE_SIZE } from '@lib/config/pagination.config';
 import { userRole } from '@lib/config/user.config';
 import db from '@lib/db';
 import ulid from '@lib/ulid';
@@ -468,7 +469,7 @@ export const getAllAccounts = async (
   filters: AccountListQuery = {},
 ): Promise<AccountListResult> => {
   const page = Math.max(1, filters.page ?? 1);
-  const limit = Math.max(1, filters.limit ?? 10);
+  const limit = Math.max(1, filters.limit ?? PAGE_SIZE);
 
   // 1. Scope: which accounts belong to this distributor's branch.
   const scope = buildScopeConditions(distributorAccountId);
