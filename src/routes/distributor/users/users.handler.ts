@@ -1,5 +1,6 @@
-import { and, asc, desc, eq, ilike, isNull, like, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, ilike, isNull, like, ne, sql } from 'drizzle-orm';
 
+import { PAGE_SIZE } from '@lib/config/pagination.config';
 import { userRole } from '@lib/config/user.config';
 import db from '@lib/db';
 import { account, access, roleEnum, user } from '@lib/db/schema';
@@ -26,9 +27,6 @@ export const DEFAULT_USER_LIST_QUERY: UserListQuery = {
   dir: 'desc',
   page: 1,
 };
-
-/** Users shown per page on `/distributor/users`. */
-export const PAGE_SIZE = 12;
 
 /**
  * Parse the list query params into a normalized `UserListQuery`.
@@ -386,8 +384,8 @@ export const createDistributorUser = async (
 //
 // Scoped to the session distributor's branch: the user must be live
 // and linked via a live `access` row to the distributor's own account
-// or to one of its child accounts. `username` is immutable, and the
-// password is only ever set to the backend default on reset.
+// or to one of its child accounts. The password is only ever set to
+// the backend default on reset.
 
 const ROLE_VALUES = new Set(userRole.flatMap((entry) => Object.keys(entry)));
 
@@ -423,6 +421,7 @@ export type UpdateDistributorUser = {
   addressLine1: string;
   addressLine2: string;
   phone: string;
+  username: string;
   role: string;
   isActive: boolean;
 };
@@ -436,6 +435,7 @@ const validateDistributorUserEditPayload = (raw: UpdateDistributorUser) => {
     addressLine1: raw.addressLine1?.trim() ?? '',
     addressLine2: raw.addressLine2?.trim() ?? '',
     phone: raw.phone?.trim() ?? '',
+    username: raw.username?.trim() ?? '',
     role: raw.role?.trim() ?? '',
     isActive: raw.isActive,
   };
@@ -445,8 +445,15 @@ const validateDistributorUserEditPayload = (raw: UpdateDistributorUser) => {
     'addressLine1',
     'addressLine2',
     'phone',
+    'username',
   ] as const) {
     if (!clean[key]) fields[key] = `${USER_LABELS[key]} is required.`;
+  }
+  if (clean.username && clean.username.length < 3) {
+    fields.username = 'Username must be at least 3 characters.';
+  }
+  if (clean.username && clean.username.length > 255) {
+    fields.username = 'Username must be at most 255 characters.';
   }
   for (const key of ['addressLine1', 'addressLine2'] as const) {
     if (clean[key] && clean[key].length < 5) {
@@ -473,6 +480,22 @@ export const updateDistributorUser = async (
   const existing = await findBranchUser(distributorAccountId, userId);
   if (!existing) throw new NotFoundError(`User not found: ${userId}`);
   const clean = validateDistributorUserEditPayload(data);
+  if (clean.username !== existing.username) {
+    const taken = await db
+      .select({ id: user.id })
+      .from(user)
+      .where(
+        and(
+          eq(user.username, clean.username),
+          isNull(user.deletedAt),
+          ne(user.id, userId),
+        ),
+      )
+      .limit(1);
+    if (taken.length > 0) {
+      throw new ValidationError({ username: 'Username is already taken.' });
+    }
+  }
   const rows = await db
     .update(user)
     .set({
@@ -482,6 +505,7 @@ export const updateDistributorUser = async (
       addressLine1: clean.addressLine1,
       addressLine2: clean.addressLine2,
       phone: clean.phone,
+      username: clean.username,
       role: clean.role as (typeof roleEnum.enumValues)[number],
       isActive: clean.isActive,
       updatedAt: new Date(),
