@@ -9,7 +9,7 @@ export const AccountDetails: FC<{ item: Account }> = ({ item }) => {
                 {/* account details */}
                 <div class="*:text-balance* flex flex-col gap-4 *:leading-8 *:text-gray-400 md:flex-row [&_.label]:w-full [&_.label]:border-t [&_.label]:border-gray-200 [&_.label]:text-xs [&_.label]:text-gray-500 md:[&_.label]:text-sm [&_.value]:font-semibold">
                     <div class="basis-1/2">
-                        <div class="label border-none">
+                        <div class="list-label border-none">
                             <span>{`Id: ${item.id}`}</span>
                             <span
                                 class="tooltip tooltip-top tooltip-start ml-2"
@@ -25,18 +25,18 @@ export const AccountDetails: FC<{ item: Account }> = ({ item }) => {
                         <div class="value">Lorem Owner Name</div>
                     </div>
                     <div class="basis-1/2 border-t border-gray-200 md:border-none">
-                        <div class="label border-none">Address:</div>
+                        <div class="list-label border-none">Address:</div>
                         <div class="value">{item.addressLine1}</div>
                         <div class="value">{item.addressLine2}</div>
-                        <div class="label">Phone:</div>
+                        <div class="list-label">Phone:</div>
                         <div class="value">{item.phone}</div>
-                        <div class="label">ISR Code:</div>
+                        <div class="list-label">ISR Code:</div>
                         <div class="value">{item.isrCode}</div>
-                        <div class="label">SAP Code:</div>
+                        <div class="list-label">SAP Code:</div>
                         <div class="value">{item.sapCode}</div>
-                        <div class="label">Date Start:</div>
+                        <div class="list-label">Date Start:</div>
                         <div class="value">{item.createdAt}</div>
-                        <div class="label">Updated At:</div>
+                        <div class="list-label">Updated At:</div>
                         <div class="value">{item.updatedAt}</div>
                     </div>
                 </div>
