@@ -1,11 +1,32 @@
-import { Icon } from "@components/Icon";
-import { userRole } from "@lib/config/user.config";
-import type { FC } from "hono/jsx";
+import { Icon } from '@components/Icon';
+import type { FC } from 'hono/jsx';
 
-export const UserToolbar: FC = () => {
+import type { UserListQuery } from '../users.handler';
+
+const SORT_OPTIONS: { value: string; label: string }[] = [
+  { value: 'created_at:desc', label: 'Newest first' },
+  { value: 'created_at:asc', label: 'Oldest first' },
+  { value: 'account:asc', label: 'Account A–Z' },
+  { value: 'account:desc', label: 'Account Z–A' },
+  { value: 'role:asc', label: 'Role A–Z' },
+  { value: 'role:desc', label: 'Role Z–A' },
+];
+
+export const UserToolbar: FC<{ query: UserListQuery }> = ({ query }) => {
+  // `hx-on::…` is not a valid Hono JSX attribute name, so the HTMX
+  // props are assembled as a plain record and spread.
+  const formProps: Record<string, string> = {
+    'hx-get': '/distributor/users',
+    'hx-target': 'ul.user-list',
+    'hx-swap': 'outerHTML',
+    'hx-push-url': 'true',
+    'hx-on::after:request':
+      'if (event.detail.ctx.response.status < 400) top_drawer.close()',
+  };
+
   return (
     <>
-      <div class="place-self-center justify-self-end flex flex-row gap-2">
+      <div class="flex flex-row gap-2 place-self-center justify-self-end">
         {/* search */}
         <label class="btn btn-outline btn-compact rounded-full">
           <button onclick="top_drawer.showModal()">
@@ -15,7 +36,7 @@ export const UserToolbar: FC = () => {
 
         {/* search modal */}
         <dialog id="top_drawer" class="modal modal-top">
-          <div class="modal-box w-[clamp(320px,100%,600px)] max-w-none mx-auto rounded-b-box flex flex-col gap-4">
+          <div class="modal-box rounded-b-box mx-auto flex w-[clamp(320px,100%,600px)] max-w-none flex-col gap-4">
             <div class="modal-action mt-0">
               <form method="dialog">
                 <button class="btn btn-sm btn-ghost">
@@ -24,48 +45,42 @@ export const UserToolbar: FC = () => {
               </form>
             </div>
 
-            <form action="" class="flex flex-col gap-4">
-              {/* search */}
+            <form {...formProps} class="flex flex-col gap-4">
+              {/* search: by account name; empty = own-account list */}
               <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
                 <legend class="fieldset-legend">Search</legend>
-                <label class="input w-full mx-auto">
+                <label class="input mx-auto w-full">
                   <Icon icon="ph:magnifying-glass" />
                   <input
                     id="search-user"
                     type="search"
-                    required
-                    placeholder="Search"
+                    name="q"
+                    value={query.q}
+                    placeholder="Search by account name"
                     autofocus
                   />
                 </label>
-                <span class="text-xs">Search by User ID, Name or Address</span>
+                <span class="text-xs">Search by account name</span>
               </fieldset>
 
-              {/* user role */}
-              <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4 flex flex-col gap-4">
-                <legend class="fieldset-legend">Filter</legend>
+              {/* sort: replaces the old role/Is Active filter; the
+                  card list has no header row to sort by */}
+              <fieldset class="fieldset bg-base-200 border-base-300 rounded-box flex w-full flex-col gap-4 border p-4">
+                <legend class="fieldset-legend">Sort</legend>
                 <select
-                  id="select-user-role"
+                  id="select-user-sort"
+                  name="sort"
                   class="select select-bordered w-full"
                 >
-                  <option disabled selected>
-                    Select User Role
-                  </option>
-                  {userRole.map((ur, idx) =>
-                    Object.entries(ur).map(([key, value]) => (
-                      <option key={`${idx}-${key}`} value={key}>
-                        {value}
-                      </option>
-                    )),
-                  )}
+                  {SORT_OPTIONS.map((option) => (
+                    <option
+                      value={option.value}
+                      selected={option.value === `${query.sort}:${query.dir}`}
+                    >
+                      {option.label}
+                    </option>
+                  ))}
                 </select>
-
-                <label class="label cursor-pointer gap-2">
-                  <input type="checkbox" class="checkbox" />
-                  <span class="label-text text-sm text-gray-800">
-                    Is Active
-                  </span>
-                </label>
               </fieldset>
 
               <div class="mt-4 flex justify-end gap-2">
