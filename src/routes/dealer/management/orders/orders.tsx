@@ -162,7 +162,7 @@ ordersRouter.get('/:id', async (c) => {
             {/* summary-section */}
             <div class="bg-base-100 flex flex-col rounded p-4 md:flex-row md:gap-4">
                 <div class="md:basis-1/2">
-                    <div class="label">Remarks:</div>
+                    <div class="list-label">Remarks:</div>
                     {order.remarks.length > 0 ? (
                         <ul class="list-inside list-disc text-sm text-gray-500">
                             {order.remarks.map((remark) => (
