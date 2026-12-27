@@ -1,6 +1,21 @@
 /* Stylesheet defining visual styles for distributor and dealer management related pages,
    covering Accounts, Users, Freezers, Deployments, and Cabcon listings etc. */
 
+/* List captions. The `.label` class name belongs to daisyUI (utilities layer,
+   60% currentColor dimming), so management-list captions use `.list-label`
+   instead — a name with no framework collision, so the color pin below can
+   live here in the mgt layer rather than as an unlayered app.css patch.
+   Visual hierarchy: value-highlight (base-content, 17.72:1) > body values
+   (gray-500, 7.56:1) > captions (gray-500 at a 97% mix, 4.57:1). */
+.list-label {
+  @apply w-full text-xs font-light md:text-sm;
+  color: color-mix(in oklab, var(--color-gray-500) 97%, white);
+}
+
+.list-label-id {
+  @apply border-none text-xs md:text-sm;
+}
+
 :where(
   .account-list,
   .user-list,
@@ -33,18 +48,14 @@
     @apply border-gray-400;
   }
 
-  :where(.label) {
-    @apply w-full border-t text-xs font-light;
-    @apply border-gray-200;
-    @apply md:text-sm;
+  /* Captions get a divider above them inside list items only; the first
+     one (usually the Id) drops it on md+ where the wrapper is two columns. */
+  :where(.list-label) {
+    @apply border-t border-gray-200;
 
     &:where(:first-of-type) {
       @apply md:border-none;
     }
-  }
-
-  :where(.label-id) {
-    @apply border-none text-xs md:text-sm;
   }
 
   :where(.value) {
