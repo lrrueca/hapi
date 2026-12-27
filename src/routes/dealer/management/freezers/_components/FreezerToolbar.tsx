@@ -131,12 +131,12 @@ export const FreezerToolbar: FC = () => {
                             <div class="mt-4 flex justify-end gap-2">
                                 <button
                                     type="button"
-                                    class="btn btn-ghost"
+                                    class="btn btn-ghost btn-compact"
                                     onclick="top_drawer.close()"
                                 >
                                     Cancel
                                 </button>
-                                <button type="submit" class="btn btn-neutral">
+                                <button type="submit" class="btn btn-neutral btn-compact">
                                     Apply
                                 </button>
                             </div>
