@@ -8,15 +8,15 @@ export const CabconItem: FC<{ item: Cabcon }> = ({ item }) => {
             <li class="cabcon-item">
                 <div class="wrapper">
                     <div>
-                        <div class="label label-id">{`Id: ${item.id}`}</div>
+                        <div class="list-label list-label-id">{`Id: ${item.id}`}</div>
                         <div class="value-highlight">{item.codeMonth}</div>
-                        <div class="label">Status:</div>
+                        <div class="list-label">Status:</div>
                         <div>{item.status === true ? 'Open' : 'Closed'}</div>
                     </div>
                     <div>
-                        <div class="label">Start Date:</div>
+                        <div class="list-label">Start Date:</div>
                         <div>{item.startDate}</div>
-                        <div class="label">End Date:</div>
+                        <div class="list-label">End Date:</div>
                         <div>{item.endDate}</div>
                     </div>
                 </div>
