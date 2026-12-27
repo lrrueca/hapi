@@ -1,7 +1,6 @@
 import { Icon } from '@components/Icon';
 import type { FC } from 'hono/jsx';
 import _ from 'lodash';
-
 import type { UserWithAccount } from '../users.handler';
 import { UserEditItem } from './UserEditItem';
 
