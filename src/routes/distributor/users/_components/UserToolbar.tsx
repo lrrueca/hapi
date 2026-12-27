@@ -68,7 +68,7 @@ export const UserToolbar: FC<{ query: UserListQuery }> = ({ query }) => {
                     autofocus
                   />
                 </label>
-                <span class="text-xs">Search by account name</span>
+                <span class="text-xs">Search by Account Name</span>
               </fieldset>
 
               {/* sort: replaces the old role/Is Active filter; the
@@ -92,7 +92,7 @@ export const UserToolbar: FC<{ query: UserListQuery }> = ({ query }) => {
               </fieldset>
 
               <div class="mt-4 flex justify-end gap-2">
-                <button type="reset" class="btn btn-ghost btn-compact">
+                <button type="reset" class="btn btn-outline btn-compact">
                   Reset
                 </button>
                 <button type="submit" class="btn btn-neutral btn-compact">
