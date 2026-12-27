@@ -12,9 +12,7 @@ export const DestinationAccountPage: FC<{ account: Account }> = ({
           href={`/distributor/accounts/${account.id}/manage`}
           class="btn btn-md btn-outline rounded-full border-gray-400"
         >
-          <span class="font-bold">
-            To Account
-          </span>
+          <span class="font-bold">To Account</span>
         </a>
       </div>
 
@@ -22,14 +20,14 @@ export const DestinationAccountPage: FC<{ account: Account }> = ({
         {/* account-section */}
         <div class="flex flex-col p-2 md:flex-row md:gap-4">
           <div class="md:basis-1/2">
-            <div class="label border-none">Id: {account.id}</div>
+            <div class="list-label border-none">Id: {account.id}</div>
             <div class="value value-highlight">{account.name}</div>
             <div class="value">{_.startCase(account.type)}</div>
           </div>
           <div class="md:basis-1/2">
-            <div class="label">Phone</div>
+            <div class="list-label">Phone</div>
             <div class="value">{account.phone}</div>
-            <div class="label">Address:</div>
+            <div class="list-label">Address:</div>
             <div class="value">{account.addressLine1}</div>
             <div class="value">{account.addressLine2}</div>
           </div>
@@ -80,7 +78,10 @@ export const DestinationAccountPage: FC<{ account: Account }> = ({
               >
                 Clear
               </button>
-              <button type="submit" class="btn btn-sm md:btn-md btn-neutral ml-4">
+              <button
+                type="submit"
+                class="btn btn-sm md:btn-md btn-neutral ml-4"
+              >
                 Submit
               </button>
             </div>
