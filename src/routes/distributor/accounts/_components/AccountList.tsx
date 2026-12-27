@@ -12,7 +12,7 @@ export const AccountList: FC<{ items: Account[] }> = ({ items }) => {
   return (
     <ul id="account-list" class="account-list">
       {items.length === 0 ? (
-        <li class="account-item px-4 py-6 text-center text-gray-400">
+        <li class="account-item px-4 py-6 text-center text-gray-500">
           No accounts found.
         </li>
       ) : (
