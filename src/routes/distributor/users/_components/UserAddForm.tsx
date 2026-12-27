@@ -1,126 +1,163 @@
-import { Icon } from "@components/Icon";
-import { userRole } from "@lib/config/user.config";
-import type { FC } from "hono/jsx";
+import { Icon } from '@components/Icon';
+import { rolesForAccountType } from '@lib/config/user.config';
+import type { FC } from 'hono/jsx';
 
+import { PHONE_INPUT_PATTERN } from '../_helpers/query';
+import { Field } from './Field';
+
+/**
+ * Add-user drawer for the distributor's own account ("Add User For This
+ * Account").
+ *
+ * Wired to `POST /distributor/users` via HTMX: the response is the
+ * refreshed `#user-list` table swapped in place. The handler creates
+ * the user and its `access` link to the session account in one
+ * transaction, with a `distributor-*` role only. No password is
+ * collected here: the backend assigns the default password
+ * (bcrypt-hashed, from the `DEFAULT_USER_PASSWORD` env variable) and
+ * the user changes it after first login. Validation errors render
+ * per-field through `account-form.js`, the same handlers as the account
+ * forms.
+ */
 export const UserAddForm: FC = () => {
+  const drawerId = 'drawer-add-user-form';
+
   return (
     <div class="drawer drawer-end">
-      <input id="drawer-add-user-form" type="checkbox" class="drawer-toggle" />
+      <input id={drawerId} type="checkbox" class="drawer-toggle" />
       <div class="drawer-side">
         <label
-          for="drawer-add-user-form"
+          for={drawerId}
           aria-label="close sidebar"
           class="drawer-overlay"
         />
-        <div class="menu bg-base-200 min-h-full w-80 p-4 relative">
-          <div class="w-min absolute right-0">
+        <div class="menu bg-base-200 relative min-h-full w-full p-4 sm:w-80">
+          <div class="absolute right-0 w-min">
             <label
-              for="drawer-add-user-form"
-              class="btn btn-ghost hover:[background:none] hover:[border:none] hover:[outline:none] hover:[box-shadow:none]"
+              for={drawerId}
+              class="btn btn-ghost hover:[box-shadow:none] hover:[outline:none] hover:[background:none] hover:[border:none]"
             >
               <Icon icon="ph:x" />
             </label>
           </div>
 
-          <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4 mt-10">
-            <legend class="fieldset-legend">Add User</legend>
+          <form
+            method="post"
+            hx-post="/distributor/users"
+            hx-target="#user-list"
+            hx-swap="outerHTML"
+            {...{
+              // Behavior lives in `public/account-form.js`; these attributes
+              // only name the entry point and pass the drawer's toggle id,
+              // since htmx compiles an `hx-on` body with `new Function()` and
+              // resolves identifiers against the global scope.
+              'hx-on::before:swap': 'accountForm.onBeforeSwap(event)',
+              'hx-on::after:request': `accountForm.onAfterSubmitAdd(event, '${drawerId}')`,
+              // Single colon: binds to the native DOM `input` event directly
+              // (double-colon `hx-on::input` would mean the htmx event
+              // `htmx:input`, which does not exist). The event bubbles, so a
+              // listener on the form catches edits to every child input.
+              'hx-on:input': 'accountForm.onFieldInput(event)',
+            }}
+          >
+            <fieldset class="fieldset bg-base-200 border-base-300 rounded-box mt-10 w-full border p-4">
+              <legend class="fieldset-legend">Add User</legend>
 
-            <label for="user-first-name" class="label">
-              First Name
-            </label>
-            <input
-              id="user-first-name"
-              type="text"
-              class="input"
-              placeholder="First Name"
-              required
-            />
+              <Field
+                id="firstName-user"
+                name="firstName"
+                label="First Name"
+                placeholder="First Name"
+                maxlength={255}
+                autocomplete="given-name"
+                required
+              />
+              <Field
+                id="middleName-user"
+                name="middleName"
+                label="Middle Name"
+                placeholder="Middle Name"
+                maxlength={255}
+                autocomplete="additional-name"
+              />
+              <Field
+                id="lastName-user"
+                name="lastName"
+                label="Last Name"
+                placeholder="Last Name"
+                maxlength={255}
+                autocomplete="family-name"
+                required
+              />
+              <Field
+                id="addressLine1-user"
+                name="addressLine1"
+                label="Address Line 1"
+                placeholder="House No., Block No., Street"
+                maxlength={255}
+                minlength={5}
+                autocomplete="street-address"
+                required
+              />
+              <Field
+                id="addressLine2-user"
+                name="addressLine2"
+                label="Address Line 2"
+                placeholder="Town, City, Province, Region"
+                maxlength={255}
+                minlength={5}
+                autocomplete="address-line2"
+                required
+              />
+              <Field
+                id="phone-user"
+                name="phone"
+                label="Phone"
+                type="tel"
+                placeholder="+63 9XX-XXX-XXXX"
+                pattern={PHONE_INPUT_PATTERN}
+                maxlength={32}
+                autocomplete="tel"
+                required
+              />
+              <Field
+                id="username-user"
+                name="username"
+                label="Username"
+                placeholder="Username"
+                maxlength={255}
+                autocomplete="username"
+                required
+              />
 
-            <label for="user-middle-name" class="label">
-              Middle Name
-            </label>
-            <input
-              id="user-middle-name"
-              type="text"
-              class="input"
-              placeholder="Middle Name"
-              required
-            />
-
-            <label for="user-last-name" class="label">
-              Last Name
-            </label>
-            <input
-              id="user-last-name"
-              type="text"
-              class="input"
-              placeholder="Last Name"
-              required
-            />
-
-            <label for="user-address-line-1" class="label">
-              Address Line 1
-            </label>
-            <input
-              id="user-address-line-1"
-              type="text"
-              class="input"
-              placeholder="Address Line 1"
-              required
-            />
-
-            <label for="user-address-line-2" class="label">
-              Address Line 2
-            </label>
-            <input
-              id="user-address-line-2"
-              type="text"
-              class="input"
-              placeholder="Town, City, Province, Region"
-              required
-            />
-
-            <label for="user-phone-no" class="label">
-              Phone No.
-            </label>
-            <input
-              id="user-phone-no"
-              type="tel"
-              class="input"
-              placeholder="Phone no."
-              required
-            />
-
-            <label for="user-username" class="label">
-              Username
-            </label>
-            <input
-              id="user-username"
-              type="text"
-              class="input"
-              placeholder="Username"
-              required
-            />
-
-            <label for="user-role" class="label">
-              Role
-            </label>
-
-            <select id="user-role" class="select">
-              <option selected disabled>
-                Select User Role
-              </option>
-              {userRole.map((ur, idx) =>
-                Object.entries(ur).map(([key, value]) => (
-                  <option key={`${idx}-${key}`} value={key}>
-                    {value}
+              <Field
+                id="role-user"
+                name="role"
+                label="Role"
+                type="select"
+                placeholder=""
+                required
+              >
+                <option value="" disabled selected>
+                  Select a role
+                </option>
+                {rolesForAccountType('distributor').map(([value, label]) => (
+                  <option value={value} key={value}>
+                    {label}
                   </option>
-                )),
-              )}
-            </select>
+                ))}
+              </Field>
 
-            <button class="btn btn-neutral mt-4">Submit</button>
-          </fieldset>
+              <div class="mt-2 flex flex-row gap-4">
+                <button type="reset" class="btn btn-outline basis-1/2">
+                  Reset
+                </button>
+                <button type="submit" class="btn btn-neutral basis-1/2">
+                  Submit
+                </button>
+              </div>
+            </fieldset>
+          </form>
         </div>
       </div>
     </div>
