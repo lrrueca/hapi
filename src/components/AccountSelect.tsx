@@ -13,7 +13,7 @@ const typeLabels: Record<string, string> = {
 
 export const AccountSelect: FC<AccountSelectProps> = ({ accounts }) => {
   return (
-    <div class="flex h-dvh items-center justify-center bg-base-200">
+    <div class="flex h-dvh items-center justify-center bg-base-200" x-data>
       <div class="w-[clamp(280px,80vw,480px)]">
         <div class="mb-6 text-center">
           <div class="mb-2 flex items-center justify-center gap-2">
@@ -34,6 +34,7 @@ export const AccountSelect: FC<AccountSelectProps> = ({ accounts }) => {
             <form
               method="post"
               action="/login/select-account"
+              x-on:submit="$store.cart.clear()"
             >
               <input
                 type="hidden"
@@ -59,6 +60,9 @@ export const AccountSelect: FC<AccountSelectProps> = ({ accounts }) => {
           ))}
         </div>
       </div>
+      <script src="/alpine.persist.min.js" defer></script>
+      <script src="/cart.js" defer></script>
+      <script src="/alpine.min.js" defer></script>
     </div>
   );
 };
