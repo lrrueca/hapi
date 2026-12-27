@@ -31,9 +31,11 @@ export const parseFields = async (c: Context) => {
 };
 
 /**
- * Parse the list query params (`q`, `sort`, `dir`) into a normalized
- * `UserListQuery`. Unknown `sort`/`dir` values fall back to the defaults
- * in the handler (`created_at` DESC).
+ * Parse the list query params into a normalized `UserListQuery`.
+ *
+ * Accepts either the separate `sort`/`dir` params or the toolbar sort
+ * select's composite `sort=key:dir` value. Unknown values fall back to
+ * the defaults in the handler (`created_at` DESC).
  */
 export const parseUserListQuery = (
   raw: Record<string, string | string[]>,
@@ -42,27 +44,19 @@ export const parseUserListQuery = (
     const value = raw[name];
     return Array.isArray(value) ? value[0] : value;
   };
-  const sort = single('sort');
-  const dir = single('dir');
-  return {
-    q: single('q')?.trim() ?? '',
-    sort: (USER_SORT_KEYS as readonly string[]).includes(sort ?? '')
-      ? (sort as UserSortKey)
-      : DEFAULT_USER_LIST_QUERY.sort,
-    dir:
-      dir === 'asc' || dir === 'desc'
-        ? (dir as UserSortDir)
-        : DEFAULT_USER_LIST_QUERY.dir,
-  };
-};
-
-/** Build the query string for a list link, omitting empty/default values. */
-export const buildUserListQuery = (query: UserListQuery): string => {
-  const params = new URLSearchParams();
-  if (query.q) params.set('q', query.q);
-  if (query.sort !== DEFAULT_USER_LIST_QUERY.sort)
-    params.set('sort', query.sort);
-  if (query.dir !== DEFAULT_USER_LIST_QUERY.dir) params.set('dir', query.dir);
-  const qs = params.toString();
-  return qs ? `?${qs}` : '';
+  let sort: UserSortKey = DEFAULT_USER_LIST_QUERY.sort;
+  let dir: UserSortDir = DEFAULT_USER_LIST_QUERY.dir;
+  const sortParam = single('sort');
+  if (sortParam?.includes(':')) {
+    const [key, d] = sortParam.split(':');
+    if ((USER_SORT_KEYS as readonly string[]).includes(key))
+      sort = key as UserSortKey;
+    if (d === 'asc' || d === 'desc') dir = d;
+  } else {
+    if ((USER_SORT_KEYS as readonly string[]).includes(sortParam ?? ''))
+      sort = sortParam as UserSortKey;
+    const dirParam = single('dir');
+    if (dirParam === 'asc' || dirParam === 'desc') dir = dirParam;
+  }
+  return { q: single('q')?.trim() ?? '', sort, dir };
 };
