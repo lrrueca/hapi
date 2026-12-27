@@ -97,7 +97,7 @@ export const SubjectForPulloutEditItem: FC<{ item: SubjectForPulloutWithAccounts
                                         Freezers: {`${freezers.length} Total`}
                                     </span>
                                     <span class="ml-auto">
-                                        <button class="btn btn-neutral text-xs">Add</button>
+                                        <button class="btn btn-neutral text-xs btn-compact">Add</button>
                                     </span>
                                 </div>
                                 {freezers.map((freezer, idx) => (
