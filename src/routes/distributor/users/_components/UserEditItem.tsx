@@ -1,27 +1,46 @@
-import { userRole } from "@lib/config/user.config";
-import { Icon } from "@components/Icon";
-import type { FC } from "hono/jsx";
-import _ from "lodash";
+import { userRole } from '@lib/config/user.config';
+import { Icon } from '@components/Icon';
+import type { FC } from 'hono/jsx';
+import _ from 'lodash';
 
 export const UserEditItem: FC<{ item: User }> = ({ item }) => {
+  const drawerId = `user-edit-form-${item.id}`;
+  const formProps: Record<string, string> = {
+    method: 'put',
+    'hx-put': `/distributor/users/${item.id}`,
+    'hx-target': '#user-list-wrap',
+    'hx-swap': 'outerHTML',
+    // Behavior lives in `public/account-form.js`; these attributes
+    // only name the entry point and pass the drawer's toggle id,
+    // since htmx compiles an `hx-on` body with `new Function()` and
+    // resolves identifiers against the global scope.
+    'hx-on::before:swap': 'accountForm.onBeforeSwap(event)',
+    'hx-on::after:request': `accountForm.onAfterSubmitEdit(event, '${drawerId}')`,
+    'hx-on:input': 'accountForm.onFieldInput(event)',
+  };
+  const resetButtonProps: Record<string, string> = {
+    'hx-post': `/distributor/users/${item.id}/reset-password`,
+    'hx-target': '#user-list-wrap',
+    'hx-swap': 'outerHTML',
+    'hx-confirm':
+      'Reset this user password to the default? Unsaved edits in this form will be discarded.',
+    'hx-on::after:request': `accountForm.onAfterResetPassword(event, '${drawerId}')`,
+  };
+
   return (
     <div class="drawer drawer-end">
-      <input
-        id={`user-edit-form-${item.id}`}
-        type="checkbox"
-        class="drawer-toggle"
-      />
+      <input id={drawerId} type="checkbox" class="drawer-toggle" />
       <div class="drawer-side">
         <label
-          for={`user-edit-form-${item.id}`}
+          for={drawerId}
           aria-label="close sidebar"
           class="drawer-overlay"
         />
-        <div class="menu bg-base-200 min-h-full w-80 p-4 flex flex-col gap-2">
-          <label for={`user-edit-form-${item.id}`} class="ml-auto">
+        <div class="menu bg-base-200 flex min-h-full w-80 flex-col gap-2 p-4">
+          <label for={drawerId} class="ml-auto">
             <Icon icon="ph:x" />
           </label>
-          <form>
+          <form {...formProps}>
             <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
               <legend class="fieldset-legend text-gray-500">
                 Edit User Details
@@ -32,6 +51,7 @@ export const UserEditItem: FC<{ item: User }> = ({ item }) => {
               </label>
               <input
                 id="user-first-name"
+                name="firstName"
                 type="text"
                 class="input"
                 placeholder="First Name"
@@ -44,11 +64,11 @@ export const UserEditItem: FC<{ item: User }> = ({ item }) => {
               </label>
               <input
                 id="user-middle-name"
+                name="middleName"
                 type="text"
                 class="input"
                 placeholder="Middle Name"
-                value={item.middleName}
-                required
+                value={item.middleName ?? ''}
               />
 
               <label for="user-last-name" class="label">
@@ -56,6 +76,7 @@ export const UserEditItem: FC<{ item: User }> = ({ item }) => {
               </label>
               <input
                 id="user-last-name"
+                name="lastName"
                 type="text"
                 class="input"
                 placeholder="Last Name"
@@ -68,6 +89,7 @@ export const UserEditItem: FC<{ item: User }> = ({ item }) => {
               </label>
               <input
                 id="user-address-line-1"
+                name="addressLine1"
                 type="text"
                 class="input"
                 placeholder="Address Line 1"
@@ -80,6 +102,7 @@ export const UserEditItem: FC<{ item: User }> = ({ item }) => {
               </label>
               <input
                 id="address-line-2"
+                name="addressLine2"
                 type="text"
                 class="input"
                 placeholder="Town, City, Province, Region"
@@ -92,6 +115,7 @@ export const UserEditItem: FC<{ item: User }> = ({ item }) => {
               </label>
               <input
                 id="user-phone-no"
+                name="phone"
                 type="tel"
                 class="input"
                 placeholder="Phone no."
@@ -104,40 +128,48 @@ export const UserEditItem: FC<{ item: User }> = ({ item }) => {
               </label>
               <input
                 id="user-username"
+                name="username"
                 type="text"
                 class="input"
                 placeholder="Username"
                 value={item.username}
-                required
+                disabled
               />
 
               <label for="user-role" class="label">
                 Role
               </label>
-              <select id="user-role" class="select">
-                <option disabled selected>
-                  {_.startCase(item.role)}
-                </option>
+              <select id="user-role" name="role" class="select">
                 {userRole.map((ur, idx) =>
                   Object.entries(ur).map(([key, value]) => (
-                    <option key={`${idx}-${key}`} value={key}>
+                    <option
+                      key={`${idx}-${key}`}
+                      value={key}
+                      selected={key === item.role}
+                    >
                       {value}
                     </option>
                   )),
                 )}
               </select>
 
-              <label class="label cursor-pointer mt-2">
+              <label class="label mt-2 cursor-pointer">
                 <input
                   type="checkbox"
+                  name="isActive"
+                  value="true"
                   class="checkbox"
                   checked={item.isActive}
                 />
                 <span class="label-text text-sm text-gray-500">Is Active</span>
               </label>
 
-              <button class="btn btn-outline mt-4">Reset Password</button>
-              <button class="btn btn-neutral mt-4">Submit</button>
+              <button {...resetButtonProps} class="btn btn-outline mt-2">
+                Reset Password
+              </button>
+              <button type="submit" class="btn btn-neutral mt-2">
+                Submit
+              </button>
             </fieldset>
           </form>
         </div>
