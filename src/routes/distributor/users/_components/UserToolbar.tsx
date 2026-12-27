@@ -5,9 +5,9 @@ import type { FC } from "hono/jsx";
 export const UserToolbar: FC = () => {
   return (
     <>
-      <div class="px-4 place-self-center justify-self-end flex flex-row gap-2">
+      <div class="place-self-center justify-self-end flex flex-row gap-2">
         {/* search */}
-        <label class="btn btn-sm btn-outline rounded-full">
+        <label class="btn btn-outline btn-compact rounded-full">
           <button onclick="top_drawer.showModal()">
             <Icon icon="ph:sliders-horizontal" />
           </button>
@@ -71,12 +71,12 @@ export const UserToolbar: FC = () => {
               <div class="mt-4 flex justify-end gap-2">
                 <button
                   type="button"
-                  class="btn btn-ghost"
+                  class="btn btn-ghost btn-compact"
                   onclick="top_drawer.close()"
                 >
                   Cancel
                 </button>
-                <button type="submit" class="btn btn-neutral">
+                <button type="submit" class="btn btn-neutral btn-compact">
                   Apply
                 </button>
               </div>
@@ -87,7 +87,7 @@ export const UserToolbar: FC = () => {
         {/* add user button */}
         <label
           for="drawer-add-user-form"
-          class="btn btn-neutral btn-sm rounded-full"
+          class="btn btn-neutral btn-compact rounded-full"
         >
           <Icon icon="ph:user-plus" />
         </label>
