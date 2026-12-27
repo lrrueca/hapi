@@ -11,7 +11,7 @@ export const ProductItem: FC<{ item: Product }> = ({ item }) => {
             <li class="account-item">
                 <div class="wrapper">
                     <div>
-                        <div class="label label-id">
+                        <div class="list-label list-label-id">
                             {`Id: ${item.id}`}
                             <span
                                 class="tooltip tooltip-top tooltip-start ml-2"
@@ -25,7 +25,7 @@ export const ProductItem: FC<{ item: Product }> = ({ item }) => {
                         <div>{`${item.variations.length} variation${item.variations.length === 1 ? '' : 's'}`}</div>
                     </div>
                     <div>
-                        <div class="label">Variations:</div>
+                        <div class="list-label">Variations:</div>
                         {item.variations.map((variation) => (
                             <div>{`${variation.weight}${variation.weightUnit} \u00b7 ${variation.packaging} \u00b7 ₱${variation.price} ${item.currency}`}</div>
                         ))}
