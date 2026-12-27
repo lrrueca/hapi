@@ -1,3 +1,4 @@
+import { BackToTop } from '@components/BackToTop';
 import { DashboardHeader } from '@components/DashboardHeader';
 import { Pagination } from '@components/Pagination';
 import { Hono } from 'hono';
@@ -68,6 +69,7 @@ userRouter.get('/', async (c) => {
       <DashboardHeader header="User Management" icon="ph:users" />
       <UserToolbar query={query} />
       {wrap}
+      <BackToTop />
 
       {/* drawer components */}
       <UserAddForm />
