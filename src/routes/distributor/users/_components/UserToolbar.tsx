@@ -17,7 +17,7 @@ export const UserToolbar: FC<{ query: UserListQuery }> = ({ query }) => {
   // props are assembled as a plain record and spread.
   const formProps: Record<string, string> = {
     'hx-get': '/distributor/users',
-    'hx-target': 'ul.user-list',
+    'hx-target': '#user-list-wrap',
     'hx-swap': 'outerHTML',
     'hx-push-url': 'true',
     'hx-on::after:request':
@@ -28,18 +28,26 @@ export const UserToolbar: FC<{ query: UserListQuery }> = ({ query }) => {
     <>
       <div class="flex flex-row gap-2 place-self-center justify-self-end">
         {/* search */}
-        <label class="btn btn-outline btn-compact rounded-full">
-          <button onclick="top_drawer.showModal()">
-            <Icon icon="ph:sliders-horizontal" />
-          </button>
-        </label>
+        <button
+          type="button"
+          aria-label="Search and Filter"
+          class="btn btn-outline btn-compact tooltip tooltip-top tooltip-end rounded-full"
+          data-tip="Search and Filter"
+          onclick="top_drawer.showModal()"
+        >
+          <Icon icon="ph:sliders-horizontal" />
+        </button>
 
         {/* search modal */}
         <dialog id="top_drawer" class="modal modal-top">
           <div class="modal-box rounded-b-box mx-auto flex w-[clamp(320px,100%,600px)] max-w-none flex-col gap-4">
             <div class="modal-action mt-0">
               <form method="dialog">
-                <button class="btn btn-sm btn-ghost">
+                <button
+                  type="submit"
+                  aria-label="Close"
+                  class="btn btn-sm btn-ghost"
+                >
                   <Icon icon="ph:x" />
                 </button>
               </form>
@@ -100,12 +108,30 @@ export const UserToolbar: FC<{ query: UserListQuery }> = ({ query }) => {
         </dialog>
 
         {/* add user button */}
-        <label
-          for="drawer-add-user-form"
-          class="btn btn-neutral btn-compact rounded-full"
-        >
-          <Icon icon="ph:user-plus" />
-        </label>
+        <div class="dropdown dropdown-end">
+          <button
+            type="button"
+            aria-label="New User"
+            tabindex={0}
+            class="btn btn-neutral btn-compact tooltip tooltip-top tooltip-end rounded-full"
+            data-tip="New User"
+          >
+            <Icon icon="ph:user-plus" />
+          </button>
+          <ul
+            tabindex={0}
+            class="dropdown-content menu bg-base-100 rounded-box z-1 mt-2 w-[28ch] p-2 shadow-sm"
+          >
+            <li>
+              <label for="drawer-add-user-form">
+                Create User for this Account
+              </label>
+            </li>
+            <li>
+              <a href="/distributor/accounts">Create User for an Account</a>
+            </li>
+          </ul>
+        </div>
       </div>
     </>
   );
