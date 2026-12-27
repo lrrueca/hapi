@@ -19,7 +19,7 @@ export const UserAddForm: FC = () => {
           aria-label="close sidebar"
           class="drawer-overlay"
         />
-        <div class="menu bg-base-200 relative min-h-full w-80 p-4">
+        <div class="menu bg-base-200 relative min-h-full w-full p-4 sm:w-80">
           <div class="absolute right-0 w-min">
             <label
               for="drawer-add-user-form"
@@ -147,9 +147,15 @@ export const UserAddForm: FC = () => {
                 ))}
               </select>
 
-              <button type="submit" class="btn btn-neutral mt-4">
-                Submit
-              </button>
+
+              <div class="mt-2 flex flex-row items-center gap-4">
+                <button type="reset" class="btn btn-outline min-w-0 flex-1">
+                  Reset
+                </button>
+                <button type="submit" class="btn btn-neutral min-w-0 flex-1">
+                  Submit
+                </button>
+              </div>
             </fieldset>
           </form>
         </div>
