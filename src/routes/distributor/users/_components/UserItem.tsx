@@ -38,7 +38,14 @@ export const UserItem: FC<{ item: UserWithAccount }> = ({ item }) => {
             </label>
           </span>
           <span>
-            <button class="tooltip" data-tip="Delete">
+            <button
+              class="tooltip"
+              data-tip="Delete"
+              hx-delete={`/distributor/users/${user.id}`}
+              hx-target="#user-list-wrap"
+              hx-swap="outerHTML"
+              hx-confirm="Delete this user? This cannot be undone."
+            >
               <Icon icon="ph:eraser" />
             </button>
           </span>
