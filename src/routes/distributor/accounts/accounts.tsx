@@ -12,22 +12,21 @@ import {
   UserList,
 } from './_components/index';
 
-import { NotFoundError, ValidationError } from '@lib/users/errors';
 import {
+  NotFoundError,
+  ValidationError,
   createAccount,
+  createAccountUser,
   createHapistore,
   deleteAccount,
-  getAllAccounts,
-  getAccountData,
-  updateAccount,
-} from './accounts.handler';
-import {
-  createAccountUser,
   deleteAccountUser,
   getAccountUsers,
+  getAllAccounts,
+  getAccountData,
   resetAccountUserPassword,
+  updateAccount,
   updateAccountUser,
-} from '@lib/users/users';
+} from './accounts.handler';
 
 import {
   buildQuery,
