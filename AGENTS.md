@@ -201,6 +201,17 @@ Drawers are a primary interaction surface across every tier (add/edit forms, det
 - **Mind the event timing.** htmx fires `htmx:after:request` *before* the swap runs. Unchecking the toggle in that handler starts the slide-out, and a morph swap then preserves the element so the animation finishes. With a destructive swap the element is gone before the transition can play.
 - **htmx 4 event spelling.** This app runs htmx 4.0.2, which renamed its events (`htmx:afterRequest` → `htmx:after:request`) and detail shape (`{ xhr, successful }` → `{ ctx }`). Bind drawer close handlers with the `hx-on::after:request` shorthand and read success from `event.detail.ctx.response.status`. The older `hx-on:after-request` / `event.detail.successful` spellings are dead and will silently never fire.
 
+### Search / Filter Dialog Standard
+
+Search/filter dialogs (e.g. `/distributor/users`, `/distributor/accounts`) share one standard, established by aligning the accounts dialog to the users dialog. **Apply it project-wide** — every new or reworked filter dialog (orders, products, freezers, bad-orders, dealer tiers, …) must follow this pattern instead of inventing local variants. When touching an existing dialog, bring it to this standard.
+
+- **Shell**: icon-only trigger `btn btn-outline btn-compact … rounded-full` with a `Search and Filter` tooltip, opening a `modal modal-top` dialog via `onclick="<dialog-id>.showModal()"`. The `modal-box` is `rounded-b-box mx-auto flex w-[clamp(320px,100%,600px)] max-w-[calc(100vw-2rem)] flex-col gap-4`. Close control: `modal-action mt-0` → `form method="dialog"` → `btn btn-sm btn-ghost` with an `aria-label`.
+- **Form & fieldsets**: `flex flex-col gap-4`. Each section is a `fieldset` (`fieldset bg-base-200 border-base-300 rounded-box w-full border p-4`; add `flex flex-col gap-4` for filter/sort sections) with a plain `fieldset-legend` — no `text-base` / `font-semibold` overrides on legends.
+- **Search**: `label.input mx-auto w-full` with a magnifying-glass icon and a search input (`name="q"`, `autofocus`). Hint below: plain `text-xs`, no color override — e.g. `Search by Account Name` (accounts: `Search by Account Name, Address, or Phone`).
+- **Filter groups** (checkboxes/radios): nested `fieldset.fieldset border-none p-0`; heading span is `label-text text-sm text-gray-500 font-semibold` (subsequent groups add `border-t border-gray-200 w-full` to the legend). Options are `label.label cursor-pointer gap-3 py-1 sm:w-[18ch]` with `checkbox-sm` / `radio-sm` (no `border-*` overrides) and option text `label-text text-base text-gray-500`. Checkbox groups apply only on **Apply**; radio groups submit immediately on change. Keep an explicit `All` option first, in both.
+- **Sort**: one select only — `id="select-sort" name="sort" class="select select-bordered w-full"`, legend `Sort` (not `Sort By`). Each option encodes a composite `column:direction` value (Newest first / Oldest first / A–Z / Z–A, plus Role A–Z / Z–A where relevant). No separate column/direction selects.
+- **Footer**: `mt-4 flex justify-end gap-2`. Reset is a `type="button"` `btn btn-outline btn-compact` (never `type="reset"` — that restores server-rendered defaults, not cleared state); it clears the search, resets type/status to `All`, leaves the sort untouched, then submits. Apply is `btn btn-neutral btn-compact`.
+
 ## Notes
 
 - **Path aliases**: `@/` → `src/`, `@routes/` → `src/routes/`, `@components/` → `src/components/`, `@lib/` → `src/lib/`
