@@ -11,7 +11,7 @@ export const AccountItem: FC<{ item: Account }> = ({ item }) => {
     <li class="account-item">
       <div class="wrapper">
         <div>
-          <div class="label label-id">
+          <div class="list-label list-label-id">
             {`Id: ${item.id}`}
             <span
               class="tooltip tooltip-top tooltip-start ml-2"
@@ -24,10 +24,10 @@ export const AccountItem: FC<{ item: Account }> = ({ item }) => {
           <div>{`${_.startCase(item.type)} \u00b7 ${item.isActive === true ? 'Active' : 'Idle'}`}</div>
         </div>
         <div>
-          <div class="label">Address:</div>
+          <div class="list-label">Address:</div>
           <div>{item.addressLine1 || '-'}</div>
           <div>{item.addressLine2 || '-'}</div>
-          <div class="label">Phone:</div>
+          <div class="list-label">Phone:</div>
           <div>{item.phone || '-'}</div>
         </div>
       </div>
