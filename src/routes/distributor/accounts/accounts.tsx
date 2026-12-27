@@ -1,4 +1,5 @@
 import { DashboardHeader } from '@components/DashboardHeader';
+import { Pagination } from '@components/Pagination';
 import { Hono, type Context } from 'hono';
 import {
   AccountAddForm,
@@ -8,10 +9,10 @@ import {
   AccountPage,
   AccountPageToolbar,
   AccountToolbar,
-  Pagination,
   UserList,
 } from './_components/index';
 
+import { PAGE_SIZE } from '@lib/config/pagination.config';
 import {
   NotFoundError,
   ValidationError,
@@ -75,8 +76,13 @@ const renderAccountList = async (
       <AccountList items={result.items} />
       <Pagination
         page={result.page}
-        totalPages={result.totalPages}
-        query={query}
+        total={result.total}
+        pageSize={PAGE_SIZE}
+        hrefFor={(targetPage) => {
+          const params = new URLSearchParams(query.replace(/^\?/, ''));
+          params.set('page', String(targetPage));
+          return `/distributor/accounts?${params.toString()}`;
+        }}
       />
     </>,
   );
@@ -95,8 +101,13 @@ accountsRouter.get('/', async (c) => {
       <AccountList items={result.items} />
       <Pagination
         page={result.page}
-        totalPages={result.totalPages}
-        query={query}
+        total={result.total}
+        pageSize={PAGE_SIZE}
+        hrefFor={(targetPage) => {
+          const params = new URLSearchParams(query.replace(/^\?/, ''));
+          params.set('page', String(targetPage));
+          return `/distributor/accounts?${params.toString()}`;
+        }}
       />
 
       {/* drawer components */}
