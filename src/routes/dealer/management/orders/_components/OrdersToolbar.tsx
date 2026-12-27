@@ -82,12 +82,12 @@ export const OrdersToolbar: FC<{ q?: string; status?: string }> = ({
                         <div class="mt-4 flex justify-end gap-2">
                             <a
                                 href="/dealer/management/orders"
-                                class="btn btn-ghost"
+                                class="btn btn-ghost btn-compact"
                                 onclick="orders_filter.close()"
                             >
                                 Clear
                             </a>
-                            <button type="submit" class="btn btn-neutral">
+                            <button type="submit" class="btn btn-neutral btn-compact">
                                 Apply
                             </button>
                         </div>
