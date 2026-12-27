@@ -3,7 +3,7 @@ import type { FC } from 'hono/jsx';
 
 import { PHONE_INPUT_PATTERN } from '../_helpers/query';
 import { Field } from './AccountAddForm';
-import { rolesForAccountType } from './AccountUserAddForm';
+import { rolesForAccountType } from '@lib/config/user.config';
 
 /**
  * Edit drawer for a single user of an account.
