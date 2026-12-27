@@ -21,14 +21,11 @@ const formatDate = (value: Date | string): string => {
 export const AccountDetails: FC<{ item: Account }> = ({ item }) => {
   return (
     <>
-      <div
-        id={`account-details-${item.id}`}
-        class="account-item"
-      >
+      <div id={`account-details-${item.id}`} class="account-item">
         {/* account details */}
         <div class="wrapper">
           <div class="basis-1/2">
-            <div class="label label-id border-none">
+            <div class="list-label list-label-id border-none">
               {`Id: ${item.id}`}
               <span
                 class="tooltip tooltip-top tooltip-start ml-2"
@@ -42,18 +39,18 @@ export const AccountDetails: FC<{ item: Account }> = ({ item }) => {
             <div class="value">{`${_.startCase(item.type)} \u00b7 ${item.isActive === true ? 'Active' : 'Idle'}`}</div>
           </div>
           <div class="basis-1/2 border-t border-gray-200 md:border-none">
-            <div class="label border-none">Phone:</div>
+            <div class="list-label border-none">Phone:</div>
             <div class="value">{item.phone || '-'}</div>
-            <div class="label">Address:</div>
+            <div class="list-label">Address:</div>
             <div class="value">{item.addressLine1 || '-'}</div>
             <div class="value">{item.addressLine2 || '-'}</div>
-            <div class="label">SAP Code:</div>
+            <div class="list-label">SAP Code:</div>
             <div class="value break-all">{item.sapCode || '-'}</div>
-            <div class="label">ISR Code:</div>
+            <div class="list-label">ISR Code:</div>
             <div class="value break-all">{item.isrCode || '-'}</div>
-            <div class="label">Date Start:</div>
+            <div class="list-label">Date Start:</div>
             <div class="value">{formatDate(item.createdAt)}</div>
-            <div class="label">Updated At:</div>
+            <div class="list-label">Updated At:</div>
             <div class="value">{formatDate(item.updatedAt)}</div>
           </div>
         </div>
