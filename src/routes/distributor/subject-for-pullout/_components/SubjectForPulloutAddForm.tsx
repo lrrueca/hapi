@@ -57,7 +57,7 @@ export const SubjectForPulloutAddForm: FC = () => {
                   placeholder="Search Destination Account Id"
                   required
                 />
-                <button type="submit" class="mt-2 btn btn-outline">Search</button>
+                <button type="submit" class="mt-2 btn btn-outline btn-compact">Search</button>
               </fieldset>
             </form>
           </div>
