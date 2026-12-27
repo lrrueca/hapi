@@ -65,7 +65,7 @@ export const DeploymentAddForm: FC = () => {
                                 />
                                 <button
                                     type="submit"
-                                    class="btn btn-outline mt-2"
+                                    class="btn btn-outline mt-2 btn-compact"
                                 >
                                     Search
                                 </button>
