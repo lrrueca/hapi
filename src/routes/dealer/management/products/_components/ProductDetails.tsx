@@ -11,7 +11,7 @@ export const ProductDetails: FC<{ item: Product }> = ({ item }) => {
                 {/* product details */}
                 <div class="*:text-balance* flex flex-col gap-4 *:leading-8 *:text-gray-400 md:flex-row [&_.label]:w-full [&_.label]:border-t [&_.label]:border-gray-200 [&_.label]:text-xs [&_.label]:text-gray-500 md:[&_.label]:text-sm [&_.value]:font-semibold">
                     <div class="basis-1/2">
-                        <div class="label border-none">
+                        <div class="list-label border-none">
                             <span>{`Id: ${item.id}`}</span>
                             <span
                                 class="tooltip tooltip-top tooltip-start ml-2"
@@ -25,24 +25,24 @@ export const ProductDetails: FC<{ item: Product }> = ({ item }) => {
                         </div>
                         <div class="value">{`Brand \u00b7 ${_.startCase(item.brand)}`}</div>
                         <div class="value">{item.description}</div>
-                        <div class="label">Tags:</div>
+                        <div class="list-label">Tags:</div>
                         <div class="value">{item.tags.join(', ')}</div>
                     </div>
                     <div class="basis-1/2 border-t border-gray-200 md:border-none">
-                        <div class="label">Availability:</div>
+                        <div class="list-label">Availability:</div>
                         <div class="value">
                             {isAvailable === true ? 'Available' : 'Unavailable'}
                         </div>
-                        <div class="label">Date Start:</div>
+                        <div class="list-label">Date Start:</div>
                         <div class="value">{item.createdAt}</div>
-                        <div class="label">Updated At:</div>
+                        <div class="list-label">Updated At:</div>
                         <div class="value">{item.updatedAt}</div>
                     </div>
                 </div>
 
                 {/* variations-section */}
                 <div class="mt-4">
-                    <div class="label">
+                    <div class="list-label">
                         Variations ({item.variations.length})
                     </div>
                     <ul class="divide-y divide-gray-200">
