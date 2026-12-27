@@ -30,23 +30,30 @@ const handleError = (c: Context, err: unknown): Response | undefined => {
 };
 
 /**
- * Render the users table fragment for HTMX swaps (search, sort, create).
- * The drawer is a sibling of `#user-list`, so an `outerHTML` swap is safe.
+ * Render the toolbar + card-list fragment for HTMX swaps (search, sort,
+ * create). Both halves refresh together so the search input, sort select,
+ * and hidden params never go stale. The drawers are siblings of
+ * `#users-content`, so an `outerHTML` swap is safe.
  */
-const renderUserList = async (c: Context) => {
+const renderUsersContent = async (c: Context) => {
   const { items, query } = await listUsers(
     c.get('accountId'),
     parseUserListQuery(c.req.query()),
   );
-  return c.html(<UserList items={items} query={query} />);
+  return c.html(
+    <div id="users-content">
+      <UserToolbar query={query} />
+      <UserList items={items} />
+    </div>,
+  );
 };
 
 usersRouter.get('/', async (c) => {
-  // HTMX refreshes (search / sort header links) get just the table
-  // fragment, so the swap targets `#user-list` without replacing the
-  // page (and without duplicating the toolbar form).
+  // HTMX refreshes (search / sort) get just the content fragment, so the
+  // swap targets `#users-content` without replacing the page (and
+  // without duplicating the toolbar form).
   if (c.req.header('HX-Request')) {
-    return renderUserList(c);
+    return renderUsersContent(c);
   }
   const { items, query } = await listUsers(
     c.get('accountId'),
@@ -56,8 +63,10 @@ usersRouter.get('/', async (c) => {
   return c.render(
     <>
       <DashboardHeader header="User Management" icon="ph:users" />
-      <UserToolbar query={query} />
-      <UserList items={items} query={query} />
+      <div id="users-content">
+        <UserToolbar query={query} />
+        <UserList items={items} />
+      </div>
 
       {/* drawer components */}
       <UserAddForm />
@@ -93,7 +102,7 @@ usersRouter.post('/', async (c) => {
     if (response) return response;
     throw err;
   }
-  return renderUserList(c);
+  return renderUsersContent(c);
 });
 
 export default usersRouter;
