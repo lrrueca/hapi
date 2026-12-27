@@ -18,17 +18,17 @@ const FreezerItem: FC<{ item: ManageFreezer }> = ({ item }) => {
     <li class="freezer-item rounded border border-gray-400 p-4">
       <div class="flex flex-col gap-4 md:flex-row">
         <div class="basis-1/2">
-          <div class="label label-id border-none">{`Id: ${item.id}`}</div>
+          <div class="list-label list-label-id border-none">{`Id: ${item.id}`}</div>
           <div class="text-xl leading-8 font-semibold text-gray-500 lg:text-2xl">
             {spec}
           </div>
         </div>
         <div class="basis-1/2">
-          <div class="label md:border-none">Barcode:</div>
+          <div class="list-label md:border-none">Barcode:</div>
           <div class="value">{item.barcode || '-'}</div>
-          <div class="label">Capacity:</div>
+          <div class="list-label">Capacity:</div>
           <div class="value">{capacity || '-'}</div>
-          <div class="label">Year Model:</div>
+          <div class="list-label">Year Model:</div>
           <div class="value">{item.yearModel || '-'}</div>
         </div>
       </div>
@@ -51,7 +51,7 @@ export const FreezerList: FC<{ accountId: string; items: ManageFreezer[] }> = ({
         >
           <a
             href={`/distributor/deployments/destination-account/${accountId}`}
-            class="btn btn-neutral"
+            class="btn btn-neutral btn-compact"
           >
             <Icon icon="ph:truck" />
           </a>
