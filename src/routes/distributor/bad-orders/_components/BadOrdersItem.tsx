@@ -17,30 +17,30 @@ export const BadOrdersItem: FC<{ item: BadOrderWithAccount }> = ({
         <li class="order-item">
             <div class="wrapper">
                 <div>
-                    <div class="label border-none">Order Date:</div>
+                    <div class="list-label border-none">Order Date:</div>
                     <div>{String(order.orderDate)}</div>
-                    <div class="label-id">Id: {order.id}</div>
+                    <div class="list-label-id">Id: {order.id}</div>
                     <div class="value-highlight">{order.orderBy.name}</div>
 
                     <div class="flex flex-row gap-2 border-t border-gray-200">
                         <span class="basis-1/2">
-                            <div class="label border-none">Status:</div>
+                            <div class="list-label border-none">Status:</div>
                             <BadOrderStatusBadge status={order.orderStatus} />
                         </span>
                         <span class="basis-1/2">
-                            <div class="label border-none">Account Type:</div>
+                            <div class="list-label border-none">Account Type:</div>
                             <div>{_.startCase(account?.type ?? '')}</div>
                         </span>
                     </div>
                 </div>
                 <div>
-                    <div class="label">Items:</div>
+                    <div class="list-label">Items:</div>
                     <div>{`${order.orderItems.length} Products / ${itemCount} Units`}</div>
-                    <div class="label">Delivery Date:</div>
+                    <div class="list-label">Delivery Date:</div>
                     <div>
                         {order.deliveryDate ? String(order.deliveryDate) : '—'}
                     </div>
-                    <div class="label">Total:</div>
+                    <div class="list-label">Total:</div>
                     <div class="value-highlight">
                         ₱{order.total.toLocaleString()}
                     </div>
