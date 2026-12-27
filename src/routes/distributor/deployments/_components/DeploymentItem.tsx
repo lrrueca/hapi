@@ -1,8 +1,8 @@
-import { Icon } from "@components/Icon";
-import type { FC } from "hono/jsx";
-import _ from "lodash";
-import type { DeploymentWithAccounts } from "../deployments.handler";
-import { DeploymentEditItem } from "./DeploymentEditItem";
+import { Icon } from '@components/Icon';
+import type { FC } from 'hono/jsx';
+import _ from 'lodash';
+import type { DeploymentWithAccounts } from '../deployments.handler';
+import { DeploymentEditItem } from './DeploymentEditItem';
 
 export const DeploymentItem: FC<{ item: DeploymentWithAccounts }> = ({
   item,
@@ -14,23 +14,22 @@ export const DeploymentItem: FC<{ item: DeploymentWithAccounts }> = ({
       <li class="deployment-item">
         <div class="wrapper">
           <div>
-            <div class="label border-none">Deployment Date:</div>
+            <div class="list-label border-none">Deployment Date:</div>
             <div>{String(deployment.deploymentDate)}</div>
-            <div class="label">Id: {deployment.id}</div>
+            <div class="list-label">Id: {deployment.id}</div>
             <div class="value-highlight">{destination?.name}</div>
 
             <div class="flex flex-row gap-2 border-t border-gray-200">
               <span>
-                <div class="label border-none">Status:</div>
+                <div class="list-label border-none">Status:</div>
                 <div>{_.startCase(deployment.status)}</div>
               </span>
             </div>
-
           </div>
           <div>
-            <div class="label">Freezers:</div>
+            <div class="list-label">Freezers:</div>
             <div>{`${receivedCount} / ${freezers.length} received`}</div>
-            <div class="label">Address:</div>
+            <div class="list-label">Address:</div>
             <div>{deployment.destinationAddressLine1}</div>
             <div>{deployment.destinationAddressLine2}</div>
           </div>
