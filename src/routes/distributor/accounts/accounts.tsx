@@ -1,3 +1,4 @@
+import { BackToTop } from '@components/BackToTop';
 import { DashboardHeader } from '@components/DashboardHeader';
 import { Pagination } from '@components/Pagination';
 import { Hono, type Context } from 'hono';
@@ -112,6 +113,7 @@ accountsRouter.get('/', async (c) => {
 
       {/* drawer components */}
       <AccountAddForm />
+      <BackToTop />
     </>,
     { title: 'Accounts' },
   );
