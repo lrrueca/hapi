@@ -16,7 +16,7 @@ const Options: FC<{ label: string; param: string }> = ({ label, param }) => {
             x-model="item.selected"
             x-bind:value="item.value"
             x-on:change={`$store.catalog.selectOption('${param}', index, $el.checked)`}
-            class="checkbox checkbox-sm checkbox-primary rounded-md"
+            class="checkbox checkbox-sm rounded-md"
           />
           <span
             class="text-base-content/80 group-hover:text-base-content text-sm"
