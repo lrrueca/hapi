@@ -68,7 +68,7 @@ export const ProductEditItem: FC<{ item: Product }> = ({ item }) => {
                             </select>
 
                             {/* variations-section */}
-                            <div class="label mt-4">
+                            <div class="list-label mt-4">
                                 Variations ({item.variations.length})
                             </div>
 
