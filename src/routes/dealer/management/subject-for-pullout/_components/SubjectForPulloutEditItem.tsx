@@ -106,7 +106,7 @@ export const SubjectForPulloutEditItem: FC<{
                                         Freezers: {`${freezers.length} Total`}
                                     </span>
                                     <span class="ml-auto">
-                                        <button class="btn btn-neutral text-xs">
+                                        <button class="btn btn-neutral text-xs btn-compact">
                                             Add
                                         </button>
                                     </span>
