@@ -178,42 +178,33 @@ export const AccountUserEditItem: FC<{
                 {!rolesForAccountType(accountType).some(
                   ([value]) => value === item.role,
                 ) && (
-                  <option value={item.role} key={item.role} selected>
-                    {item.role}
-                  </option>
-                )}
+                    <option value={item.role} key={item.role} selected>
+                      {item.role}
+                    </option>
+                  )}
               </Field>
 
-              <div class="mt-2 w-full">
-                <label for={fieldId('isActive')} class="cursor-pointer">
-                  <span class="mr-2">Active</span>
-                  <input
-                    id={fieldId('isActive')}
-                    name="isActiveToggle"
-                    type="checkbox"
-                    class="checkbox"
-                    checked={item.isActive}
-                    onchange={`document.getElementById('isActive-hidden-${item.id}').value = this.checked ? 'true' : 'false';`}
-                  />
-                </label>
+              <label class="label mt-2 cursor-pointer">
                 <input
-                  id={`isActive-hidden-${item.id}`}
+                  type="checkbox"
                   name="isActive"
-                  type="hidden"
-                  value={item.isActive ? 'true' : 'false'}
+                  value="true"
+                  class="checkbox"
+                  checked={item.isActive}
                 />
-              </div>
+                <span class="label-text text-sm text-gray-500">Is Active</span>
+              </label>
 
               <div class="mt-2 flex flex-row items-center gap-4">
                 <button
                   {...resetButtonProps}
-                  class="btn btn-outline h-[2.5lh] basis-1/2"
+                  class="btn btn-outline min-w-0 flex-1"
                 >
                   Reset Password
                 </button>
                 <button
                   type="submit"
-                  class="btn btn-neutral h-[2.5lh] basis-1/2"
+                  class="btn btn-neutral min-w-0 flex-1"
                 >
                   Submit
                 </button>
