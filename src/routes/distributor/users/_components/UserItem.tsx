@@ -12,21 +12,21 @@ export const UserItem: FC<{ item: UserWithAccount }> = ({ item }) => {
       <li class="user-item">
         <div class="wrapper">
           <div>
-            <div class="label label-id">{`Id: ${user.id}`}</div>
+            <div class="list-label list-label-id">{`Id: ${user.id}`}</div>
             <div class="value-highlight">
               {`${user.firstName} ${user.middleName || ''} ${user.lastName}`.trim()}
             </div>
-            <div class="label">Role:</div>
+            <div class="list-label">Role:</div>
             <div>{_.startCase(user.role)}</div>
-            <div class="label">Status:</div>
+            <div class="list-label">Status:</div>
             <div>{user.isActive === true ? 'Active' : 'Idle'}</div>
-            <div class="label">Account:</div>
+            <div class="list-label">Account:</div>
             <div>{account?.name}</div>
           </div>
           <div>
-            <div class="label">Phone:</div>
+            <div class="list-label">Phone:</div>
             <div>{user.phone}</div>
-            <div class="label">Address:</div>
+            <div class="list-label">Address:</div>
             <div>{user.addressLine1}</div>
             <div>{user.addressLine2}</div>
           </div>
