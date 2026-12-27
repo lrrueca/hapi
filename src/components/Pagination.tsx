@@ -1,4 +1,5 @@
 import type { FC } from 'hono/jsx';
+import { Icon } from './Icon';
 
 /**
  * Shared pagination controls.
@@ -40,23 +41,23 @@ export const Pagination: FC<{
       <div class="join">
         {page > 1 ? (
           <a {...pageLinkProps(page - 1)} class="join-item btn">
-            «
+            <Icon icon="ph:caret-left" />
           </a>
         ) : (
           <button class="join-item btn" disabled>
-            «
+            <Icon icon="ph:caret-left" />
           </button>
         )}
-        <button class="join-item btn" disabled>
+        <button class="join-item btn select-none">
           Page {page} of {totalPages}
         </button>
         {page < totalPages ? (
           <a {...pageLinkProps(page + 1)} class="join-item btn">
-            »
+            <Icon icon="ph:caret-right" />
           </a>
         ) : (
           <button class="join-item btn" disabled>
-            »
+            <Icon icon="ph:caret-right" />
           </button>
         )}
       </div>
