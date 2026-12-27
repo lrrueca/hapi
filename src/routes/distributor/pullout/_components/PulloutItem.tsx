@@ -12,22 +12,22 @@ export const PulloutItem: FC<{ item: PulloutWithAccounts }> = ({ item }) => {
             <li class="pullout-item">
                 <div class="wrapper">
                     <div>
-                        <div class="label border-none">Pullout Date:</div>
+                        <div class="list-label border-none">Pullout Date:</div>
                         <div>{String(pullout.deploymentDate)}</div>
-                        <div class="label">Id: {pullout.id}</div>
+                        <div class="list-label">Id: {pullout.id}</div>
                         <div class="value-highlight">{destination?.name}</div>
 
                         <div class="flex flex-row gap-2 border-t border-gray-200">
                             <span class="basis-1/2">
-                                <div class="label border-none">Status:</div>
+                                <div class="list-label border-none">Status:</div>
                                 <div>{_.startCase(pullout.status)}</div>
                             </span>
                         </div>
                     </div>
                     <div>
-                        <div class="label">Freezers:</div>
+                        <div class="list-label">Freezers:</div>
                         <div>{`${freezers.length} Total`}</div>
-                        <div class="label">Address:</div>
+                        <div class="list-label">Address:</div>
                         <div>{pullout.destinationAddressLine1}</div>
                         <div>{pullout.destinationAddressLine2}</div>
                     </div>
