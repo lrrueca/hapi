@@ -1,22 +1,22 @@
 import {
-    and,
-    asc,
-    desc,
-    eq,
-    ilike,
-    inArray,
-    isNull,
-    ne,
-    or,
+  and,
+  asc,
+  desc,
+  eq,
+  ilike,
+  inArray,
+  isNull,
+  ne,
+  or,
 } from 'drizzle-orm';
 import type { SQL } from 'drizzle-orm';
 import { account } from '@lib/db/schema';
 
 /** Account types that may be filtered on (the distributor's child tiers). */
 export const FILTERABLE_ACCOUNT_TYPES = [
-    'dealer',
-    'direct-store',
-    'hapistore',
+  'dealer',
+  'direct-store',
+  'hapistore',
 ] as const;
 
 /** Columns the list can be sorted by. */
@@ -30,20 +30,20 @@ export type SortDirection = 'asc' | 'desc';
  * active filters, a single sort column + direction, and pagination.
  */
 export type AccountListQuery = {
-    /** Free-text search across name, address lines, and phone (undefined = no search). */
-    search?: string;
-    /** Restrict to these account types (empty / undefined = all types). */
-    types?: string[];
-    /** Restrict to active (true) or idle (false) accounts (undefined = both). */
-    isActive?: boolean;
-    /** Column to sort by. Defaults to `createdAt`. */
-    sort?: (typeof SORTABLE_COLUMNS)[number];
-    /** Sort direction. Defaults to `desc`. */
-    direction?: SortDirection;
-    /** 1-based page number. Defaults to 1. */
-    page?: number;
-    /** Page size. Defaults to 10. */
-    limit?: number;
+  /** Free-text search across name, address lines, and phone (undefined = no search). */
+  search?: string;
+  /** Restrict to these account types (empty / undefined = all types). */
+  types?: string[];
+  /** Restrict to active (true) or idle (false) accounts (undefined = both). */
+  isActive?: boolean;
+  /** Column to sort by. Defaults to `createdAt`. */
+  sort?: (typeof SORTABLE_COLUMNS)[number];
+  /** Sort direction. Defaults to `desc`. */
+  direction?: SortDirection;
+  /** 1-based page number. Defaults to 1. */
+  page?: number;
+  /** Page size. Defaults to the shared PAGE_SIZE (12). */
+  limit?: number;
 };
 
 /**
@@ -59,13 +59,13 @@ export type AccountListQuery = {
  * separately by `buildFilterConditions` so each concern stays readable.
  */
 export const buildScopeConditions = (
-    distributorAccountId: string,
+  distributorAccountId: string,
 ): SQL<unknown> =>
-    and(
-        eq(account.distributorId, distributorAccountId),
-        ne(account.type, 'distributor'),
-        isNull(account.deletedAt),
-    )!;
+  and(
+    eq(account.distributorId, distributorAccountId),
+    ne(account.type, 'distributor'),
+    isNull(account.deletedAt),
+  )!;
 
 /**
  * Build the WHERE clause that restricts a query to **one** account that must
@@ -85,14 +85,14 @@ export const buildScopeConditions = (
  * Soft-deleted rows are excluded so a deleted account cannot be read or edited.
  */
 export const buildScopedAccountCondition = (
-    distributorAccountId: string,
-    accountId: string,
+  distributorAccountId: string,
+  accountId: string,
 ): SQL<unknown> =>
-    and(
-        eq(account.id, accountId),
-        eq(account.distributorId, distributorAccountId),
-        isNull(account.deletedAt),
-    )!;
+  and(
+    eq(account.id, accountId),
+    eq(account.distributorId, distributorAccountId),
+    isNull(account.deletedAt),
+  )!;
 
 /**
  * Build the WHERE clause for the list filters: free-text search (name, address
@@ -102,40 +102,40 @@ export const buildScopedAccountCondition = (
  * wrapped in `%` wildcards. An empty / whitespace-only search is ignored.
  */
 export const buildFilterConditions = (
-    filters: AccountListQuery,
+  filters: AccountListQuery,
 ): SQL<unknown> | undefined => {
-    const conditions: SQL<unknown>[] = [];
+  const conditions: SQL<unknown>[] = [];
 
-    // Free-text search across name, address lines, and phone.
-    const search = filters.search?.trim();
-    if (search) {
-        const pattern = `%${search}%`;
-        conditions.push(
-            or(
-                ilike(account.name, pattern),
-                ilike(account.addressLine1, pattern),
-                ilike(account.addressLine2, pattern),
-                ilike(account.phone, pattern),
-            )!,
-        );
+  // Free-text search across name, address lines, and phone.
+  const search = filters.search?.trim();
+  if (search) {
+    const pattern = `%${search}%`;
+    conditions.push(
+      or(
+        ilike(account.name, pattern),
+        ilike(account.addressLine1, pattern),
+        ilike(account.addressLine2, pattern),
+        ilike(account.phone, pattern),
+      )!,
+    );
+  }
+
+  // Account types (multi-select).
+  if (filters.types && filters.types.length > 0) {
+    const types = filters.types.filter((t) =>
+      (FILTERABLE_ACCOUNT_TYPES as readonly string[]).includes(t),
+    );
+    if (types.length > 0) {
+      conditions.push(inArray(account.type, types));
     }
+  }
 
-    // Account types (multi-select).
-    if (filters.types && filters.types.length > 0) {
-        const types = filters.types.filter((t) =>
-            (FILTERABLE_ACCOUNT_TYPES as readonly string[]).includes(t),
-        );
-        if (types.length > 0) {
-            conditions.push(inArray(account.type, types));
-        }
-    }
+  // Active flag.
+  if (filters.isActive !== undefined) {
+    conditions.push(eq(account.isActive, filters.isActive));
+  }
 
-    // Active flag.
-    if (filters.isActive !== undefined) {
-        conditions.push(eq(account.isActive, filters.isActive));
-    }
-
-    return conditions.length > 0 ? and(...conditions)! : undefined;
+  return conditions.length > 0 ? and(...conditions)! : undefined;
 };
 
 /**
@@ -147,16 +147,16 @@ export const buildFilterConditions = (
  * "Name" silently pinned the list to ascending.
  */
 export const buildOrderBy = (filters: AccountListQuery) => {
-    const SORT_COLUMNS = {
-        name: account.name,
-        updatedAt: account.updatedAt,
-        createdAt: account.createdAt,
-    } as const;
+  const SORT_COLUMNS = {
+    name: account.name,
+    updatedAt: account.updatedAt,
+    createdAt: account.createdAt,
+  } as const;
 
-    const column =
-        filters.sort && filters.sort in SORT_COLUMNS
-            ? SORT_COLUMNS[filters.sort]
-            : SORT_COLUMNS.createdAt;
+  const column =
+    filters.sort && filters.sort in SORT_COLUMNS
+      ? SORT_COLUMNS[filters.sort]
+      : SORT_COLUMNS.createdAt;
 
-    return filters.direction === 'asc' ? asc(column) : desc(column);
+  return filters.direction === 'asc' ? asc(column) : desc(column);
 };
