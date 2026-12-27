@@ -133,7 +133,6 @@ export const UserEditItem: FC<{ item: User }> = ({ item }) => {
                 class="input"
                 placeholder="Username"
                 value={item.username}
-                disabled
               />
 
               <label for="user-role" class="label">
