@@ -1,9 +1,20 @@
 import { Icon } from '@components/Icon';
-import { rolesForAccountType } from '@lib/config/user.config';
+import { userRole } from '@lib/config/user.config';
 import type { FC } from 'hono/jsx';
 
 import { PHONE_INPUT_PATTERN } from '../_helpers/query';
 import { Field } from './AccountAddForm';
+
+/**
+ * Role options for a user of an account of `accountType`: only the tier's
+ * own roles (`dealer-*` for a dealer, etc.).
+ */
+export const rolesForAccountType = (accountType: string) => {
+  const tier = accountType === 'direct-store' ? 'direct-store' : accountType;
+  return userRole
+    .flatMap((entry) => Object.entries(entry))
+    .filter(([value]) => value.startsWith(`${tier}-`));
+};
 
 /**
  * Add-user drawer for an account's manage page ("Users" tab).
