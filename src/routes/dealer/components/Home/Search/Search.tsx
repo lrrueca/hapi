@@ -1,7 +1,7 @@
 import { Icon } from '@components/Icon';
 import Drawer from './Drawer';
 
-const SearchBar = () => {
+const Search = () => {
   return (
     <div class="flex w-full items-center justify-end gap-3" x-data>
       {/* search */}
@@ -33,4 +33,4 @@ const SearchBar = () => {
   );
 };
 
-export default SearchBar;
+export default Search;
