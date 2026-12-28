@@ -93,7 +93,7 @@ const RemoveButton: FC = () => {
 
 const OrderItem: FC = () => {
   return (
-    <div class="flex items-start gap-4 rounded-md border border-zinc-200 p-4">
+    <div class="bg-base-100 flex items-start gap-4 rounded-md border border-gray-200 p-4">
       <Image />
       <Product />
     </div>

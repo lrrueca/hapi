@@ -1,6 +1,6 @@
 const Record = () => {
   return (
-    <div class="rounded-md border border-zinc-200 p-4">
+    <div class="bg-base-100 rounded-md border border-gray-200 p-4">
       <div class="flex items-start justify-between">
         <div class="divide-base-300 w-full space-y-4 divide-y">
           <div class="flex flex-col space-y-2 pb-4">
@@ -9,7 +9,7 @@ const Record = () => {
 
             {/* Order status */}
             <div
-              class="badge badge-sm rounded border bg-zinc-200 text-gray-500"
+              class="badge badge-sm rounded border bg-gray-200 text-gray-500"
               x-text="record.orderStatus"
             ></div>
           </div>

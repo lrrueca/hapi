@@ -9,7 +9,8 @@ const scrollbarHide = css`
 `;
 
 const activeTab = css`
-  background-color: var(--color-zinc-100);
+  background-color: var(--color-white);
+  border: thin solid var(--color-gray-300);
   color: var(--gray-500);
   border-radius: 0.325rem;
 `;

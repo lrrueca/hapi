@@ -5,7 +5,7 @@ const Search = () => {
   return (
     <div class="flex w-full items-center justify-end gap-3" x-data>
       {/* search */}
-      <div class="flex w-full items-center gap-2 rounded border border-zinc-300 bg-white pr-0 pl-4 sm:max-w-80">
+      <div class="flex w-full items-center gap-2 rounded border border-gray-300 bg-white pr-0 pl-4 sm:max-w-80">
         <input
           type="text"
           placeholder="Search products..."

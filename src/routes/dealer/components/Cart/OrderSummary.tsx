@@ -1,6 +1,6 @@
 const OrderSummary = () => {
   return (
-    <div class="card bg-base-100 border border-zinc-200">
+    <div class="card bg-base-100 border border-gray-200">
       <div class="card-body p-5">
         <h2 class="mb-4 text-lg font-medium">Order Summary</h2>
 

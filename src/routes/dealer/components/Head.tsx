@@ -20,7 +20,7 @@ const Cart: FC = () => {
     >
       Cart{' '}
       <span
-        class="badge badge-sm border bg-zinc-200"
+        class="badge badge-sm border bg-gray-200"
         x-text="$store.cart.countItems()"
       ></span>
     </a>
@@ -37,7 +37,7 @@ const Logout: FC = () => {
 
 const Head: FC = () => {
   return (
-    <div class="mb-4 border-b border-b-zinc-200 py-4">
+    <div class="bg-base-100 border-b border-b-gray-200 py-4">
       <div class="wrap">
         <div class="flex items-center justify-between">
           <Brand />

@@ -12,7 +12,9 @@ const statusOptions = _.map(orderStatusOptions[0], (v, k) => {
 
 const StatusOptions = () => {
   return (
-    <div class={cx('scrollbar-hide overflow-x-auto', styles.scrollbarHide)}>
+    <div
+      class={cx('scrollbar-hide overflow-x-auto pt-1', styles.scrollbarHide)}
+    >
       <div
         class="tabs tabs-sm flex-nowrap gap-2 lg:gap-4"
         x-data={JSON.stringify({ statusOptions })}
@@ -25,7 +27,10 @@ const StatusOptions = () => {
                 <template x-if="$store.orders.activeTab === null">
                   <a
                     role="tab"
-                    class={cx('tab px-2 text-nowrap', styles.activeTab)}
+                    class={cx(
+                      'tab border border-gray-50 px-2 text-nowrap',
+                      styles.activeTab,
+                    )}
                   >
                     All Orders
                   </a>
@@ -34,7 +39,7 @@ const StatusOptions = () => {
                   <a
                     role="tab"
                     x-on:click="$store.orders.setActiveTab(null)"
-                    class="tab cursor-pointer px-2 text-nowrap"
+                    class="tab cursor-pointer border border-gray-50 px-2 text-nowrap"
                   >
                     All Orders
                   </a>
@@ -48,7 +53,10 @@ const StatusOptions = () => {
                 <template x-if="$store.orders.activeTab === item.value">
                   <a
                     role="tab"
-                    class={cx('tab px-2 text-nowrap', styles.activeTab)}
+                    class={cx(
+                      'tab border border-gray-50 px-2 text-nowrap',
+                      styles.activeTab,
+                    )}
                     x-text="item.label"
                   ></a>
                 </template>
@@ -56,7 +64,7 @@ const StatusOptions = () => {
                   <a
                     role="tab"
                     x-on:click="$store.orders.setActiveTab(item.value)"
-                    class="tab cursor-pointer px-2 text-nowrap"
+                    class="tab cursor-pointer border border-gray-50 px-2 text-nowrap"
                     x-text="item.label"
                   ></a>
                 </template>
