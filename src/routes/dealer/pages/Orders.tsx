@@ -30,6 +30,22 @@ const Search = () => {
   );
 };
 
+const LoadMoreButton = () => {
+  return (
+    <template x-if="!$store.status.isLoading() && !$store.status.isError() && $store.orders.hasMore">
+      <div class="flex justify-center">
+        <button
+          type="button"
+          class="btn btn-ghost rounded font-normal"
+          x-on:click="$store.orders.searchOrders(true)"
+        >
+          Load More
+        </button>
+      </div>
+    </template>
+  );
+};
+
 const Orders = () => {
   return (
     <Layout>
@@ -50,6 +66,7 @@ const Orders = () => {
             </template>
           </div>
         </template>
+        <LoadMoreButton />
         <Status />
       </div>
       <script src="/orders.js" type="module" defer></script>

@@ -8,8 +8,10 @@ document.addEventListener('alpine:init', () => {
     records: [],
     activeTab: null,
     query: '',
+    hasMore: false,
+    nextCursor: null,
 
-    async searchOrders() {
+    async searchOrders(loadMore = false) {
       const status = Alpine.store('status');
 
       if (status.isLoading()) return;
@@ -22,9 +24,16 @@ document.addEventListener('alpine:init', () => {
           status: this.activeTab,
         });
 
-        const { orders } = resp.data.data;
+        const { orders, nextCursor, hasMore } = resp.data.data;
 
-        this.records = orders;
+        this.nextCursor = nextCursor;
+        this.hasMore = hasMore;
+
+        if (loadMore) {
+          this.records.push(...orders);
+        } else {
+          this.records = orders;
+        }
 
         status.reset();
       } catch (err) {
