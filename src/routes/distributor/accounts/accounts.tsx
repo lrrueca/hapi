@@ -100,8 +100,7 @@ accountsRouter.get('/', async (c) => {
       <DashboardHeader header="Account Management" icon="ph:address-book" />
       <AccountToolbar filters={filters} />
       <AccountList items={result.items} />
-      <Pagination
-        page={result.page}
+      <Pagination page={result.page}
         total={result.total}
         pageSize={PAGE_SIZE}
         hrefFor={(targetPage) => {
