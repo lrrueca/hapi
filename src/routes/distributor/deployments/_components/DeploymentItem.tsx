@@ -7,34 +7,31 @@ import { DeploymentEditItem } from './DeploymentEditItem';
 export const DeploymentItem: FC<{ item: DeploymentWithAccounts }> = ({
   item,
 }) => {
-  const { deployment, origin, destination, freezers, receivedCount } = item;
+  const { deployment, destination, freezers, receivedCount } = item;
 
   return (
     <>
-      <li class="deployment-item">
-        <div class="wrapper">
+      <li class="item-row">
+        <div class="item-body">
           <div>
-            <div class="list-label border-none">Deployment Date:</div>
-            <div>{String(deployment.deploymentDate)}</div>
-            <div class="list-label">Id: {deployment.id}</div>
-            <div class="value-highlight">{destination?.name}</div>
-
-            <div class="flex flex-row gap-2 border-t border-gray-200">
-              <span>
-                <div class="list-label border-none">Status:</div>
-                <div>{_.startCase(deployment.status)}</div>
-              </span>
-            </div>
+            <div class="item-label">Deployment Date:</div>
+            <div class="item-value">{String(deployment.deploymentDate)}</div>
+            <div class="item-label item-label-id">Id: {deployment.id}</div>
+            <div class="item-value item-value-highlight">{destination?.name}</div>
+            <div class="item-label">Status:</div>
+            <div class="item-value">{_.startCase(deployment.status)}</div>
           </div>
           <div>
-            <div class="list-label">Freezers:</div>
-            <div>{`${receivedCount} / ${freezers.length} received`}</div>
-            <div class="list-label">Address:</div>
-            <div>{deployment.destinationAddressLine1}</div>
-            <div>{deployment.destinationAddressLine2}</div>
+            <div class="item-label">Freezers:</div>
+            <div class="item-value">{`${receivedCount} / ${freezers.length} received`}</div>
+            <div class="item-label">Phone:</div>
+            <div class="item-value">{destination?.phone}</div>
+            <div class="item-label">Address:</div>
+            <div class="item-value">{deployment.destinationAddressLine1}</div>
+            <div class="item-value">{deployment.destinationAddressLine2}</div>
           </div>
         </div>
-        <div class="actions">
+        <div class="item-actions">
           <span class="tooltip" data-tip="Edit">
             <label for={`deployment-edit-form-${deployment.id}`}>
               <Icon icon="ph:note-pencil" />
