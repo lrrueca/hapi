@@ -9,29 +9,29 @@ export const UserItem: FC<{ item: UserWithAccount }> = ({ item }) => {
 
   return (
     <>
-      <li class="user-item">
-        <div class="wrapper">
+      <li class="item-row">
+        <div class="item-body">
           <div>
-            <div class="list-label list-label-id">{`Id: ${user.id}`}</div>
-            <div class="value-highlight">
+            <div class="item-label item-label-id">{`Id: ${user.id}`}</div>
+            <div class="item-value item-value-highlight">
               {`${user.firstName} ${user.middleName || ''} ${user.lastName}`.trim()}
             </div>
-            <div class="list-label">Role:</div>
-            <div>{_.startCase(user.role)}</div>
-            <div class="list-label">Status:</div>
-            <div>{user.isActive === true ? 'Active' : 'Idle'}</div>
-            <div class="list-label">Account:</div>
-            <div>{account?.name}</div>
+            <div class="item-label">Role:</div>
+            <div class="item-value">{_.startCase(user.role)}</div>
+            <div class="item-label">Status:</div>
+            <div class="item-value">{user.isActive === true ? 'Active' : 'Idle'}</div>
+            <div class="item-label">Account:</div>
+            <div class="item-value">{account?.name}</div>
           </div>
           <div>
-            <div class="list-label">Phone:</div>
-            <div>{user.phone}</div>
-            <div class="list-label">Address:</div>
-            <div>{user.addressLine1}</div>
-            <div>{user.addressLine2}</div>
+            <div class="item-label">Phone:</div>
+            <div class="item-value">{user.phone}</div>
+            <div class="item-label">Address:</div>
+            <div class="item-value">{user.addressLine1}</div>
+            <div class="item-value">{user.addressLine2}</div>
           </div>
         </div>
-        <div class="actions">
+        <div class="item-actions">
           <span class="tooltip" data-tip="Edit">
             <label for={`user-edit-form-${user.id}`}>
               <Icon icon="ph:note-pencil" />
