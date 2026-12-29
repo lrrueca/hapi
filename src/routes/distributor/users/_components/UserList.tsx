@@ -5,7 +5,7 @@ import { UserItem } from "./UserItem";
 export const UserList: FC<{ items: UserWithAccount[] }> = ({ items }) => {
   return (
     <>
-      <ul class="user-list">
+      <ul id="user-list" class="item-list">
         {items.map((item) => (
           <UserItem item={item} />
         ))}
