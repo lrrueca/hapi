@@ -7,7 +7,7 @@ export const PulloutList: FC<{ items: PulloutWithAccounts[] }> = ({
 }) => {
   return (
     <>
-      <ul class="pullout-list">
+      <ul class="item-list">
         {items.map((item) => (
           <PulloutItem item={item} />
         ))}
