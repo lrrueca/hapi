@@ -3,7 +3,7 @@ import styles from './Product.styles';
 
 const Image = () => {
   return (
-    <figure class="relative h-full w-full rounded bg-zinc-100">
+    <figure class="relative h-full w-full rounded bg-gray-50">
       <img
         x-bind:src="product.imageUrl"
         alt="Product"

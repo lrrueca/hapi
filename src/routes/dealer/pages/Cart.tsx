@@ -7,7 +7,7 @@ const Cart = () => {
   return (
     <Layout>
       <div x-init="$store.cart.fetchItems()">
-        <div class="mb-4 font-medium">My Cart</div>
+        <div class="mb-4 text-2xl font-medium">My Cart</div>
         <template x-if="$store.status.isIdle()">
           <div>
             <div class="mb-4 flex flex-col gap-4 lg:flex-row">

@@ -5,7 +5,7 @@ import Options from './Options';
 
 const Header = () => {
   return (
-    <div class="flex items-center justify-between border-b border-zinc-200 px-5 py-4">
+    <div class="flex items-center justify-between border-b border-gray-200 px-5 py-4">
       <div>
         <div class="font-semibold">Filters</div>
         <div class="text-base-content/50 mt-0.5 text-xs">

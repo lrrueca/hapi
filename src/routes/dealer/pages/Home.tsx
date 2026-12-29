@@ -26,20 +26,22 @@ const Home = () => {
     <Layout>
       <div x-init="$store.catalog.searchProducts()">
         <div class="mb-4 flex flex-col gap-4">
-          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div class="font-medium">Product Catalog</div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mb-4">
+            <div class="text-2xl font-medium">Product Catalog</div>
             <Search />
           </div>
           <Categories />
         </div>
-        <div
-          id="product-catalog"
-          class="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-        >
-          <template x-for="product in $store.catalog.products" key="product.id">
-            <Product />
-          </template>
-        </div>
+        <template x-if="$store.status.isIdle()">
+          <div class="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <template
+              x-for="product in $store.catalog.products"
+              key="product.id"
+            >
+              <Product />
+            </template>
+          </div>
+        </template>
         <LoadMoreButton />
         <Status />
       </div>
