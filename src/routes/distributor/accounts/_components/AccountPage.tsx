@@ -10,7 +10,7 @@ export const AccountPage: FC<{
   item: { account: Account; users: User[]; freezers: ManageFreezer[] };
 }> = ({ item }) => {
   return (
-    <div id="account-page">
+    <div id="account-page" class="min-w-70">
       <div class="tabs tabs-box">
         {/* details-section */}
         <input
