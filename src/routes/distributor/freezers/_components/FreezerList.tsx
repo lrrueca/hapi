@@ -7,7 +7,7 @@ export const FreezerList: FC<{ items: FreezerDataProps[] }> = ({
 }) => {
   return (
     <>
-      <ul class="freezer-list">
+      <ul id="freezer-list" class="item-list">
         {items.map((item) => (
           <FreezerItem item={item} />
         ))}
