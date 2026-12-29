@@ -21,11 +21,11 @@ const formatDate = (value: Date | string): string => {
 export const AccountDetails: FC<{ item: Account }> = ({ item }) => {
   return (
     <>
-      <div id={`account-details-${item.id}`} class="account-item">
+      <div id={`account-details-${item.id}`} class="item-row">
         {/* account details */}
-        <div class="wrapper">
-          <div class="basis-1/2">
-            <div class="list-label list-label-id border-none">
+        <div class="item-body">
+          <div>
+            <div class="item-label item-label-id">
               {`Id: ${item.id}`}
               <span
                 class="tooltip tooltip-top tooltip-start ml-2"
@@ -35,27 +35,27 @@ export const AccountDetails: FC<{ item: Account }> = ({ item }) => {
               </span>
             </div>
 
-            <div class="value value-highlight">{item.name}</div>
-            <div class="value">{`${_.startCase(item.type)} \u00b7 ${item.isActive === true ? 'Active' : 'Idle'}`}</div>
+            <div class="item-value item-value-highlight">{item.name}</div>
+            <div class="item-value">{`${_.startCase(item.type)} \u00b7 ${item.isActive === true ? 'Active' : 'Idle'}`}</div>
           </div>
-          <div class="basis-1/2 border-t border-gray-200 md:border-none">
-            <div class="list-label border-none">Phone:</div>
-            <div class="value">{item.phone || '-'}</div>
-            <div class="list-label">Address:</div>
-            <div class="value">{item.addressLine1 || '-'}</div>
-            <div class="value">{item.addressLine2 || '-'}</div>
-            <div class="list-label">SAP Code:</div>
-            <div class="value break-all">{item.sapCode || '-'}</div>
-            <div class="list-label">ISR Code:</div>
-            <div class="value break-all">{item.isrCode || '-'}</div>
-            <div class="list-label">Date Start:</div>
-            <div class="value">{formatDate(item.createdAt)}</div>
-            <div class="list-label">Updated At:</div>
-            <div class="value">{formatDate(item.updatedAt)}</div>
+          <div>
+            <div class="item-label">Phone:</div>
+            <div class="item-value">{item.phone || '-'}</div>
+            <div class="item-label">Address:</div>
+            <div class="item-value">{item.addressLine1 || '-'}</div>
+            <div class="item-value">{item.addressLine2 || '-'}</div>
+            <div class="item-label">SAP Code:</div>
+            <div class="item-value">{item.sapCode || '-'}</div>
+            <div class="item-label">ISR Code:</div>
+            <div class="item-value">{item.isrCode || '-'}</div>
+            <div class="item-label">Date Start:</div>
+            <div class="item-value">{formatDate(item.createdAt)}</div>
+            <div class="item-label">Updated At:</div>
+            <div class="item-value">{formatDate(item.updatedAt)}</div>
           </div>
         </div>
         {/* actions */}
-        <div class="flex gap-3 border-t border-gray-200 py-3 *:flex *:items-center *:justify-center">
+        <div class="item-actions">
           {item.type === 'dealer' && (
             <label
               for={`drawer-add-hapistore-form-${item.id}`}
