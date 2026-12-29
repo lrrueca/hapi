@@ -10,9 +10,9 @@ import { AccountItem } from './AccountItem';
  */
 export const AccountList: FC<{ items: Account[] }> = ({ items }) => {
   return (
-    <ul id="account-list" class="account-list">
+    <ul id="account-list" class="item-list">
       {items.length === 0 ? (
-        <li class="account-item px-4 py-6 text-center text-gray-500">
+        <li class="item-row item-row-none">
           No accounts found.
         </li>
       ) : (
