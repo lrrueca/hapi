@@ -9,41 +9,41 @@ export const FreezerItem: FC<{ item: FreezerDataProps }> = ({ item }) => {
 
   return (
     <>
-      <li class="freezer-item">
-        <div class="wrapper">
+      <li class="item-row">
+        <div class="item-body">
           <div>
-            <div class="list-label list-label-id">{`ID: ${freezer.id}`}</div>
-            <div class="value-highlight">
+            <div class="item-label item-label-id">{`ID: ${freezer.id}`}</div>
+            <div class="item-value item-value-highlight">
               {`${_.startCase(freezer.brand)} - ${_.startCase(freezer.model)}`}
             </div>
-            <div class="list-label">Barcode:</div>
-            <div>{freezer.barcode}</div>
-            <div class="list-label">Capacity Unit:</div>
-            <div>{`${freezer.capacity}${freezer.unit}`}</div>
-            <div class="list-label">Year Model:</div>
-            <div>{freezer.yearModel}</div>
-            <div class="list-label">Status:</div>
-            <div>{deployment.date ? 'Deployed' : 'Not Deployed'}</div>
-            <div class="list-label">Deployment Date:</div>
-            <div>{deployment.date}</div>
+            <div class="item-label">Barcode:</div>
+            <div class="item-value">{freezer.barcode}</div>
+            <div class="item-label">Capacity Unit:</div>
+            <div class="item-value">{`${freezer.capacity}${freezer.unit}`}</div>
+            <div class="item-label">Year Model:</div>
+            <div class="item-value">{freezer.yearModel}</div>
+            <div class="item-label">Status:</div>
+            <div class="item-value">{deployment.date ? 'Deployed' : 'Not Deployed'}</div>
+            <div class="item-label">Deployment Date:</div>
+            <div class="item-value">{deployment.date}</div>
           </div>
           <div>
-            <div class="list-label">Account:</div>
-            <div>{account.name}</div>
-            <div class="list-label">Account ID:</div>
-            <div>{account.id}</div>
-            <div class="list-label">Account Type:</div>
-            <div>{_.startCase(account.type)}</div>
-            <div class="list-label">Status:</div>
-            <div>{account.isActive ? 'Active' : 'Idle'}</div>
-            <div class="list-label">Address:</div>
-            <div>{account.addressLine1}</div>
-            <div>{account.addressLine2}</div>
-            <div class="list-label">Phone:</div>
-            <div>{account.phone}</div>
+            <div class="item-label">Account:</div>
+            <div class="item-value">{account.name}</div>
+            <div class="item-label">Account ID:</div>
+            <div class="item-value">{account.id}</div>
+            <div class="item-label">Account Type:</div>
+            <div class="item-value">{_.startCase(account.type)}</div>
+            <div class="item-label">Status:</div>
+            <div class="item-value">{account.isActive ? 'Active' : 'Idle'}</div>
+            <div class="item-label">Phone:</div>
+            <div class="item-value">{account.phone}</div>
+            <div class="item-label">Address:</div>
+            <div class="item-value">{account.addressLine1}</div>
+            <div class="item-value">{account.addressLine2}</div>
           </div>
         </div>
-        <div class="actions">
+        <div class="item-actions">
           <span class="tooltip" data-tip="Edit">
             <label for={`freezer-edit-form-${freezer.id}`}>
               <Icon icon="ph:note-pencil" />
