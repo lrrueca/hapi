@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import api from './api';
-import { Home, Cart, Scan, Orders } from './pages';
+import { Home, Cart, Scan, Orders, OrderDetails } from './pages';
+import orderDetails from './handlers/order.details';
 
 const routes = new Hono();
 
@@ -21,5 +22,7 @@ routes.get('/scan', async (c) => {
 routes.get('/orders', async (c) => {
   return c.render(<Orders />, { title: 'Dealer | Orders' });
 });
+
+routes.get('/orders/:orderId', orderDetails);
 
 export default routes;

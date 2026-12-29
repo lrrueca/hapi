@@ -5,7 +5,13 @@ const Record = () => {
         <div class="divide-base-300 w-full space-y-4 divide-y">
           <div class="flex flex-col space-y-2 pb-4">
             {/* Order ID */}
-            <span class="font-semibold" x-text="record.id"></span>
+            <div>
+              <a
+                x-bind:href="`/dealer/orders/${record.id}`"
+                class="font-semibold"
+                x-text="record.id"
+              ></a>
+            </div>
 
             {/* Order status */}
             <div
