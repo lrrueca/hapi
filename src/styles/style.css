@@ -2,56 +2,57 @@
 @import '@fontsource/poppins/500.css';
 @import '@fontsource/poppins/600.css';
 
-@layer theme, base, components, app, mgt, utilities;
+@layer theme, base, components, app, mgt, lib, utilities;
 
 @import 'tailwindcss';
 @import './app.css';
 @import './mgt.css' layer(mgt);
+@import './item.css' layer(lib);
 
 @plugin 'daisyui' {
-    themes: light --default;
+  themes: light --default;
 }
 
 @theme {
-    --font-sans: 'Poppins', sans-serif;
+  --font-sans: 'Poppins', sans-serif;
 
-    /* Fluid type scale — one fluid base, everything else is a ratio of it.
+  /* Fluid type scale — one fluid base, everything else is a ratio of it.
        --text-base grows 15px → 16px from the 320px minimum viewport to
        1280px, then caps; the other sizes follow automatically. To retune the
        whole scale, change only --text-base. Line-heights are unitless ratios
        (Tailwind's defaults, expressed relative to each size). Only sizes
        actually used in the codebase are defined — add one ratio line if a
        larger size is ever needed. */
-    --text-base: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
-    --text-base--line-height: 1.5;
+  --text-base: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
+  --text-base--line-height: 1.5;
 
-    --text-xs: calc(var(--text-base) * 0.75);
-    --text-xs--line-height: 1.33;
-    --text-sm: calc(var(--text-base) * 0.875);
-    --text-sm--line-height: 1.43;
-    --text-lg: calc(var(--text-base) * 1.125);
-    --text-lg--line-height: 1.56;
-    --text-xl: calc(var(--text-base) * 1.25);
-    --text-xl--line-height: 1.4;
-    --text-2xl: calc(var(--text-base) * 1.5);
-    --text-2xl--line-height: 1.33;
+  --text-xs: calc(var(--text-base) * 0.75);
+  --text-xs--line-height: 1.33;
+  --text-sm: calc(var(--text-base) * 0.875);
+  --text-sm--line-height: 1.43;
+  --text-lg: calc(var(--text-base) * 1.125);
+  --text-lg--line-height: 1.56;
+  --text-xl: calc(var(--text-base) * 1.25);
+  --text-xl--line-height: 1.4;
+  --text-2xl: calc(var(--text-base) * 1.5);
+  --text-2xl--line-height: 1.33;
 }
 
 @layer base {
-    body {
-        @apply text-gray-500;
-    }
+  body {
+    @apply text-gray-500;
+  }
 }
 
 @layer utilities {
-    .no-spinner::-webkit-inner-spin-button,
-    .no-spinner::-webkit-outer-spin-button {
-        -webkit-appearance: none;
-        margin: 0;
-    }
+  .no-spinner::-webkit-inner-spin-button,
+  .no-spinner::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
 
-    .no-spinner {
-        -moz-appearance: textfield;
-        appearance: textfield;
-    }
+  .no-spinner {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
 }
