@@ -2,16 +2,12 @@ import { Icon } from '@components/Icon';
 import type { FC } from 'hono/jsx';
 import _ from 'lodash';
 
-/**
- * A single account row in the list. The row only links through to the
- * account's manage page — deploy / edit / delete all live there.
- */
 export const AccountItem: FC<{ item: Account }> = ({ item }) => {
   return (
-    <li class="account-item">
-      <div class="wrapper">
+    <li class="item-row">
+      <div class="item-body">
         <div>
-          <div class="list-label list-label-id flex flex-row items-center">
+          <div class="item-label item-label-id">
             {`Id: ${item.id}`}
             <span
               class="tooltip tooltip-top tooltip-start ml-2"
@@ -20,18 +16,18 @@ export const AccountItem: FC<{ item: Account }> = ({ item }) => {
               <Icon icon="ph:copy-simple" width="16" />
             </span>
           </div>
-          <div class="value-highlight">{item.name}</div>
-          <div>{`${_.startCase(item.type)} \u00b7 ${item.isActive === true ? 'Active' : 'Idle'}`}</div>
+          <div class="item-value item-value-highlight">{item.name}</div>
+          <div class="item-value">{`${_.startCase(item.type)} \u00b7 ${item.isActive === true ? 'Active' : 'Idle'}`}</div>
         </div>
         <div>
-          <div class="list-label">Address:</div>
-          <div>{item.addressLine1 || '-'}</div>
-          <div>{item.addressLine2 || '-'}</div>
-          <div class="list-label">Phone:</div>
-          <div>{item.phone || '-'}</div>
+          <div class="item-label">Phone:</div>
+          <div class="item-value">{item.phone || '-'}</div>
+          <div class="item-label">Address:</div>
+          <div class="item-value">{item.addressLine1 || '-'}</div>
+          <div class="item-value">{item.addressLine2 || '-'}</div>
         </div>
       </div>
-      <div class="actions">
+      <div class="item-actions">
         <a
           href={`/distributor/accounts/${item.id}/manage`}
           class="tooltip tooltip-top tooltip-start"
