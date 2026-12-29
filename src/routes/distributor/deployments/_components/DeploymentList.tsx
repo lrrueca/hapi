@@ -7,7 +7,7 @@ export const DeploymentList: FC<{ items: DeploymentWithAccounts[] }> = ({
 }) => {
   return (
     <>
-      <ul class="deployment-list">
+      <ul class="item-list">
         {items.map((item) => (
           <DeploymentItem item={item} />
         ))}
