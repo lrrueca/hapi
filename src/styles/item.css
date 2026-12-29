@@ -1,0 +1,65 @@
+/* ==============================================
+ * item-listing
+ * ==============================================
+ */
+:where(.item-list) {
+  @apply grid grid-cols-1 gap-4;
+}
+
+/* ==============================================
+ * item-rows
+ * ==============================================
+ */
+:where(.item-row) {
+  @apply bg-base-100 rounded p-4 pb-0;
+}
+
+:where(.item-row-none) {
+  @apply px-4 py-6 text-center text-gray-500;
+}
+
+:where(.item-body) {
+  @apply *:basis-1/2;
+  @apply flex flex-col md:flex-row md:gap-4;
+}
+
+:where(.item-actions) {
+  @apply flex h-16 flex-row items-center gap-2;
+  @apply border-t border-gray-200;
+}
+
+/* ==============================================
+ * item-labels
+ * ==============================================
+ */
+:where(.item-label) {
+  @apply border-t border-gray-200 text-sm font-normal;
+
+  &:where(:first-of-type) {
+    @apply md:border-none;
+  }
+}
+
+:where(.item-label-id) {
+  @apply flex flex-row items-center border-none text-[0.75rem] md:text-sm;
+}
+
+/* ==============================================
+ * item-values
+ * ==============================================
+ */
+:where(.item-value) {
+  @apply text-base font-medium text-gray-500;
+}
+
+:where(.item-value-highlight) {
+  @apply text-xl font-semibold text-gray-700;
+}
+
+/* ==============================================
+ * mixins
+ * ==============================================
+ */
+:where(.item-label, .item-value) {
+  @apply leading-8 text-balance;
+}
