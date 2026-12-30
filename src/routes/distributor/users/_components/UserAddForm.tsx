@@ -1,6 +1,9 @@
 import { Icon } from '@components/Icon';
 import { userRole } from '@lib/config/user.config';
+import { PHONE_INPUT_PATTERN } from '@lib/config/phone.config';
 import type { FC } from 'hono/jsx';
+
+import { Field } from './Field';
 
 // Roles for the logged-in distributor's own account only:
 // distributor-admin and distributor-user. The handler re-checks the
@@ -9,20 +12,35 @@ const DISTRIBUTOR_ROLES = userRole
   .flatMap((entry) => Object.entries(entry))
   .filter(([value]) => value.startsWith('distributor-'));
 
+/**
+ * Add-user drawer for the logged-in distributor's own account.
+ *
+ * Wired to `POST /distributor/users` via HTMX: the response is the
+ * refreshed `#user-list-wrap` swapped in place. The handler creates the
+ * user and its `access` link in one transaction. No password is
+ * collected here: the backend assigns the default password
+ * (bcrypt-hashed, from the `DEFAULT_USER_PASSWORD` env variable) and
+ * the user changes it after first login. Validation errors render
+ * per-field through `account-form.js`, the same handlers as the
+ * account forms.
+ */
 export const UserAddForm: FC = () => {
+  const drawerId = 'drawer-add-user-form';
+  const fieldId = (name: string) => `${name}-user`;
+
   return (
     <div class="drawer drawer-end">
-      <input id="drawer-add-user-form" type="checkbox" class="drawer-toggle" />
+      <input id={drawerId} type="checkbox" class="drawer-toggle" />
       <div class="drawer-side">
         <label
-          for="drawer-add-user-form"
+          for={drawerId}
           aria-label="close sidebar"
           class="drawer-overlay"
         />
         <div class="menu bg-base-200 relative min-h-full w-full p-4 sm:w-80">
           <div class="absolute right-0 w-min">
             <label
-              for="drawer-add-user-form"
+              for={drawerId}
               class="btn btn-ghost hover:[box-shadow:none] hover:[outline:none] hover:[background:none] hover:[border:none]"
             >
               <Icon icon="ph:x" />
@@ -41,112 +59,101 @@ export const UserAddForm: FC = () => {
               // body with `new Function()` and resolves identifiers
               // against the global scope.
               'hx-on::before:swap': 'accountForm.onBeforeSwap(event)',
-              'hx-on::after:request':
-                "accountForm.onAfterSubmitAdd(event, 'drawer-add-user-form')",
+              'hx-on::after:request': `accountForm.onAfterSubmitAdd(event, '${drawerId}')`,
+              // Single colon: binds to the native DOM `input` event directly
+              // (double-colon `hx-on::input` would mean the htmx event
+              // `htmx:input`, which does not exist). The event bubbles, so a
+              // listener on the form catches edits to every child input.
               'hx-on:input': 'accountForm.onFieldInput(event)',
             }}
           >
             <fieldset class="fieldset bg-base-200 border-base-300 rounded-box mt-10 w-full border p-4">
               <legend class="fieldset-legend">Add User</legend>
 
-              <label for="user-first-name" class="label">
-                First Name
-              </label>
-              <input
-                id="user-first-name"
+              <Field
+                id={fieldId('firstName')}
                 name="firstName"
-                type="text"
-                class="input"
+                label="First Name"
                 placeholder="First Name"
+                maxlength={255}
+                autocomplete="given-name"
                 required
               />
-
-              <label for="user-middle-name" class="label">
-                Middle Name
-              </label>
-              <input
-                id="user-middle-name"
+              <Field
+                id={fieldId('middleName')}
                 name="middleName"
-                type="text"
-                class="input"
+                label="Middle Name"
                 placeholder="Middle Name"
+                maxlength={255}
+                autocomplete="additional-name"
               />
-
-              <label for="user-last-name" class="label">
-                Last Name
-              </label>
-              <input
-                id="user-last-name"
+              <Field
+                id={fieldId('lastName')}
                 name="lastName"
-                type="text"
-                class="input"
+                label="Last Name"
                 placeholder="Last Name"
+                maxlength={255}
+                autocomplete="family-name"
                 required
               />
-
-              <label for="user-address-line-1" class="label">
-                Address Line 1
-              </label>
-              <input
-                id="user-address-line-1"
+              <Field
+                id={fieldId('addressLine1')}
                 name="addressLine1"
-                type="text"
-                class="input"
-                placeholder="Address Line 1"
+                label="Address Line 1"
+                placeholder="House No., Block No., Street"
+                maxlength={255}
+                minlength={5}
+                autocomplete="street-address"
                 required
               />
-
-              <label for="user-address-line-2" class="label">
-                Address Line 2
-              </label>
-              <input
-                id="user-address-line-2"
+              <Field
+                id={fieldId('addressLine2')}
                 name="addressLine2"
-                type="text"
-                class="input"
+                label="Address Line 2"
                 placeholder="Town, City, Province, Region"
+                maxlength={255}
+                minlength={5}
+                autocomplete="address-line2"
                 required
               />
-
-              <label for="user-phone-no" class="label">
-                Phone No.
-              </label>
-              <input
-                id="user-phone-no"
+              <Field
+                id={fieldId('phone')}
                 name="phone"
+                label="Phone"
                 type="tel"
-                class="input"
-                placeholder="Phone no."
+                placeholder="+63 9XX-XXX-XXXX"
+                pattern={PHONE_INPUT_PATTERN}
+                maxlength={32}
+                autocomplete="tel"
                 required
               />
-
-              <label for="user-username" class="label">
-                Username
-              </label>
-              <input
-                id="user-username"
+              <Field
+                id={fieldId('username')}
                 name="username"
-                type="text"
-                class="input"
+                label="Username"
                 placeholder="Username"
+                maxlength={255}
+                autocomplete="username"
                 required
               />
 
-              <label for="user-role" class="label">
-                Role
-              </label>
-
-              <select id="user-role" name="role" class="select">
-                <option selected disabled>
-                  Select User Role
+              <Field
+                id={fieldId('role')}
+                name="role"
+                label="Role"
+                type="select"
+                placeholder=""
+                required
+              >
+                <option value="" disabled selected>
+                  Select a role
                 </option>
                 {DISTRIBUTOR_ROLES.map(([value, label]) => (
-                  <option key={value} value={value}>
+                  <option value={value} key={value}>
                     {label}
                   </option>
                 ))}
-              </select>
-
+              </Field>
 
               <div class="mt-2 flex flex-row items-center gap-4">
                 <button type="reset" class="btn btn-outline min-w-0 flex-1">
