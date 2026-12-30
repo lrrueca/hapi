@@ -46,7 +46,7 @@ document.addEventListener('alpine:init', () => {
 
       try {
         const resp = await axios.post('/dealer/api/fetch-cart-items', {
-          items: this.items,
+          items: _.map(this.items, (x) => _.pick(x, ['id', 'quantity'])),
         });
 
         const { items } = resp.data.data;
@@ -61,14 +61,14 @@ document.addEventListener('alpine:init', () => {
 
     getItemTotal(itemId) {
       const item = this.items.find((item) => item.id === itemId);
-      const total = item ? item.quantity * item.price : 0;
+      const total = item ? item.quantity * item.variation.price : 0;
 
       return formatter.format(total);
     },
 
     getCartTotal() {
       const total = this.items.reduce(
-        (acc, item) => acc + item.quantity * item.price,
+        (acc, item) => acc + item.quantity * item.variation.price,
         0,
       );
 
@@ -77,7 +77,7 @@ document.addEventListener('alpine:init', () => {
 
     formatPrice(itemId) {
       const item = this.items.find((item) => item.id === itemId);
-      const price = item ? item.quantity * item.price : 0;
+      const price = item ? item.quantity * item.variation.price : 0;
 
       return formatter.format(price);
     },
