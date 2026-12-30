@@ -48,7 +48,11 @@
     if (existing) return existing;
     var input = form.querySelector('[name="' + name + '"]');
     if (!input) return null;
-    var control = input.closest('.form-control');
+    // `Field` renders a `div.w-full` wrapper, while hand-written fields
+    // use daisyUI's `div.form-control`; accept either so error slots
+    // render under both. The `div.` prefix matters: the input itself
+    // also carries `w-full`, and `closest()` includes the element.
+    var control = input.closest('div.form-control, div.w-full');
     if (!control) return null;
     var slot = document.createElement('div');
     slot.className = 'field-error text-error mt-1 text-sm';
