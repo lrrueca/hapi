@@ -10,14 +10,12 @@ export const FreezerToolbar: FC = () => {
   return (
     <>
       <div class="px-4 place-self-center justify-self-end flex flex-row gap-2">
-        <label class="btn btn-sm btn-outline rounded-full">
-          <button>
-            <Icon icon="ph:calendar-blank" />
-          </button>
-        </label>
+        <a href="/distributor/deployments" class="btn btn-outline btn-compact rounded-full">
+          <Icon icon="ph:calendar-blank" />
+        </a>
 
         {/* search */}
-        <label class="btn btn-sm btn-outline rounded-full">
+        <label class="btn btn-outline btn-compact rounded-full">
           <button onclick="top_drawer.showModal()">
             <Icon icon="ph:sliders-horizontal" />
           </button>
@@ -135,7 +133,7 @@ export const FreezerToolbar: FC = () => {
         {/* add account button */}
         <label
           for="drawer-add-freezer-form"
-          class="btn btn-neutral btn-sm rounded-full"
+          class="btn btn-neutral btn-compact rounded-full"
         >
           <Icon icon="ph:user-circle-plus" />
         </label>
