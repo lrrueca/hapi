@@ -1,7 +1,10 @@
 import { Icon } from '@components/Icon';
 import type { FC } from 'hono/jsx';
 import _ from 'lodash';
-import type { FreezerDataProps } from '../freezers.handler';
+import {
+  FREEZER_DEPLOYMENT_STATUS_LABELS,
+  type FreezerDataProps,
+} from '../freezers.handler';
 import { FreezerEditItem } from './FreezerEditItem';
 
 export const FreezerItem: FC<{ item: FreezerDataProps }> = ({ item }) => {
@@ -23,7 +26,9 @@ export const FreezerItem: FC<{ item: FreezerDataProps }> = ({ item }) => {
             <div class="item-label">Year Model:</div>
             <div class="item-value">{freezer.yearModel}</div>
             <div class="item-label">Status:</div>
-            <div class="item-value">{deployment.date ? 'Deployed' : 'Not Deployed'}</div>
+            <div class="item-value">
+              {FREEZER_DEPLOYMENT_STATUS_LABELS[deployment.status]}
+            </div>
             <div class="item-label">Deployment Date:</div>
             <div class="item-value">{deployment.date}</div>
           </div>
