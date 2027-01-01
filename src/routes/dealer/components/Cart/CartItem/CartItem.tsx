@@ -7,7 +7,7 @@ const Image = () => {
     <figure class="h-full shrink-0">
       <img
         class="w-16 object-contain"
-        x-bind:src="item.imageUrl"
+        x-bind:src="item.variation.imageUrl"
         alt="Product"
         x-on:error="
           $el.onerror = null;
@@ -62,7 +62,7 @@ const Product = () => {
         x-text="new Intl.NumberFormat('en-PH', {
             style: 'currency',
             currency: 'PHP'
-        }).format(item.price)"
+        }).format(item.variation.price)"
       ></div>
       <div class="mb-2 flex items-center">
         <Quantity />

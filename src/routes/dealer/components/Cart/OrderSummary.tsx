@@ -7,9 +7,9 @@ const OrderSummary = () => {
         {/* Cart Items */}
         <div class="divide-base-300 flex flex-col divide-y">
           <template x-for="item in $store.cart.items">
-            <div key="item.id" class="py-6 last:pb-6 first-of-type:pt-0">
+            <div key="item.id" class="py-4 last:pb-4 first-of-type:pt-0">
               <p
-                class="mb-3 text-sm leading-relaxed font-medium"
+                class="text-sm leading-relaxed font-medium"
                 x-text="item.name"
               ></p>
 

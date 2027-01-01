@@ -1,34 +1,62 @@
+import payload from '@/lib/payload';
 import { Context } from 'hono';
 import _ from 'lodash';
-import { findProduct, getDefaultVariation } from '@lib/db/mock-products';
+import z from 'zod';
+import db, { t } from '@lib/db';
+import { eq, isNull, and, inArray } from 'drizzle-orm';
+import { alias } from 'drizzle-orm/pg-core';
+
+const schema = z.object({
+  items: z
+    .array(
+      z.object({
+        id: z.ulid(),
+        quantity: z.number(),
+      }),
+    )
+    .min(1),
+});
 
 export default async (c: Context) => {
-    let { items } = await c.req.json();
+  const data = await payload(c, schema);
 
-    /**
-     * Cart entries are keyed by base product id. Resolve each to its product
-     * plus the default variation, flattening the variation's price and photo
-     * onto the item so the Alpine cart store can total it without knowing
-     * about variations.
-     */
-    items = _.map(items, (item) => {
-        const product = findProduct(item.id);
-        if (!product) return null;
+  const product = alias(t.product, 'product');
+  const variation = alias(t.productVariation, 'variation');
 
-        const variation = getDefaultVariation(product);
+  const conditions = [
+    inArray(t.product.id, _.map(data.items, 'id')),
+    isNull(t.product.deletedAt),
+    isNull(variation.deletedAt),
+  ];
 
-        return {
-            ...product,
-            variationId: variation?.id,
-            price: variation?.price ?? 0,
-            imageUrl: variation?.imageUrl,
-            quantity: item.quantity,
-        };
-    });
+  const result = await db
+    .select()
+    .from(t.product)
+    .leftJoin(variation, eq(variation.productId, product.id))
+    .where(and(...conditions));
 
-    items = _.compact(items);
+  const items = _.values(
+    _.reduce(
+      result,
+      (acc, row) => {
+        const productId = row.product.id;
+        const quantity = _.find(data.items, { id: productId })?.quantity ?? 0;
 
-    return c.json({
-        data: { items },
-    });
+        if (!acc[productId]) {
+          acc[productId] = {
+            ...row.product,
+            quantity,
+            variation: row.variation,
+          };
+        }
+
+        return acc;
+      },
+      {} as Json,
+    ),
+  );
+
+  return c.json({
+    data: { items },
+  });
 };
