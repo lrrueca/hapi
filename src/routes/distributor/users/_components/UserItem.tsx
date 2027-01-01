@@ -37,10 +37,10 @@ export const UserItem: FC<{ item: UserWithAccount }> = ({ item }) => {
               <Icon icon="ph:note-pencil" />
             </label>
           </span>
-          <span>
+          <span class="tooltip" data-tip="Edit">
             <button
-              class="tooltip"
-              data-tip="Delete"
+              type="button"
+              aria-label="Delete"
               hx-delete={`/distributor/users/${user.id}`}
               hx-target="#user-list-wrap"
               hx-swap="outerHTML"
