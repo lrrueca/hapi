@@ -14,7 +14,8 @@ import { Field } from './Field';
  * capacity, brand, year model, and barcode.
  *
  * Wired to `POST /distributor/freezers` via HTMX: the response is the
- * refreshed `#freezer-list` swapped in place. Validation errors render
+ * refreshed `#freezer-list-wrap` (list + pagination) swapped in place.
+ * Validation errors render
  * per-field through `account-form.js`, the same handlers as the user
  * forms.
  */
@@ -43,7 +44,7 @@ export const FreezerAddForm: FC = () => {
           <form
             method="post"
             hx-post="/distributor/freezers"
-            hx-target="#freezer-list"
+            hx-target="#freezer-list-wrap"
             hx-swap="outerHTML"
             {...{
               // Behavior lives in `public/account-form.js`; these
