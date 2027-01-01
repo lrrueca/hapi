@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, ilike, isNull, or, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, ilike, isNull, ne, or, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 
 import { PAGE_SIZE } from '@lib/config/pagination.config';
@@ -539,7 +539,11 @@ export const createFreezer = async (
   return inserted[0] as unknown as Freezer;
 };
 
-/** Update a freezer's spec. Barcode is immutable after creation. */
+/**
+ * Update a freezer's spec. The barcode is editable so a mistyped
+ * entry can be corrected, but it must stay unique across every row
+ * (soft-deleted included, matching the DB unique constraint).
+ */
 export const updateFreezer = async (
   distributorAccountId: string,
   freezerId: string,
@@ -562,9 +566,14 @@ export const updateFreezer = async (
 
   const clean = validateFreezerPayload(data);
   if (clean.barcode !== existing[0].freezer.barcode) {
-    throw new ValidationError({
-      barcode: 'Barcode cannot be changed.',
-    });
+    const taken = await db
+      .select({ id: freezer.id })
+      .from(freezer)
+      .where(and(eq(freezer.barcode, clean.barcode), ne(freezer.id, freezerId)))
+      .limit(1);
+    if (taken.length > 0) {
+      throw new ValidationError({ barcode: 'Barcode is already in use.' });
+    }
   }
 
   const specChanged =
@@ -579,7 +588,11 @@ export const updateFreezer = async (
       : existing[0].freezer.variationId;
     return tx
       .update(freezer)
-      .set({ variationId, updatedAt: new Date() })
+      .set({
+        variationId,
+        barcode: clean.barcode,
+        updatedAt: new Date(),
+      })
       .where(and(eq(freezer.id, freezerId), isNull(freezer.deletedAt)))
       .returning();
   });
