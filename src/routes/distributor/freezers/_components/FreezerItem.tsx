@@ -54,8 +54,15 @@ export const FreezerItem: FC<{ item: FreezerDataProps }> = ({ item }) => {
               <Icon icon="ph:note-pencil" />
             </label>
           </span>
-          <span>
-            <button class="tooltip" data-tip="Delete">
+          <span class="tooltip" data-tip="Delete">
+            <button
+              type="button"
+              aria-label="Delete"
+              hx-delete={`/distributor/freezers/${freezer.id}`}
+              hx-target="#freezer-list-wrap"
+              hx-swap="outerHTML"
+              hx-confirm="Delete this freezer? This cannot be undone."
+            >
               <Icon icon="ph:eraser" />
             </button>
           </span>
