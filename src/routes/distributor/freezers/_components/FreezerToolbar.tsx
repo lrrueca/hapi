@@ -201,9 +201,9 @@ export const FreezerToolbar: FC<{ query: FreezerListQuery }> = ({ query }) => {
                     </select>
                   </div>
                   <div class="flex flex-col gap-2">
-                    <label for="freezer-year-model">Year Model</label>
+                    <label for="freezer-filter-year-model">Year Model</label>
                     <input
-                      id="freezer-year-model"
+                      id="freezer-filter-year-model"
                       type="number"
                       name="yearModel"
                       class="input w-full"
