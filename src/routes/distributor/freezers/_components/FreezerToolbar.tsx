@@ -61,7 +61,7 @@ export const FreezerToolbar: FC<{ query: FreezerListQuery }> = ({ query }) => {
   };
   return (
     <>
-      <div class="flex flex-row gap-2 place-self-center justify-self-end px-4">
+      <div class="flex flex-row gap-2 place-self-center justify-self-end">
         <a
           href="/distributor/deployments"
           class="btn btn-outline btn-compact tooltip tooltip-top rounded-full"
