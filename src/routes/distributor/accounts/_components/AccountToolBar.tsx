@@ -30,15 +30,15 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
   // specific type clears All; unchecking the last specific type restores
   // All, so the selection can never be empty.
   const typeAllOnChange =
-    "if (this.checked) { this.form.querySelectorAll('input[name=\"type\"]').forEach((i) => { if (i !== this) i.checked = false; }); } else { const any = [...this.form.querySelectorAll('input[name=\"type\"]')].some((i) => i !== this && i.checked); if (!any) this.form.querySelector('input[name=\"type\"][value=\"dealer\"]').checked = true; }";
+    'if (this.checked) { this.form.querySelectorAll(\'input[name="type"]\').forEach((i) => { if (i !== this) i.checked = false; }); } else { const any = [...this.form.querySelectorAll(\'input[name="type"]\')].some((i) => i !== this && i.checked); if (!any) this.form.querySelector(\'input[name="type"][value="dealer"]\').checked = true; }';
   const typeSpecificOnChange =
-    "if (this.checked) { this.form.querySelector('input[name=\"type\"][value=\"all\"]').checked = false; } else { const any = [...this.form.querySelectorAll('input[name=\"type\"]')].some((i) => i.value !== 'all' && i.checked); if (!any) this.form.querySelector('input[name=\"type\"][value=\"all\"]').checked = true; }";
+    'if (this.checked) { this.form.querySelector(\'input[name="type"][value="all"]\').checked = false; } else { const any = [...this.form.querySelectorAll(\'input[name="type"]\')].some((i) => i.value !== \'all\' && i.checked); if (!any) this.form.querySelector(\'input[name="type"][value="all"]\').checked = true; }';
 
   // Reset restores the dialog's defaults without touching the sort:
-  // search empty, account type = All, status = All, then submit so the
-  // URL and server-rendered state stay in sync.
+  // search empty, account type = All, status = All. Like the users /
+  // freezers toolbars, it does not submit, so the dialog stays open.
   const resetOnClick =
-    "const f = this.form; f.querySelector('#search-account').value = ''; f.querySelectorAll('input[name=\"type\"]').forEach((i) => { i.checked = i.value === 'all'; }); f.querySelectorAll('input[name=\"isActive\"]').forEach((i) => { i.checked = i.value === ''; }); f.submit();";
+    "const f = this.form; f.querySelector('#search-account').value = ''; f.querySelectorAll('input[name=\"type\"]').forEach((i) => { i.checked = i.value === 'all'; }); f.querySelectorAll('input[name=\"isActive\"]').forEach((i) => { i.checked = i.value === ''; });";
   const isActive = filters.isActive;
   const sort = filters.sort ?? 'createdAt';
   const direction = filters.direction ?? 'desc';
@@ -91,9 +91,7 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
             >
               {/* search */}
               <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
-                <legend class="fieldset-legend">
-                  Search
-                </legend>
+                <legend class="fieldset-legend">Search</legend>
                 <label class="input mx-auto w-full">
                   <Icon icon="ph:magnifying-glass" />
                   <input
@@ -111,9 +109,7 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
 
               {/* filters */}
               <fieldset class="fieldset bg-base-200 border-base-300 rounded-box flex w-full flex-col gap-5 border p-5">
-                <legend class="fieldset-legend">
-                  Filter
-                </legend>
+                <legend class="fieldset-legend">Filter</legend>
 
                 {/* account type (checkboxes for mobile-friendly multi-select)
                     and status (radios) both stack vertically on mobile
@@ -134,11 +130,11 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
                     makes Chrome report "label not associated with a form field". */}
                 <fieldset class="fieldset border-none p-0">
                   <legend class="label">
-                    <span class="label-text text-sm text-gray-500 font-semibold">
+                    <span class="label-text text-sm font-semibold text-gray-500">
                       Account Type
                     </span>
                   </legend>
-                  <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-2 mt-2">
+                  <div class="mt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-2">
                     <label class="label cursor-pointer gap-3 py-1 sm:w-[18ch]">
                       <input
                         type="checkbox"
@@ -186,12 +182,12 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
                     answer. Radios cannot both be checked, and a
                     third "reset" radio clears the filter. */}
                 <fieldset class="fieldset border-none p-0">
-                  <legend class="label border-t border-gray-200 w-full">
-                    <span class="label-text text-sm text-gray-500 font-semibold">
+                  <legend class="label w-full border-t border-gray-200">
+                    <span class="label-text text-sm font-semibold text-gray-500">
                       Status
                     </span>
                   </legend>
-                  <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-2 mt-2">
+                  <div class="mt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-2">
                     <label class="label cursor-pointer gap-3 py-1 sm:w-[18ch]">
                       <input
                         type="radio"
@@ -237,9 +233,7 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
 
               {/* sort */}
               <fieldset class="fieldset bg-base-200 border-base-300 rounded-box flex w-full flex-col gap-4 border p-4">
-                <legend class="fieldset-legend">
-                  Sort
-                </legend>
+                <legend class="fieldset-legend">Sort</legend>
                 <select
                   id="select-sort"
                   name="sort"
@@ -257,7 +251,9 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
               </fieldset>
 
               <div class="mt-4 flex justify-end gap-2">
-                <button type="button" class="btn btn-outline btn-compact"
+                <button
+                  type="button"
+                  class="btn btn-outline btn-compact"
                   onclick={resetOnClick}
                 >
                   Reset
