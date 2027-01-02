@@ -166,6 +166,85 @@ export const updateDeploymentStatusAsync = async (
 };
 
 /**
+ * Update a deployment's deployment date. Malformed or impossible
+ * dates and unknown deployment ids are rejected without mutating the
+ * store.
+ */
+export const updateDeploymentDateAsync = async (
+  id: string,
+  deploymentDate: string,
+): Promise<DeploymentMutationResult & { item?: DeploymentWithAccounts }> => {
+  const parsedDate = parseDeploymentDateInput(deploymentDate);
+  if (!parsedDate) {
+    return { ok: false, error: 'Invalid deployment date.' };
+  }
+  const deployment = deploymentStore.find((item) => item.id === id);
+  if (!deployment) {
+    return { ok: false, error: `Deployment not found: ${id}` };
+  }
+  deployment.deploymentDate = parsedDate;
+  return { ok: true, item: toWithAccounts(deployment) };
+};
+
+/**
+ * Commit staged edits to a deployment in one go: deployment date,
+ * status, and the freezer list. The details page stages freezer
+ * add/remove in the DOM and reads date/status from the form at
+ * click time, mirroring the draft page's Submit. Freezers already
+ * on the deployment keep their `id`/`received`/`receivedAt`;
+ * newly listed freezers start not received. Rejects invalid
+ * dates/statuses and unknown deployments/freezers without mutating
+ * the store.
+ */
+export const updateDeploymentAsync = async (
+  id: string,
+  input: { deploymentDate?: string; status?: string; freezerIds: string[] },
+): Promise<DeploymentMutationResult & { item?: DeploymentWithAccounts }> => {
+  if (
+    input.status !== undefined &&
+    !VALID_DEPLOYMENT_STATUSES.has(input.status)
+  ) {
+    return { ok: false, error: 'Unknown deployment status.' };
+  }
+  let parsedDate: string | undefined;
+  if (input.deploymentDate !== undefined) {
+    const parsed = parseDeploymentDateInput(input.deploymentDate);
+    if (!parsed) {
+      return { ok: false, error: 'Invalid deployment date.' };
+    }
+    parsedDate = parsed;
+  }
+  const deployment = deploymentStore.find((item) => item.id === id);
+  if (!deployment) {
+    return { ok: false, error: `Deployment not found: ${id}` };
+  }
+  for (const freezerId of input.freezerIds) {
+    if (!freezersById.get(freezerId)) {
+      return { ok: false, error: `Freezer not found: ${freezerId}` };
+    }
+  }
+  const wanted = [...new Set(input.freezerIds)];
+  const kept = deployment.deploymentItems.filter((item) =>
+    wanted.includes(item.freezer.id),
+  );
+  const keptIds = new Set(kept.map((item) => item.freezer.id));
+  const added: DeploymentItem[] = [];
+  for (const freezerId of wanted) {
+    if (keptIds.has(freezerId)) continue;
+    added.push({
+      id: crypto.randomUUID(),
+      freezer: freezersById.get(freezerId)!,
+      received: false,
+      receivedAt: null,
+    });
+  }
+  if (parsedDate) deployment.deploymentDate = parsedDate;
+  if (input.status !== undefined) deployment.status = input.status;
+  deployment.deploymentItems = [...kept, ...added];
+  return { ok: true, item: toWithAccounts(deployment) };
+};
+
+/**
  * Append a freezer to a deployment's items as a new, not-received item.
  * Rejects unknown deployments/freezers and freezers already on the
  * deployment (a physical unit cannot be listed twice).
@@ -217,25 +296,55 @@ export const removeFreezerFromDeploymentAsync = async (
 };
 
 /**
+ * Validate a `yyyy-mm-dd` date input value and normalize it to a
+ * midnight-UTC ISO string (the seed's convention, so
+ * `formatDeploymentDate` renders the same day). Returns null for
+ * malformed or impossible calendar dates (e.g. 2026-02-30).
+ */
+export const parseDeploymentDateInput = (value: unknown): string | null => {
+  if (typeof value !== 'string') return null;
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return null;
+  const [, year, month, day] = match;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  if (isNaN(date.getTime())) return null;
+  if (
+    date.getUTCFullYear() !== Number(year) ||
+    date.getUTCMonth() + 1 !== Number(month) ||
+    date.getUTCDate() !== Number(day)
+  ) {
+    return null;
+  }
+  return date.toISOString();
+};
+
+/**
  * Create a new deployment in the in-memory store (same working copy as the
  * details page writes). The origin must be an existing account, the
  * destination must be a valid deployment destination type, the status must
  * be known, and every freezer must exist, be listed once, and number at
  * least one. The destination address is copied from the account record.
+ * The deployment date defaults to now when omitted.
  */
 export const createDeploymentAsync = async ({
   originId,
   destinationId,
   status,
   freezerIds,
+  deploymentDate,
 }: {
   originId: string;
   destinationId: string;
   status: string;
   freezerIds: string[];
+  deploymentDate?: string;
 }): Promise<DeploymentMutationResult & { item?: DeploymentWithAccounts }> => {
   if (!VALID_DEPLOYMENT_STATUSES.has(status)) {
     return { ok: false, error: 'Unknown deployment status.' };
+  }
+  const parsedDate = parseDeploymentDateInput(deploymentDate);
+  if (deploymentDate && !parsedDate) {
+    return { ok: false, error: 'Invalid deployment date.' };
   }
   if (!accountsById.has(originId)) {
     return { ok: false, error: `Origin account not found: ${originId}` };
@@ -278,7 +387,7 @@ export const createDeploymentAsync = async ({
     destinationId,
     destinationAddressLine1: destination.addressLine1,
     destinationAddressLine2: destination.addressLine2,
-    deploymentDate: now,
+    deploymentDate: parsedDate ?? now,
     createdAt: now,
     updatedAt: now,
     deletedAt: null,
