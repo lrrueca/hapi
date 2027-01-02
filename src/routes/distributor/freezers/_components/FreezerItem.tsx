@@ -1,3 +1,4 @@
+import { CopyButton } from '@components/CopyButton';
 import { Icon } from '@components/Icon';
 import type { FC } from 'hono/jsx';
 import _ from 'lodash';
@@ -15,7 +16,10 @@ export const FreezerItem: FC<{ item: FreezerDataProps }> = ({ item }) => {
       <li class="item-row">
         <div class="item-body">
           <div>
-            <div class="item-label item-label-id">{`ID: ${freezer.id}`}</div>
+            <div class="item-label item-label-id">
+              {`ID: ${freezer.id}`}
+              <CopyButton value={freezer.id} />
+            </div>
             <div class="item-value item-value-highlight">
               {`${_.startCase(freezer.brand)} - ${_.startCase(freezer.model)}`}
             </div>
