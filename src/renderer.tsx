@@ -25,6 +25,9 @@ export const renderer = jsxRenderer(({ title, children }) => {
             of template literals. `defer` is not load-bearing: htmx compiles an
             `hx-on` body at event time, not at page-load time. */}
         <script src="/account-form.js" defer></script>
+        {/* CopyButton behavior. No-ops on pages that do not
+            render `<CopyButton />`. */}
+        <script src="/copy.js" defer></script>
         {/* BackToTop button behavior. No-ops on pages that do not
             render `<BackToTop />`. */}
         <script src="/back-to-top.js" defer></script>
