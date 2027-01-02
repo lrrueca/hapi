@@ -2,20 +2,31 @@ import { Icon } from '@components/Icon';
 import type { FC } from 'hono/jsx';
 import _ from 'lodash';
 
+/**
+ * One freezer row in a deployment's freezer list. Shared by the
+ * details page (persisted items, removed via the details-scoped
+ * DELETE) and the destination-account draft page (DOM-only items
+ * carrying a hidden `freezerId` field for the create form, removed
+ * via the generic `/freezer/delete`).
+ */
 export const DeploymentDetailFreezerItem: FC<{
   item: DeploymentItem;
-  deploymentId: string;
-}> = ({ item, deploymentId }) => {
+  mode?: 'details' | 'draft';
+  deploymentId?: string;
+}> = ({ item, mode = 'details', deploymentId }) => {
   const { freezer, received } = item;
   return (
-    <li class="p-4 pt-4 py-0 mt-4 rounded border border-gray-200">
+    <li class="mt-4 rounded border border-gray-200 p-4 py-0 pt-4">
       <div class="item-body">
         <div>
           <div class="item-label item-label-id">Id: {freezer.id}</div>
           <div class="item-value item-value-highlight">
             {`${freezer.capacity}${freezer.unit} ${_.startCase(freezer.brand)} - ${_.startCase(freezer.model)}`}
           </div>
-          <div class="item-value"> {received ? 'Received' : 'Not received'} </div>
+          <div class="item-value">
+            {' '}
+            {received ? 'Received' : 'Not received'}{' '}
+          </div>
         </div>
         <div>
           <div class="item-label">Barcode:</div>
@@ -26,16 +37,33 @@ export const DeploymentDetailFreezerItem: FC<{
       </div>
 
       <div class="item-actions">
-        <button
-          type="button"
-          hx-delete={`/distributor/deployments/details/${deploymentId}/freezer/${item.id}`}
-          hx-target="closest li"
-          hx-swap="outerHTML"
-          class="tooltip tooltip-top tooltip-start"
-          data-tip="Remove from list"
-        >
-          <Icon icon="ph:eraser" />
-        </button>
+        {mode === 'draft' && (
+          <input type="hidden" name="freezerId" value={freezer.id} />
+        )}
+        {mode === 'draft' ? (
+          <button
+            type="button"
+            hx-delete="/distributor/deployments/freezer/delete"
+            hx-vals={JSON.stringify({ id: freezer.id })}
+            hx-target="closest li"
+            hx-swap="outerHTML"
+            class="tooltip tooltip-top tooltip-start"
+            data-tip="Remove from list"
+          >
+            <Icon icon="ph:eraser" />
+          </button>
+        ) : (
+          <button
+            type="button"
+            hx-delete={`/distributor/deployments/details/${deploymentId}/freezer/${item.id}`}
+            hx-target="closest li"
+            hx-swap="outerHTML"
+            class="tooltip tooltip-top tooltip-start"
+            data-tip="Remove from list"
+          >
+            <Icon icon="ph:eraser" />
+          </button>
+        )}
       </div>
     </li>
   );
