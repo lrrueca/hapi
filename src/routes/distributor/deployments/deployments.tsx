@@ -8,10 +8,13 @@ import {
   DeploymentStatusForm,
   DeploymentToolbar,
   DestinationAccountPage,
+  DraftFreezerList,
+  FreezerSearchResult,
   Pagination,
 } from './_components/index';
 import {
   addFreezerToDeploymentAsync,
+  createDeploymentAsync,
   getAccountById,
   getAllAsync,
   getDeploymentByIdAsync,
@@ -56,9 +59,174 @@ deploymentRouter.get('/destination-account/:id', async (c) => {
     return c.html(<div class="px-4 leading-10">Account not found: {id}</div>);
   }
 
-  return c.render(<DestinationAccountPage account={account} />, {
-    title: 'Deployment',
+  return c.render(
+    <>
+      <DashboardHeader header="New Deployment" icon="ph:calendar-blank" />
+      <DestinationAccountPage account={account} />
+    </>,
+    { title: 'New Deployment' },
+  );
+});
+
+// Destination-account draft routes. Search/Add mirror the details page's
+// fragments, but Add appends a DOM-only draft row (hidden freezerId
+// field) to `#deployment-items`; nothing is persisted until the
+// creation POST below. Status/freezer state lives in the page DOM and
+// is collected by the Submit button via hx-include.
+
+deploymentRouter.get('/destination-account/:id/freezer/search', async (c) => {
+  const id = c.req.param('id');
+  const freezerId = c.req.query('id');
+  const freezer = freezerId ? await getFreezerById(freezerId) : undefined;
+
+  if (!freezer) {
+    return c.html(
+      <div id="add-freezer" class="px-4 text-sm leading-10">
+        No freezer found for the searched id.
+      </div>,
+    );
+  }
+
+  return c.html(
+    <FreezerSearchResult
+      freezer={freezer}
+      addUrl={`/distributor/deployments/destination-account/${id}/freezer/add`}
+      listTarget="#deployment-items"
+      swap="outerHTML"
+      include="#deployment-items"
+    />,
+  );
+});
+
+deploymentRouter.post('/destination-account/:id/freezer/add', async (c) => {
+  // The Add button hx-includes the current list, so the body carries
+  // the existing draft ids (`freezerId`) plus the newly searched
+  // freezer (`id`). The whole list is re-rendered server-side and
+  // swapped in with outerHTML — rows are never inserted by a
+  // beforeend swap, which htmx 4.0.2 drops for this fragment.
+  const body = await c.req.parseBody({ all: true });
+  const newId = typeof body.id === 'string' ? body.id : '';
+  const rawExisting = body.freezerId;
+  const existingIds = (
+    Array.isArray(rawExisting) ? rawExisting : rawExisting ? [rawExisting] : []
+  ).filter((value): value is string => typeof value === 'string');
+  const freezer = newId ? await getFreezerById(newId) : undefined;
+
+  const oobError = (message: string) =>
+    c.html(
+      <div
+        id="add-freezer"
+        hx-swap-oob="outerHTML"
+        class="mt-4 flex flex-col gap-2"
+      >
+        <p class="text-sm text-red-500">{message}</p>
+        <button
+          type="button"
+          hx-delete="/distributor/deployments/freezer/close"
+          hx-target="#add-freezer"
+          hx-swap="outerHTML"
+          class="btn btn-compact btn-outline mt-2 ml-auto"
+        >
+          Close
+        </button>
+      </div>,
+    );
+
+  if (!freezer) return oobError('No freezer found for the searched id.');
+  if (existingIds.includes(newId))
+    return oobError('Freezer is already on this deployment.');
+
+  const items: DeploymentItem[] = [];
+  for (const existingId of existingIds) {
+    const existing = await getFreezerById(existingId);
+    if (existing)
+      items.push({
+        id: crypto.randomUUID(),
+        freezer: existing,
+        received: false,
+        receivedAt: null,
+      });
+  }
+  items.push({
+    id: crypto.randomUUID(),
+    freezer,
+    received: false,
+    receivedAt: null,
   });
+
+  return c.html(
+    <>
+      <DraftFreezerList items={items} />
+      <div id="add-freezer" hx-swap-oob="outerHTML" class="mt-4">
+        <p class="text-xs text-gray-400">
+          Search by freezer id to add it to this deployment.
+        </p>
+      </div>
+    </>,
+  );
+});
+
+/**
+ * Create a deployment from the destination-account draft page. Origin
+ * comes from the session (`accountId`), never from the client. On
+ * success, htmx redirects to the new deployment's details page; on
+ * failure, the page is re-rendered with the error in place and the
+ * draft freezers/status preserved.
+ */
+deploymentRouter.post('/destination-account/:id', async (c) => {
+  const id = c.req.param('id');
+  const body = await c.req.parseBody({ all: true });
+  const status = typeof body.status === 'string' ? body.status : '';
+  const rawIds = body.freezerId;
+  const freezerIds = (
+    Array.isArray(rawIds) ? rawIds : rawIds ? [rawIds] : []
+  ).filter((value): value is string => typeof value === 'string');
+  const originId = c.get('accountId') as string | undefined;
+  if (!originId) return c.redirect('/login/select-account');
+
+  const result = await createDeploymentAsync({
+    originId,
+    destinationId: id,
+    status,
+    freezerIds,
+  });
+
+  if (result.ok && result.item) {
+    c.header(
+      'HX-Redirect',
+      `/distributor/deployments/details/${result.item.deployment.id}`,
+    );
+    return c.body('');
+  }
+
+  const account = await getAccountById(id);
+  if (!account) {
+    return c.html(
+      <div class="px-4 leading-10">Account not found: {id}</div>,
+      404,
+    );
+  }
+  const draftItems: DeploymentItem[] = [];
+  for (const freezerId of freezerIds) {
+    const freezer = await getFreezerById(freezerId);
+    if (freezer) {
+      draftItems.push({
+        id: crypto.randomUUID(),
+        freezer,
+        received: false,
+        receivedAt: null,
+      });
+    }
+  }
+  const error = result.ok ? 'Could not create deployment.' : result.error;
+  return c.html(
+    <DestinationAccountPage
+      account={account}
+      error={error}
+      draftItems={draftItems}
+      statusValue={status}
+    />,
+  );
 });
 
 deploymentRouter.get('/details/:id', async (c) => {
@@ -127,43 +295,18 @@ deploymentRouter.get('/details/:id/freezer/search', async (c) => {
 
   if (!freezer) {
     return c.html(
-      <div id="add-freezer" class="px-4 leading-10 text-sm">
+      <div id="add-freezer" class="px-4 text-sm leading-10">
         No freezer found for the searched id.
       </div>,
     );
   }
 
   return c.html(
-    <div id="add-freezer" class="mt-4">
-      <div class="*:leading-6 md:*:leading-8">
-        <div class="text-xs text-gray-400 md:text-sm">Id: {freezer.id}</div>
-        <div class="text-sm font-semibold text-gray-500">
-          {`${freezer.capacity}${freezer.unit} ${_.startCase(freezer.brand)} - ${_.startCase(freezer.model)}`}
-        </div>
-        <div class="text-xs text-gray-400 md:text-sm">{freezer.barcode}</div>
-      </div>
-      <div class="my-4 mb-0 flex flex-row items-center gap-2">
-        <button
-          type="button"
-          hx-delete="/distributor/deployments/freezer/close"
-          hx-target="#add-freezer"
-          hx-swap="outerHTML"
-          class="btn btn-compact btn-outline flex-1"
-        >
-          Close
-        </button>
-        <button
-          type="button"
-          hx-post={`/distributor/deployments/details/${id}/freezer/add`}
-          hx-vals={JSON.stringify({ id: freezer.id })}
-          hx-target="#deployment-details-items"
-          hx-swap="beforeend"
-          class="btn btn-compact btn-neutral flex-1"
-        >
-          Add
-        </button>
-      </div>
-    </div>,
+    <FreezerSearchResult
+      freezer={freezer}
+      addUrl={`/distributor/deployments/details/${id}/freezer/add`}
+      listTarget="#deployment-details-items"
+    />,
   );
 });
 
@@ -202,7 +345,11 @@ deploymentRouter.post('/details/:id/freezer/add', async (c) => {
   // of being appended as a stray row at the bottom of the list.
   const error = result.ok ? 'Could not add freezer.' : result.error;
   return c.html(
-    <div id="add-freezer" hx-swap-oob="outerHTML" class="mt-4 flex flex-col gap-2">
+    <div
+      id="add-freezer"
+      hx-swap-oob="outerHTML"
+      class="mt-4 flex flex-col gap-2"
+    >
       <p class="text-sm text-red-500">{error}</p>
       <button
         type="button"
@@ -263,115 +410,6 @@ deploymentRouter.get('/account/search', async (c) => {
   );
 });
 
-deploymentRouter.get('/freezer/search', async (c) => {
-  const id = c.req.query('id');
-  const freezer = id ? await getFreezerById(id) : undefined;
-
-  if (!freezer) {
-    return c.html(
-      <div id="add-freezer" class="px-4 leading-10">
-        No freezer found for the searched id.
-      </div>,
-    );
-  }
-
-  // Return the found freezer with an "Add" control that appends the unit to the
-  // deployment items list via htmx. The button posts the freezer id (via
-  // `hx-vals`) and the response is swapped into `#deployment-items` with
-  // `beforeend` so the list grows instead of being replaced.
-  return c.html(
-    <div
-      id="add-freezer"
-      class="mt-4 w-full rounded bg-gray-50 md:m-0 md:basis-1/2"
-    >
-      <div class="*:leading-6 md:*:leading-8">
-        <div class="text-xs text-gray-400 md:text-sm">Id: {freezer.id}</div>
-        <div class="text-sm font-semibold text-gray-500">
-          {`${freezer.capacity}${freezer.unit} ${_.startCase(freezer.brand)} - ${_.startCase(freezer.model)}`}
-        </div>
-        <div class="text-xs text-gray-400 md:text-sm">{freezer.barcode}</div>
-      </div>
-      <div class="my-4 mb-0 *:w-[8ch] md:mt-16">
-        <button
-          type="button"
-          hx-post="/distributor/deployments/freezer/add"
-          hx-vals={JSON.stringify({ id: freezer.id })}
-          hx-target="#deployment-items"
-          hx-swap="beforeend"
-          class="btn btn-sm md:btn-md btn-neutral"
-        >
-          Add
-        </button>
-        <button
-          type="button"
-          hx-delete="/distributor/deployments/freezer/close"
-          hx-target="#add-freezer"
-          hx-swap="outerHTML"
-          class="btn btn-sm md:btn-md btn-outline ml-4"
-        >
-          Close
-        </button>
-      </div>
-    </div>,
-  );
-});
-
-/**
- * Append a searched freezer to the deployment items list.
- *
- * The freezer id arrives in the POST body (sent by the "Add" button via
- * `hx-vals`). The resolved unit is rendered as a list item that htmx swaps
- * into `#deployment-items` (beforeend) rather than replacing the whole list.
- */
-deploymentRouter.post('/freezer/add', async (c) => {
-  const body = await c.req.parseBody();
-  const id = typeof body.id === 'string' ? body.id : (c.req.query('id') ?? '');
-  const freezer = id ? await getFreezerById(id) : undefined;
-
-  if (!freezer) {
-    return c.html(
-      <li class="text-xs text-red-500">
-        No freezer found for the searched id.
-      </li>,
-    );
-  }
-
-  return c.html(
-    <li class="border-gray-200 p-2 **:leading-6 not-first:border-t">
-      <div class="flex flex-col md:flex-row">
-        <div class="md:basis-1/2">
-          <div class="text-xs text-gray-400 lg:text-sm">Id: {freezer.id}</div>
-          <div class="text-sm font-semibold text-gray-500 lg:text-lg">
-            {`${freezer.capacity}${freezer.unit} ${_.startCase(freezer.brand)} - ${_.startCase(freezer.model)}`}
-          </div>
-        </div>
-        <div class="md:basis-1/2">
-          <div class="text-xs lg:text-sm">Year Model: {freezer.yearModel}</div>
-          <div class="text-xs lg:text-sm">Barcode: {freezer.barcode}</div>
-        </div>
-      </div>
-      <button
-        type="button"
-        hx-delete="/distributor/deployments/freezer/delete"
-        hx-vals={JSON.stringify({ id: freezer.id })}
-        hx-target="closest li"
-        hx-swap="outerHTML"
-        class="btn btn-sm md:btn-md btn-outline btn-error my-2 w-full md:w-[12ch]"
-      >
-        Delete
-      </button>
-    </li>,
-  );
-});
-
-/**
- * Remove a previously-added freezer from the deployment items list.
- *
- * The freezer id arrives in the request body (sent by the "Delete" button via
- * `hx-vals`). The response is an empty fragment that htmx swaps over the
- * button's closest `<li>` (`outerHTML`), removing the whole item from
- * `#deployment-items`.
- */
 deploymentRouter.delete('/freezer/delete', async (c) => {
   const body = await c.req.parseBody();
   const id = typeof body.id === 'string' ? body.id : (c.req.query('id') ?? '');
