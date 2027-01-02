@@ -1,6 +1,7 @@
 import type { FC } from 'hono/jsx';
 import _ from 'lodash';
 import { DeploymentActionPanels } from './DeploymentActionPanels';
+import { DeploymentDateField } from './DeploymentDateField';
 import { DeploymentDetailFreezerItem } from './DeploymentDetailFreezerItem';
 import { DeploymentStatusField } from './DeploymentStatusField';
 
@@ -39,7 +40,14 @@ export const DestinationAccountPage: FC<{
   error?: string;
   draftItems?: DeploymentItem[];
   statusValue?: string;
-}> = ({ account, error, draftItems = [], statusValue = 'processing' }) => (
+  deploymentDateValue?: string;
+}> = ({
+  account,
+  error,
+  draftItems = [],
+  statusValue = 'processing',
+  deploymentDateValue = new Date().toISOString().slice(0, 10),
+}) => (
   <div id="destination-account-page">
     {/* row-links */}
     <div class="flex flex-wrap items-center justify-end gap-2">
@@ -85,29 +93,42 @@ export const DestinationAccountPage: FC<{
         {/* status and search freezer */}
         <DeploymentActionPanels
           statusPanel={
-            <DeploymentStatusField
-              id="deployment-status-select"
-              name="status"
-              value={statusValue}
-            />
+            <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
+              <legend class="fieldset-legend">Deployment</legend>
+              <DeploymentDateField
+                id="deployment-date-input"
+                name="deploymentDate"
+                value={deploymentDateValue}
+              />
+              <div class="mt-4">
+                <DeploymentStatusField
+                  id="deployment-status-select"
+                  name="status"
+                  value={statusValue}
+                />
+              </div>
+            </fieldset>
           }
           searchUrl={`/distributor/deployments/destination-account/${account.id}/freezer/search`}
+          footer={
+            /* Submit reads the status select and each draft row's
+               hidden `freezerId` straight from the DOM at click time
+               via htmx.ajax — htmx 4's form-value collection does not
+               reliably pick up inputs inserted by a beforeend swap. */
+            <button
+              type="button"
+              class="btn btn-neutral w-full"
+              hx-on:click={`htmx.ajax('POST', '/distributor/deployments/destination-account/${account.id}', { target: '#destination-account-page', swap: 'outerHTML', values: { status: document.getElementById('deployment-status-select').value, deploymentDate: document.getElementById('deployment-date-input').value, freezerId: [...document.querySelectorAll('#deployment-items input[name=freezerId]')].map((i) => i.value).join(',') } })`}
+            >
+              Submit Deployment
+            </button>
+          }
         />
       </div>
 
-      {/* freezer list. Submit reads the status select and each draft
-          row's hidden `freezerId` straight from the DOM at click time
-          via htmx.ajax — htmx 4's form-value collection does not
-          reliably pick up inputs inserted by a beforeend swap. */}
+      {/* freezer list */}
       <div class="bg-base-100 mt-4 p-4">
         <DraftFreezerList items={draftItems} />
-        <button
-          type="button"
-          class="btn btn-neutral mt-4 w-full"
-          hx-on:click={`htmx.ajax('POST', '/distributor/deployments/destination-account/${account.id}', { target: '#destination-account-page', swap: 'outerHTML', values: { status: document.getElementById('deployment-status-select').value, freezerId: [...document.querySelectorAll('#deployment-items input[name=freezerId]')].map((i) => i.value) } })`}
-        >
-          Submit Deployment
-        </button>
       </div>
     </div>
   </div>
