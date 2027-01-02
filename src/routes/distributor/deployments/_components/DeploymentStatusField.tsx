@@ -13,10 +13,8 @@ export const DeploymentStatusField: FC<{
   value: string;
   error?: string;
 }> = ({ id, name, value, error }) => (
-  <>
-    <label for={id} class="label border-none text-gray-500">
-      Deployment Status
-    </label>
+  <div class="w-full">
+    <label for={id}>Deployment Status</label>
     <select id={id} name={name} class="select w-full">
       {Object.entries(deploymentStatus[0]).map(([optionValue, label]) => (
         <option
@@ -29,5 +27,5 @@ export const DeploymentStatusField: FC<{
       ))}
     </select>
     {error ? <span class="text-error text-sm">{error}</span> : null}
-  </>
+  </div>
 );
