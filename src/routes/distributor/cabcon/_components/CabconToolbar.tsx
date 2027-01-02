@@ -39,13 +39,6 @@ export const CabconToolbar: FC<{ query: CabconListQuery }> = ({ query }) => {
       "if (event.detail.ctx.response.status < 400) document.getElementById('cabcon-search-dialog').close()",
   };
 
-  // Reset clears the search and resets the status to `All`, leaving
-  // the sort untouched, then submits the cleared state (unlike a
-  // native `type="reset"`, which would restore server-rendered
-  // defaults instead).
-  const resetOnClick =
-    "const f = this.form; f.querySelector('#search-cabcon').value = ''; f.querySelectorAll('input[name=\"status\"]').forEach((i) => { i.checked = i.value === 'all'; }); htmx.trigger(f, 'submit');";
-
   return (
     <>
       <div class="flex flex-row gap-2 place-self-center justify-self-end">
@@ -134,11 +127,7 @@ export const CabconToolbar: FC<{ query: CabconListQuery }> = ({ query }) => {
               </fieldset>
 
               <div class="mt-4 flex justify-end gap-2">
-                <button
-                  type="button"
-                  class="btn btn-outline btn-compact"
-                  onclick={resetOnClick}
-                >
+                <button type="reset" class="btn btn-outline btn-compact">
                   Reset
                 </button>
                 <button type="submit" class="btn btn-neutral btn-compact">
