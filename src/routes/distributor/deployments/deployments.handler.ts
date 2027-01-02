@@ -217,6 +217,78 @@ export const removeFreezerFromDeploymentAsync = async (
 };
 
 /**
+ * Create a new deployment in the in-memory store (same working copy as the
+ * details page writes). The origin must be an existing account, the
+ * destination must be a valid deployment destination type, the status must
+ * be known, and every freezer must exist, be listed once, and number at
+ * least one. The destination address is copied from the account record.
+ */
+export const createDeploymentAsync = async ({
+  originId,
+  destinationId,
+  status,
+  freezerIds,
+}: {
+  originId: string;
+  destinationId: string;
+  status: string;
+  freezerIds: string[];
+}): Promise<DeploymentMutationResult & { item?: DeploymentWithAccounts }> => {
+  if (!VALID_DEPLOYMENT_STATUSES.has(status)) {
+    return { ok: false, error: 'Unknown deployment status.' };
+  }
+  if (!accountsById.has(originId)) {
+    return { ok: false, error: `Origin account not found: ${originId}` };
+  }
+  const destination = accountsById.get(destinationId);
+  if (!destination || !DESTINATION_TYPES.has(destination.type)) {
+    return {
+      ok: false,
+      error: `Invalid destination account: ${destinationId}`,
+    };
+  }
+  if (freezerIds.length === 0) {
+    return {
+      ok: false,
+      error: 'Add at least one freezer before creating the deployment.',
+    };
+  }
+  if (new Set(freezerIds).size !== freezerIds.length) {
+    return { ok: false, error: 'Duplicate freezers in the list.' };
+  }
+  const items: DeploymentItem[] = [];
+  for (const freezerId of freezerIds) {
+    const freezer = freezersById.get(freezerId);
+    if (!freezer) {
+      return { ok: false, error: `Freezer not found: ${freezerId}` };
+    }
+    items.push({
+      id: crypto.randomUUID(),
+      freezer,
+      received: false,
+      receivedAt: null,
+    });
+  }
+  const now = new Date().toISOString();
+  const deployment: Deployment = {
+    id: crypto.randomUUID(),
+    originId,
+    deploymentType: 'deployment',
+    status,
+    destinationId,
+    destinationAddressLine1: destination.addressLine1,
+    destinationAddressLine2: destination.addressLine2,
+    deploymentDate: now,
+    createdAt: now,
+    updatedAt: now,
+    deletedAt: null,
+    deploymentItems: items,
+  };
+  deploymentStore.push(deployment);
+  return { ok: true, item: toWithAccounts(deployment) };
+};
+
+/**
  * Valid account types that may act as a deployment destination. A deployment
  * ships from a distributor origin to a dealer or direct-store destination.
  */
