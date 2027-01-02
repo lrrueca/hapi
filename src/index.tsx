@@ -19,6 +19,24 @@ const AUTH_STRICT = process.env.AUTH_STRICT === 'true';
 app.use('/static/*', serveStatic({ root: './public' }));
 app.use('*', renderer);
 
+// htmx fragment responses must not be decorated with the Vite dev
+// client: @hono/vite-dev-server injects
+// `<script>import("/@vite/client")</script>` into every text/html
+// response, and htmx 4 executes scripts found in fragments, which
+// reloads the page and wipes DOM-only state (e.g. the deployment
+// draft list). htmx parses response.text() regardless of content
+// type, so serve HX-Request responses as text/plain; full-page
+// loads keep text/html (and HMR).
+app.use('*', async (c, next) => {
+  await next();
+  if (
+    c.req.header('HX-Request') &&
+    c.res.headers.get('content-type')?.startsWith('text/html')
+  ) {
+    c.res.headers.set('Content-Type', 'text/plain; charset=UTF-8');
+  }
+});
+
 app.notFound((c) => {
   c.status(404);
   return c.render(<NotFoundPage />, { title: 'Not Found' });
