@@ -1,5 +1,7 @@
 export * from './DeploymentActionPanels';
 export * from './DeploymentAddForm';
+export * from './DeploymentDateField';
+export * from './DeploymentDateForm';
 export * from './DeploymentDetailFreezerItem';
 export * from './DeploymentDetailsPage';
 export * from './DeploymentStatusField';
