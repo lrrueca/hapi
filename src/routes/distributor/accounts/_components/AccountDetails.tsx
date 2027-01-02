@@ -1,3 +1,4 @@
+import { CopyButton } from '@components/CopyButton';
 import { Icon } from '@components/Icon';
 import type { FC } from 'hono/jsx';
 import _ from 'lodash';
@@ -27,12 +28,7 @@ export const AccountDetails: FC<{ item: Account }> = ({ item }) => {
           <div>
             <div class="item-label item-label-id">
               {`Id: ${item.id}`}
-              <span
-                class="tooltip tooltip-top tooltip-start ml-2"
-                data-tip="Copy"
-              >
-                <Icon icon="ph:copy-simple" width="16" />
-              </span>
+              <CopyButton value={item.id} />
             </div>
 
             <div class="item-value item-value-highlight">{item.name}</div>
