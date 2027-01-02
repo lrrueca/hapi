@@ -269,14 +269,10 @@ export const AccountToolbar: FC<{ filters: AccountListQuery }> = ({
         {/* add account button */}
         <label
           for="drawer-add-account-form"
-          class="btn btn-neutral btn-compact rounded-full"
+          class="btn btn-neutral btn-compact rounded-full tooltip tooltip-top tooltip-end"
+          data-tip="New Account"
         >
-          <span
-            class="tooltip tooltip-top tooltip-end text-gray-100"
-            data-tip="New Account"
-          >
-            <Icon icon="ph:address-book-tabs"></Icon>
-          </span>
+          <Icon icon="ph:address-book-tabs" />
         </label>
       </div>
     </>
