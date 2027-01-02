@@ -4,10 +4,11 @@ import _ from 'lodash';
 
 /**
  * One freezer row in a deployment's freezer list. Shared by the
- * details page (persisted items, removed via the details-scoped
- * DELETE) and the destination-account draft page (DOM-only items
- * carrying a hidden `freezerId` field for the create form, removed
- * via the generic `/freezer/delete`).
+ * details page (staged in the DOM until Update Deployment commits
+ * them) and the destination-account draft page (DOM-only items
+ * until Submit creates the deployment). Rows carry hidden
+ * `freezerId`/`received` fields so add/remove re-render the whole
+ * list server-side and the header counts stay accurate.
  */
 export const DeploymentDetailFreezerItem: FC<{
   item: DeploymentItem;
@@ -37,16 +38,16 @@ export const DeploymentDetailFreezerItem: FC<{
       </div>
 
       <div class="item-actions">
-        {mode === 'draft' && (
-          <input type="hidden" name="freezerId" value={freezer.id} />
-        )}
+        <input type="hidden" name="freezerId" value={freezer.id} />
+        <input type="hidden" name="received" value={received ? '1' : '0'} />
         {mode === 'draft' ? (
           <button
             type="button"
             hx-delete="/distributor/deployments/freezer/delete"
             hx-vals={JSON.stringify({ id: freezer.id })}
-            hx-target="closest li"
+            hx-target="#deployment-items"
             hx-swap="outerHTML"
+            hx-include="#deployment-items"
             class="tooltip tooltip-top tooltip-start"
             data-tip="Remove from list"
           >
@@ -55,9 +56,11 @@ export const DeploymentDetailFreezerItem: FC<{
         ) : (
           <button
             type="button"
-            hx-delete={`/distributor/deployments/details/${deploymentId}/freezer/${item.id}`}
-            hx-target="closest li"
+            hx-delete={`/distributor/deployments/details/${deploymentId}/freezer/remove`}
+            hx-vals={JSON.stringify({ id: freezer.id })}
+            hx-target="#deployment-details-items"
             hx-swap="outerHTML"
+            hx-include="#deployment-details-items"
             class="tooltip tooltip-top tooltip-start"
             data-tip="Remove from list"
           >
