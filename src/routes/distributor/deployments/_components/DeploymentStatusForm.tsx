@@ -18,7 +18,6 @@ export const DeploymentStatusForm: FC<{
         hx-put={`/distributor/deployments/details/${item.deployment.id}/status`}
         hx-target="#deployment-status"
         hx-swap="outerHTML"
-        class="flex flex-col gap-4"
       >
         <DeploymentStatusField
           id="deployment-status-select"
@@ -26,9 +25,14 @@ export const DeploymentStatusForm: FC<{
           value={item.deployment.status}
           error={error}
         />
-        <button type="submit" class="btn btn-neutral w-full">
-          Update Status
-        </button>
+        <div class="mt-2 flex flex-row items-center gap-4">
+          <button type="reset" class="btn btn-outline min-w-0 flex-1">
+            Reset
+          </button>
+          <button type="submit" class="btn btn-neutral min-w-0 flex-1">
+            Update Status
+          </button>
+        </div>
       </form>
     </div>
   );
