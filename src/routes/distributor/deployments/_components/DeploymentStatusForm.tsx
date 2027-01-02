@@ -1,6 +1,6 @@
-import { deploymentStatus } from '@lib/config/deployment.config';
 import type { FC } from 'hono/jsx';
 import type { DeploymentWithAccounts } from '../deployments.handler';
+import { DeploymentStatusField } from './DeploymentStatusField';
 
 /**
  * Status editor for the deployment details page. The `id="deployment-status"`
@@ -20,25 +20,12 @@ export const DeploymentStatusForm: FC<{
         hx-swap="outerHTML"
         class="flex flex-col gap-4"
       >
-        <label for="deployment-status-select" class="label border-none text-gray-500">
-          Deployment Status
-        </label>
-        <select
+        <DeploymentStatusField
           id="deployment-status-select"
           name="status"
-          class="select w-full"
-        >
-          {Object.entries(deploymentStatus[0]).map(([value, label]) => (
-            <option
-              key={value}
-              value={value}
-              selected={value === item.deployment.status}
-            >
-              {label}
-            </option>
-          ))}
-        </select>
-        {error ? <span class="text-error text-sm">{error}</span> : null}
+          value={item.deployment.status}
+          error={error}
+        />
         <button type="submit" class="btn btn-neutral w-full">
           Update Status
         </button>
