@@ -3,25 +3,28 @@ import { FreezerSearchForm } from './FreezerSearchForm';
 
 /**
  * Right-hand column shared by the details and destination-account
- * pages: a status panel on top of a freezer search panel, with the
- * column keeping fixed fractions from tablet up (`md:basis-1/2`,
- * `lg:basis-1/4`) while the info panel absorbs the rest.
+ * pages: the deployment date/status forms on top of a freezer
+ * search form, each rendered as its own fieldset card (the
+ * `AccountAddForm` pattern), with the column keeping fixed
+ * fractions from tablet up (`md:basis-1/2`, `lg:basis-1/4`) while
+ * the info panel absorbs the rest.
  *
- * The status panel content is caller-supplied: details passes its
- * `DeploymentStatusForm` (Update button, PUTs against an existing
- * deployment); the draft page passes a bare `DeploymentStatusField`
- * (read on Submit, since no deployment exists yet).
+ * The date/status content is caller-supplied: details passes its
+ * `DeploymentDateForm` / `DeploymentStatusForm` (Update buttons,
+ * PUT against an existing deployment); the draft page passes bare
+ * fields (read on Submit, since no deployment exists yet). An
+ * optional `footer` renders under the search form — the draft page
+ * puts its Submit Deployment button there so the whole workflow
+ * lives in this column.
  */
 export const DeploymentActionPanels: FC<{
   statusPanel: unknown;
   searchUrl: string;
-}> = ({ statusPanel, searchUrl }) => (
+  footer?: unknown;
+}> = ({ statusPanel, searchUrl, footer }) => (
   <div class="flex min-w-0 flex-col gap-4 md:basis-1/2 lg:basis-1/4">
-    <div class="rounded border border-gray-200 bg-gray-50 p-4">
-      {statusPanel}
-    </div>
-    <div class="rounded border border-gray-200 bg-gray-50 p-4">
-      <FreezerSearchForm searchUrl={searchUrl} />
-    </div>
+    {statusPanel}
+    <FreezerSearchForm searchUrl={searchUrl} />
+    {footer}
   </div>
 );
